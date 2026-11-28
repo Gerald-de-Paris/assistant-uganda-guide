@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ title | safe }}</title>
+<meta name="description" content="{{ description | safe }}">
+<link rel="canonical" href="{{ site.url }}{{ canon }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ site.name }}">
+<meta property="og:title" content="{{ ogTitle | safe }}">
+<meta property="og:description" content="{{ ogDescription | safe }}">
+<meta property="og:url" content="{{ site.url }}{{ canon }}">
+<meta property="og:image" content="{{ site.url }}/{{ site.image }}">
+<meta property="og:image:secure_url" content="{{ site.url }}/{{ site.image }}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ site.imageAlt }}">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ ogTitle | safe }}">
+<meta name="twitter:description" content="{{ ogDescription | safe }}">
+<meta name="twitter:image" content="{{ site.url }}/{{ site.image }}">
+<meta name="twitter:image:alt" content="{{ site.imageAlt }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Source+Serif+4:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+{% block css %}{% endblock %}
+</style>
+</head>
+
+<body>
+
+  <!-- SITE LOCK: edit site-status.js to lock/unlock the WHOLE site. -->
+  <script src="site-status.js"></script>
+
+  <!-- PAGE LOCK: set  pageLocked: true  at the top of this page's file to close just this page. -->
+  <script>const PAGE_LOCKED = {{ pageLocked or false }};</script>
+
+  <div class="ribbon"><div class="b1"></div><div class="b2"></div><div class="b3"></div></div>
+
+  <nav>
+{% for item in nav %}    <a href="{{ item.url }}"><span class="lang-en">{{ item.en | safe }}</span><span class="lang-fr">{{ item.fr | safe }}</span></a>
+{% endfor %}    <button class="lang-toggle-btn" id="langBtn" onclick="toggleLang();{{ langExtra | safe }}">Français</button>
+  </nav>
+
+{% block content %}{% endblock %}
+
+  <footer>&copy; Assistant de Langue Uganda &mdash; G&eacute;rard de Paris<br><span style="opacity:0.75; font-size:11.5px;"><span class="lang-en">Last updated: 2026</span><span class="lang-fr">Derni&egrave;re mise &agrave; jour&nbsp;: 2026</span></span></footer>
+
+  <script>
+    document.addEventListener('contextmenu', function(e) { e.preventDefault(); });
+    document.addEventListener('copy', function(e) { e.preventDefault(); });
+  </script>
+  <script>
+    function applyLang(lang) {
+      document.body.classList.toggle('lang-fr', lang === 'fr');
+      document.getElementById('langBtn').textContent = lang === 'fr' ? 'English' : 'Français';
+      localStorage.setItem('siteLang', lang);{{ afterLang | safe }}
+    }
+    function toggleLang() {
+      const current = document.body.classList.contains('lang-fr') ? 'fr' : 'en';
+      applyLang(current === 'fr' ? 'en' : 'fr');
+    }
+    applyLang(localStorage.getItem('siteLang') || 'fr');
+  </script>
+  <script>
+    // Applies SITE_LOCKED (whole site) or PAGE_LOCKED (just this page)
+    var siteLocked = (typeof SITE_LOCKED !== 'undefined' && SITE_LOCKED);
+    var pageLocked = (typeof PAGE_LOCKED !== 'undefined' && PAGE_LOCKED);
+    if (siteLocked || pageLocked) {
+      document.body.classList.add('site-locked');
+      var overlay = document.createElement('div');
+      overlay.className = 'site-lock-overlay';
+      if (siteLocked) {
+        overlay.innerHTML =
+          '<div class="box">' +
+          '<h2 class="lang-en">Coming Soon</h2><h2 class="lang-fr">Bient\u00f4t Disponible</h2>' +
+          '<p class="lang-en">This guide is being finalized and will be available shortly. Thank you for your patience.</p>' +
+          '<p class="lang-fr">Ce guide est en cours de finalisation et sera bient\u00f4t disponible. Merci de votre patience.</p>' +
+          '<p class="lang-en" style="margin-top:10px; font-size:12.5px; opacity:0.7;">&mdash; G\u00e9rard de Paris</p>' +
+          '<p class="lang-fr" style="margin-top:10px; font-size:12.5px; opacity:0.7;">&mdash; G\u00e9rard de Paris</p>' +
+          '</div>';
+      } else {
+        overlay.innerHTML =
+          '<div class="box">' +
+          '<h2 class="lang-en">This Section is Under Maintenance</h2><h2 class="lang-fr">Cette Section est en Maintenance</h2>' +
+          '<p class="lang-en">This page will be back shortly. Thank you for your patience.</p>' +
+          '<p class="lang-fr">Cette page sera bient\u00f4t de retour. Merci de votre patience.</p>' +
+          '<p class="lang-en" style="margin-top:10px; font-size:12.5px; opacity:0.7;">&mdash; G\u00e9rard de Paris</p>' +
+          '<p class="lang-fr" style="margin-top:10px; font-size:12.5px; opacity:0.7;">&mdash; G\u00e9rard de Paris</p>' +
+          '</div>';
+      }
+      document.body.appendChild(overlay);
+    }
+  </script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

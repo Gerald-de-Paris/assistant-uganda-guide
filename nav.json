@@ -1,0 +1,72 @@
+[
+ {
+  "url": "index.html",
+  "en": "Home",
+  "fr": "Accueil"
+ },
+ {
+  "url": "about.html",
+  "en": "About",
+  "fr": "À propos"
+ },
+ {
+  "url": "eligibility.html",
+  "en": "Eligibility",
+  "fr": "Éligibilité"
+ },
+ {
+  "url": "application.html",
+  "en": "Application",
+  "fr": "Candidature"
+ },
+ {
+  "url": "documents.html",
+  "en": "Documents",
+  "fr": "Documents"
+ },
+ {
+  "url": "life-in-france.html",
+  "en": "Life in France",
+  "fr": "Vivre en France"
+ },
+ {
+  "url": "housing.html",
+  "en": "Housing",
+  "fr": "Logement"
+ },
+ {
+  "url": "medical.html",
+  "en": "Medical",
+  "fr": "Santé"
+ },
+ {
+  "url": "money.html",
+  "en": "Money &amp; Taxes",
+  "fr": "Argent et Impôts"
+ },
+ {
+  "url": "culture.html",
+  "en": "Culture &amp; Community",
+  "fr": "Culture et Communauté"
+ },
+ {
+  "url": "next-steps.html",
+  "en": "Renewal &amp; Next Steps",
+  "fr": "Renouvellement"
+ },
+ {
+  "url": "opportunities.html",
+  "en": "Opportunities &amp; Scholarships",
+  "fr": "Opportunités et Bourses"
+ },
+ {
+  "url": "classroom.html",
+  "en": "Classroom Toolkit",
+  "fr": "Boîte à outils"
+ },
+ {
+  "url": "glossary.html",
+  "en": "Glossary",
+  "fr": "Glossaire"
+ }
+]
