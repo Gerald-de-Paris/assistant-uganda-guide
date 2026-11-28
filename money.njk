@@ -1,0 +1,566 @@
+---
+permalink: money.html
+title: "Money &amp; Taxes | Assistant Uganda"
+description: "Banque, envoi d'argent vers l'Ouganda, budget, impôts et fiches de paie. Banking, budget, taxes and pay."
+ogTitle: "Argent et impôts | Assistant Uganda"
+ogDescription: "Banque, envoi d'argent vers l'Ouganda, budget, impôts et fiches de paie. Banking, budget, taxes and pay."
+canon: "/money.html"
+afterLang: ""
+langExtra: ""
+pageLocked: false
+---
+{% extends "base.njk" %}
+{% block css %}
+  :root {
+    --blue: #1B3A6B; --red: #B23A2E; --gold: #D9A441;
+    --cream: #F7F4EC; --ink: #232220; --ink-soft: #5A5850;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Source Serif 4', Georgia, serif; background: var(--cream); color: var(--ink); line-height: 1.65; user-select: none; -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; animation: fadeIn 0.5s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; color: var(--blue); font-weight: 600; letter-spacing: -0.3px; }
+  a { color: var(--blue); text-decoration: underline; }
+  nav a { text-decoration: none; }
+
+  .ribbon { height: 6px; display: flex; }
+  .ribbon div { flex: 1; }
+  .ribbon .b1 { background: var(--blue); } .ribbon .b2 { background: var(--gold); } .ribbon .b3 { background: var(--red); }
+
+  nav { background: var(--blue); padding: 14px 40px; display: flex; flex-wrap: wrap; gap: 24px; font-family: 'Inter', sans-serif; align-items: center; }
+  nav a { color: var(--cream); font-size: 13.5px; opacity: 0.85; letter-spacing: 0.2px; transition: opacity 0.15s ease; }
+  nav a:hover { opacity: 1; text-decoration: underline; }
+
+  .content-wrap { max-width: 800px; margin: 0 auto; padding: 50px 40px 70px; }
+  .eyebrow { color: var(--red); font-size: 12.5px; letter-spacing: 2px; text-transform: uppercase; font-weight: 600; margin-bottom: 10px; font-family: 'Inter', sans-serif; }
+  h1.page-title { font-size: 32px; margin-bottom: 10px; }
+  p.lead { font-size: 15.5px; color: var(--ink-soft); margin-bottom: 20px; }
+  h2.section-title { font-size: 21px; margin-top: 38px; margin-bottom: 12px; border-bottom: 2px solid var(--gold); padding-bottom: 6px; }
+  h3.sub-title { font-size: 16.5px; margin-top: 20px; margin-bottom: 8px; color: var(--red); }
+  p { margin-bottom: 14px; font-size: 15.5px; }
+  ul, ol { margin: 0 0 14px 20px; font-size: 15px; }
+  li { margin-bottom: 6px; }
+
+  .note-box { background: white; border-left: 4px solid var(--red); padding: 14px 18px; margin: 18px 0; font-size: 14.5px; border-radius: 4px; }
+  .warn-box { background: #FBEDEA; border: 1px solid var(--red); padding: 14px 18px; margin: 18px 0; font-size: 14px; border-radius: 6px; }
+  .step-box { background: white; border: 1px solid #e7e2d3; border-radius: 8px; padding: 18px 20px; margin: 14px 0; }
+
+  .bank-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 14px 0 20px; }
+  .bank-card { background: white; border: 1px solid #e7e2d3; border-radius: 8px; padding: 16px 18px; }
+  .bank-card h3 { font-size: 16px; margin-bottom: 6px; color: var(--blue); }
+  .bank-card ul { margin: 6px 0 0 16px; font-size: 13.5px; }
+
+  .form-card { background: white; border: 1px solid #e7e2d3; border-radius: 8px; padding: 16px 20px; margin-bottom: 14px; }
+  .form-card h3 { font-size: 16px; color: var(--blue); margin-bottom: 6px; }
+
+  footer { background: var(--blue); color: var(--cream); text-align: center; padding: 24px 20px; font-size: 12.5px; opacity: 0.9; }
+
+  .lang-toggle-btn {
+    background: transparent; border: 1.5px solid var(--cream); color: var(--cream);
+    padding: 5px 14px; border-radius: 20px; font-size: 12.5px; font-weight: 600; cursor: pointer; margin-left: auto;
+  }
+  .lang-toggle-btn:hover { background: rgba(255,255,255,0.15); }
+  body.lang-fr .lang-en { display: none; }
+  body:not(.lang-fr) .lang-fr { display: none; }
+
+  @media (max-width: 600px) {
+    nav { padding: 12px 20px; gap: 14px; }
+    .content-wrap { padding: 30px 20px 50px; }
+  }
+
+  /* ---------- SITE LOCK / "COMING SOON" OVERLAY ---------- */
+  body.site-locked > *:not(.site-lock-overlay) {
+    filter: blur(10px);
+    pointer-events: none;
+    user-select: none;
+  }
+  .site-lock-overlay {
+    position: fixed; inset: 0; z-index: 9999;
+    background: rgba(247,244,236,0.85);
+    display: flex; align-items: center; justify-content: center;
+    padding: 30px; text-align: center;
+  }
+  .site-lock-overlay .box {
+    max-width: 440px; background: white; border: 1px solid #e7e2d3; border-radius: 12px;
+    padding: 40px 32px; box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+  }
+  .site-lock-overlay h2 { margin-bottom: 10px; font-size: 22px; }
+  .site-lock-overlay p { color: var(--ink-soft); font-size: 14.5px; margin-bottom: 0; }
+{% endblock %}
+
+{% block content %}
+  <div class="content-wrap">
+    <p class="eyebrow">Post-Arrival</p>
+    <h1 class="page-title">Money &amp; Taxes</h1>
+    <p class="lead"><span class="lang-en">Banking, budgeting, and the tax side of being an assistant. This page is general guidance only
+      &mdash; not professional financial or tax advice.</span>
+      <span class="lang-fr">Banque, budget et fiscalit&eacute; en tant qu'assistant. Cette page est un guide g&eacute;n&eacute;ral
+      uniquement &mdash; pas un conseil financier ou fiscal professionnel.</span></p>
+
+    <h2 class="section-title"><span class="lang-en">Banking</span><span class="lang-fr">Banque</span></h2>
+    <p><span class="lang-en">Most landlords require a French bank account before signing a lease, so opening one is worth prioritizing
+      early. By law, schools must deposit your pay into any EU bank account &mdash; they cannot require it to be
+      specifically French.</span>
+      <span class="lang-fr">La plupart des propri&eacute;taires exigent un compte bancaire fran&ccedil;ais avant de signer un
+      bail, il vaut donc mieux en ouvrir un t&ocirc;t. Par la loi, les &eacute;coles doivent verser votre salaire sur tout
+      compte bancaire de l'UE &mdash; elles ne peuvent pas exiger qu'il soit sp&eacute;cifiquement fran&ccedil;ais.</span></p>
+    <p><span class="lang-en">Keep a fee-free international card from home for the transition period, and withdraw French cash as needed
+      once your account is set up. French consumer banking protections can differ from what you may be used to,
+      so if your card is ever lost or stolen: block it immediately in your banking app, contact your bank, and
+      file a police report right away &mdash; all three steps matter for any chance of reimbursement.</span>
+      <span class="lang-fr">Gardez une carte internationale sans frais de votre pays pour la p&eacute;riode de transition,
+      et retirez du liquide en euros selon vos besoins une fois votre compte ouvert. Les protections bancaires
+      fran&ccedil;aises peuvent diff&eacute;rer de ce que vous connaissez, donc si votre carte est perdue ou vol&eacute;e&nbsp;: bloquez-la
+      imm&eacute;diatement dans votre appli bancaire, contactez votre banque, et d&eacute;posez plainte tout de suite &mdash; ces
+      trois &eacute;tapes comptent pour toute chance de remboursement.</span></p>
+
+    <div class="bank-grid">
+      <div class="bank-card">
+        <h3>Banque Populaire</h3>
+        <ul>
+          <li><span class="lang-en">Commonly used by assistants, sometimes recommended directly by schools</span><span class="lang-fr">Couramment utilis&eacute;e par les assistants, parfois recommand&eacute;e directement par les &eacute;coles</span></li>
+          <li><span class="lang-en">Experiences with French-language requirements can vary by branch</span><span class="lang-fr">Les exigences de niveau de fran&ccedil;ais peuvent varier selon l'agence</span></li>
+        </ul>
+      </div>
+      <div class="bank-card">
+        <h3>HSBC</h3>
+        <ul>
+          <li><span class="lang-en">Geared toward international customers, generally easier in English</span><span class="lang-fr">Orient&eacute;e vers les clients internationaux, g&eacute;n&eacute;ralement plus simple en anglais</span></li>
+          <li><span class="lang-en">Account setup can take longer, and monthly fees may apply</span><span class="lang-fr">L'ouverture de compte peut prendre plus de temps, et des frais mensuels peuvent s'appliquer</span></li>
+        </ul>
+      </div>
+      <div class="bank-card">
+        <h3><span class="lang-en">Other Traditional Banks</span><span class="lang-fr">Autres banques traditionnelles</span></h3>
+        <ul>
+          <li>La Banque Postale, BNP Paribas, Soci&eacute;t&eacute; G&eacute;n&eacute;rale, Cr&eacute;dit Agricole</li>
+          <li><span class="lang-en">Commonly requested documents: passport/visa, proof of address, work contract, French phone number
+            &mdash; exact requirements vary by bank and branch</span>
+            <span class="lang-fr">Documents souvent demand&eacute;s&nbsp;: passeport/visa, justificatif de domicile,
+            contrat de travail, num&eacute;ro fran&ccedil;ais &mdash; les exigences exactes varient selon la banque et
+            l'agence</span></li>
+        </ul>
+      </div>
+      <div class="bank-card">
+        <h3><span class="lang-en">Online Banks</span><span class="lang-fr">Banques en ligne</span></h3>
+        <ul>
+          <li>Nickel, Revolut, BoursoBank</li>
+          <li><span class="lang-en">Often faster to open and with fewer or lower fees than traditional banks &mdash; but double-check
+            with your acad&eacute;mie that your school will accept this type of account for salary payments before
+            relying on it</span>
+            <span class="lang-fr">Souvent plus rapides &agrave; ouvrir et avec des frais r&eacute;duits par rapport aux
+            banques traditionnelles &mdash; mais v&eacute;rifiez aupr&egrave;s de votre acad&eacute;mie que ce type de compte
+            sera accept&eacute; pour le versement du salaire avant de vous y fier</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="note-box">
+      <span class="lang-en">Asking your Professeur R&eacute;f&eacute;rent to accompany you to a bank appointment is often the fastest way
+      to get approved for an account.</span>
+      <span class="lang-fr">Demander &agrave; votre Professeur R&eacute;f&eacute;rent de vous accompagner &agrave; un rendez-vous bancaire est
+      souvent le moyen le plus rapide d'obtenir un compte.</span>
+    </div>
+
+    <h3 class="sub-title"><span class="lang-en">Sending Money To &amp; From Uganda</span><span class="lang-fr">Envoyer de l'argent vers et depuis l'Ouganda</span></h3>
+    <p><span class="lang-en">Beyond a standard bank transfer, dedicated money-transfer apps are usually faster and cheaper for sending
+      money between France and Uganda &mdash; several are specifically built for sending to East Africa:</span>
+      <span class="lang-fr">Au-del&agrave; d'un virement bancaire classique, les applications de transfert d'argent
+      d&eacute;di&eacute;es sont g&eacute;n&eacute;ralement plus rapides et moins ch&egrave;res pour envoyer de l'argent entre la France et
+      l'Ouganda &mdash; plusieurs sont sp&eacute;cifiquement con&ccedil;ues pour l'Afrique de l'Est&nbsp;:</span></p>
+    <ul>
+      <li><b>Sendwave, TapTap Send, LemFi, Pesa</b> &mdash; <span class="lang-en">money-transfer apps; most don't charge a fee to send, though exchange
+        rates and speed can vary, so compare a couple before choosing</span>
+        <span class="lang-fr">applications de transfert d'argent&nbsp;; la plupart ne facturent pas de frais
+        d'envoi, mais les taux de change et la rapidit&eacute; varient, comparez-en quelques-unes avant de choisir</span></li>
+      <li><b>Western Union, MoneyGram, Ria</b> &mdash; <span class="lang-en">physical money-transfer agencies/outlets, useful if the recipient doesn't
+        have a bank account or app access</span>
+        <span class="lang-fr">agences de transfert d'argent physiques, utiles si le destinataire n'a pas de
+        compte bancaire ou d'acc&egrave;s &agrave; une appli</span></li>
+    </ul>
+    <p style="font-size:13px; color:var(--ink-soft);"><i><span class="lang-en">Check current reviews and fees for each service, or ask other assistants for their experience, before
+      sending a large amount for the first time.</span>
+      <span class="lang-fr">V&eacute;rifiez les avis et frais actuels de chaque service, ou demandez l'exp&eacute;rience
+      d'autres assistants, avant d'envoyer un montant important pour la premi&egrave;re fois.</span></i></p>
+
+    <p><span class="lang-en">It's worth starting applications with more than one bank in parallel &mdash; the process can be slow (some
+      assistants report waiting two months or more before an account is fully usable), and not every application
+      succeeds, so having a backup saves time versus applying sequentially. Just be sure not to sign final terms
+      and conditions with more than one until you've decided, so you don't end up managing several open accounts
+      unintentionally.</span>
+      <span class="lang-fr">Il est utile de commencer des demandes aupr&egrave;s de plusieurs banques en parall&egrave;le &mdash; le
+      processus peut &ecirc;tre lent (certains assistants rapportent attendre deux mois ou plus avant qu'un compte soit
+      pleinement utilisable), et toutes les demandes n'aboutissent pas, donc avoir une solution de secours fait
+      gagner du temps. Veillez simplement &agrave; ne pas signer les conditions finales de plusieurs banques &agrave; la fois,
+      pour &eacute;viter de g&eacute;rer plusieurs comptes ouverts sans le vouloir.</span></p>
+
+    <p><span class="lang-en">If several banks decline you, you have a legal right to a basic account ("droit au compte"): go to the
+      Banque de France with proof of your rejections, and they will assign you a bank that cannot refuse you.</span>
+      <span class="lang-fr">Si plusieurs banques vous refusent, vous avez un droit l&eacute;gal &agrave; un compte de base
+      ("droit au compte")&nbsp;: allez &agrave; la Banque de France avec une preuve de vos refus, et elle vous assignera
+      une banque qui ne pourra pas vous refuser.</span>
+      <a href="https://www.banque-france.fr/fr/a-votre-service/particuliers/faire-valoir-droit-au-compte-bancaire" target="_blank"><span class="lang-en">More info here</span><span class="lang-fr">Plus d'infos ici</span></a>.</p>
+
+    <p><span class="lang-en">For transferring money between a home-country account and your French one, a dedicated currency-transfer
+      service (rather than a standard bank wire) often gives a better exchange rate and lower fees &mdash; worth
+      comparing options before choosing one.</span>
+      <span class="lang-fr">Pour transf&eacute;rer de l'argent entre votre compte d'origine et votre compte fran&ccedil;ais, un
+      service de transfert de devises d&eacute;di&eacute; (plut&ocirc;t qu'un virement bancaire classique) offre souvent un
+      meilleur taux de change et des frais r&eacute;duits &mdash; comparez les options avant de choisir.</span></p>
+
+    <h2 class="section-title"><span class="lang-en">Budget</span><span class="lang-fr">Budget</span></h2>
+    <p><span class="lang-en">How much you need varies enormously by lifestyle, region, and rent &mdash; there's no single number that
+      fits everyone. As a general reality check: some assistants find that saving more than the minimum
+      commonly-cited buffer gives real peace of mind, especially once you factor in temporary housing while you
+      search for a permanent place. Reaching out to a mentor or community member already living in your specific
+      region is the most reliable way to get a realistic estimate for your situation.</span>
+      <span class="lang-fr">Le montant n&eacute;cessaire varie &eacute;norm&eacute;ment selon le mode de vie, la r&eacute;gion et le loyer
+      &mdash; il n'y a pas de chiffre unique qui convienne &agrave; tout le monde. En r&eacute;alit&eacute; g&eacute;n&eacute;rale&nbsp;: certains
+      assistants trouvent qu'&eacute;pargner plus que le minimum souvent cit&eacute; apporte une vraie tranquillit&eacute; d'esprit,
+      surtout en tenant compte du logement temporaire pendant la recherche d'un logement permanent. Contacter un
+      mentor ou un membre de la communaut&eacute; d&eacute;j&agrave; install&eacute; dans votre r&eacute;gion est le moyen le plus fiable
+      d'obtenir une estimation r&eacute;aliste pour votre situation.</span></p>
+
+    <div class="warn-box">
+      <b><span class="lang-en">Important:</span><span class="lang-fr">Important&nbsp;:</span></b> <span class="lang-en">you won't receive your first month's salary until the end of October or even November
+      &mdash; budget for this gap. Additionally, that October payment (when it arrives) is typically around 70%
+      of a normal month, with November making up the difference at around 130% &mdash; though this can vary by
+      academy. Plan your early months around this uneven schedule.</span>
+      <span class="lang-fr">vous ne recevrez votre premier salaire qu'&agrave; la fin octobre ou m&ecirc;me en novembre &mdash;
+      pr&eacute;voyez ce d&eacute;lai dans votre budget. De plus, ce paiement d'octobre (quand il arrive) repr&eacute;sente
+      g&eacute;n&eacute;ralement environ 70% d'un mois normal, novembre compensant la diff&eacute;rence &agrave; environ 130% &mdash; bien
+      que cela puisse varier selon l'acad&eacute;mie. Planifiez vos premiers mois en fonction de ce calendrier
+      irr&eacute;gulier.</span>
+    </div>
+
+    <h3 class="sub-title"><span class="lang-en">Shopping on a Budget</span><span class="lang-fr">Faire ses achats avec un budget serr&eacute;</span></h3>
+    <ul>
+      <li><b><span class="lang-en">Budget supermarkets:</span><span class="lang-fr">Supermarch&eacute;s &eacute;conomiques&nbsp;:</span></b> Lidl, Aldi, Netto</li>
+      <li><b><span class="lang-en">Discount stores:</span><span class="lang-fr">Magasins discount&nbsp;:</span></b>
+        <span class="lang-en"> Noz (clearance/surplus food, toiletries, household items &mdash; stock varies) and Action (affordable
+        cleaning products, storage, kitchenware, stationery)</span>
+        <span class="lang-fr"> Noz (invendus/surplus alimentaires, hygi&egrave;ne, articles m&eacute;nagers &mdash; stock
+        variable) et Action (produits d'entretien, rangement, ustensiles de cuisine, papeterie, prix
+        abordables)</span></li>
+      <li><b><span class="lang-en">Furniture &amp; household essentials:</span><span class="lang-fr">Meubles et essentiels du foyer&nbsp;:</span></b>
+        <span class="lang-en"> IKEA (has a discounted "seconde vie" section), Leboncoin (secondhand furniture and appliances), and
+        solidarity stores like Emma&uuml;s or Secours Catholique</span>
+        <span class="lang-fr"> IKEA (a une section "seconde vie" &agrave; prix r&eacute;duit), Leboncoin (meubles et
+        appareils d'occasion), et des magasins solidaires comme Emma&uuml;s ou le Secours Catholique</span></li>
+      <li><b><span class="lang-en">Free items:</span><span class="lang-fr">Objets gratuits&nbsp;:</span></b>
+        <span class="lang-en"> the Geev app lists free items from people nearby; local Facebook/community groups often do too</span>
+        <span class="lang-fr"> l'appli Geev liste des objets gratuits &agrave; proximit&eacute;&nbsp;; les groupes
+        Facebook/communautaires locaux aussi souvent</span></li>
+      <li><b><span class="lang-en">Thrift &amp; secondhand clothes:</span><span class="lang-fr">Friperies et v&ecirc;tements d'occasion&nbsp;:</span></b>
+        Vinted, Vestiboutiques (Croix Rouge), Emma&uuml;s, <span class="lang-en">and local friperies</span><span class="lang-fr">et les friperies locales</span></li>
+    </ul>
+
+    <h3 class="sub-title"><span class="lang-en">Saving on Food</span><span class="lang-fr">&Eacute;conomiser sur la nourriture</span></h3>
+    <ul>
+      <li><b><span class="lang-en">Food-saving apps:</span><span class="lang-fr">Applis anti-gaspi&nbsp;:</span></b>
+        <span class="lang-en"> Too Good To Go and Phenix sell discounted surplus/unsold food from bakeries, restaurants, and
+        supermarkets near you</span>
+        <span class="lang-fr"> Too Good To Go et Phenix vendent les surplus/invendus &agrave; prix r&eacute;duit de
+        boulangeries, restaurants et supermarch&eacute;s pr&egrave;s de chez vous</span></li>
+      <li><span class="lang-en">School canteens ("le self") often offer staff meals at a reduced price</span><span class="lang-fr">Les cantines scolaires ("le self") proposent souvent des repas pour le personnel &agrave; prix r&eacute;duit</span></li>
+      <li><span class="lang-en">Look out for reduced-price sections at the supermarket &mdash; often very cheap but still good quality</span><span class="lang-fr">Cherchez les rayons &agrave; prix r&eacute;duit au supermarch&eacute; &mdash; souvent tr&egrave;s bon march&eacute; mais toujours de bonne qualit&eacute;</span></li>
+      <li><span class="lang-en">Local/farmers' markets are a good source of fresh produce &mdash; check the schedule for your town, and
+        note that prices are sometimes negotiable</span>
+        <span class="lang-fr">Les march&eacute;s locaux sont une bonne source de produits frais &mdash; v&eacute;rifiez les
+        horaires de votre ville, et notez que les prix sont parfois n&eacute;gociables</span></li>
+      <li><b><span class="lang-en">If you're struggling:</span><span class="lang-fr">Si vous rencontrez des difficult&eacute;s&nbsp;:</span></b>
+        <span class="lang-en"> &Eacute;piceries Solidaires offer heavily discounted groceries for eligible people, and Restos du
+        C&oelig;ur provides food assistance &mdash; check with your local mairie for what's available in your area.
+        Don't hesitate to ask for help if you need it.</span>
+        <span class="lang-fr"> les &Eacute;piceries Solidaires proposent des courses tr&egrave;s r&eacute;duites pour les
+        personnes &eacute;ligibles, et les Restos du C&oelig;ur offrent une aide alimentaire &mdash; renseignez-vous
+        aupr&egrave;s de votre mairie sur ce qui est disponible dans votre secteur. N'h&eacute;sitez pas &agrave;
+        demander de l'aide si vous en avez besoin.</span></li>
+    </ul>
+
+    <h3 class="sub-title"><span class="lang-en">Credit Cards</span><span class="lang-fr">Cartes de cr&eacute;dit</span></h3>
+    <p><span class="lang-en">Having an international credit card with no foreign transaction fees is worth having as a backup, since it
+      can take time for your first payment to arrive. Some travel rewards cards also let you build up points
+      toward a flight home. Note that Discover and American Express are often not accepted in France &mdash; a
+      Visa or Mastercard is a safer default.</span>
+      <span class="lang-fr">Avoir une carte de cr&eacute;dit internationale sans frais de transaction &agrave; l'&eacute;tranger est
+      utile en secours, car votre premier paiement peut tarder. Certaines cartes de fid&eacute;lit&eacute; voyage permettent
+      aussi d'accumuler des points pour un vol retour. Notez que Discover et American Express sont souvent
+      refus&eacute;es en France &mdash; une Visa ou Mastercard est un choix plus s&ucirc;r.</span></p>
+
+    <h2 class="section-title"><span class="lang-en">Taxes</span><span class="lang-fr">Imp&ocirc;ts</span></h2>
+    <div class="warn-box">
+      <span class="lang-en">This section is general guidance for the "average" assistant (Travailleur Temporaire visa, assistant salary
+      as your only income) &mdash; not professional tax advice, and not written by a tax official. Your own
+      situation may differ. When in doubt, book an appointment with your local <i>centre des imp&ocirc;ts</i> to
+      confirm anything here before relying on it.</span>
+      <span class="lang-fr">Cette section est un guide g&eacute;n&eacute;ral pour l'assistant "moyen" (visa Travailleur
+      Temporaire, salaire d'assistant comme seul revenu) &mdash; pas un conseil fiscal professionnel, et non r&eacute;dig&eacute;
+      par un expert-comptable. Votre situation peut diff&eacute;rer. En cas de doute, prenez rendez-vous avec votre
+      <i>centre des imp&ocirc;ts</i> local pour confirmer toute information ici avant de vous y fier.</span>
+    </div>
+
+    <p><span class="lang-en">All assistants must file French taxes, including in their first year. Your tax residency is generally
+      considered to be France if your main professional activity is there</span>
+      <span class="lang-fr">Tous les assistants doivent d&eacute;clarer leurs imp&ocirc;ts en France, m&ecirc;me la premi&egrave;re ann&eacute;e.
+      Votre r&eacute;sidence fiscale est g&eacute;n&eacute;ralement consid&eacute;r&eacute;e comme &eacute;tant la France si votre activit&eacute;
+      professionnelle principale s'y trouve</span>
+      (<a href="https://www.service-public.fr/particuliers/vosdroits/F36401" target="_blank"><span class="lang-en">more detail here</span><span class="lang-fr">plus de d&eacute;tails ici</span></a>).
+      <span class="lang-en">Don't forget to also file taxes in your home country if required there.</span><span class="lang-fr">N'oubliez pas de d&eacute;clarer aussi vos imp&ocirc;ts dans votre pays d'origine si n&eacute;cessaire.</span></p>
+
+    <div class="warn-box">
+      <b><span class="lang-en">First-year assistants cannot file online</span><span class="lang-fr">Les assistants de premi&egrave;re ann&eacute;e ne peuvent pas d&eacute;clarer en ligne</span></b>
+      <span class="lang-en">&mdash; you must file on paper. For the 2026 filing season
+      (covering 2025 income), the paper deadline is <b>May 19, 2026</b>, regardless of where in France you live;
+      your return must be postmarked by this date. Online filing (only available once you have a fiscal number
+      from a previous year) has later, department-specific deadlines, typically late May to early June. Deadlines
+      shift slightly every year, so always confirm the current dates on</span>
+      <span class="lang-fr">&mdash; vous devez d&eacute;clarer sur papier. Pour la campagne 2026 (revenus 2025), la date
+      limite papier est le <b>19 mai 2026</b>, quel que soit votre lieu de r&eacute;sidence en France&nbsp;; votre
+      d&eacute;claration doit &ecirc;tre tamponn&eacute;e avant cette date. La d&eacute;claration en ligne (disponible seulement une
+      fois que vous avez un num&eacute;ro fiscal d'une ann&eacute;e pr&eacute;c&eacute;dente) a des dates limites plus tardives,
+      sp&eacute;cifiques au d&eacute;partement, g&eacute;n&eacute;ralement fin mai &agrave; d&eacute;but juin. Les dates changent l&eacute;g&egrave;rement chaque
+      ann&eacute;e, confirmez donc toujours les dates actuelles sur</span>
+      <a href="https://www.impots.gouv.fr" target="_blank">impots.gouv.fr</a> <span class="lang-en">rather than reusing last year's date.</span><span class="lang-fr">plut&ocirc;t que de r&eacute;utiliser la date de l'ann&eacute;e derni&egrave;re.</span>
+    </div>
+
+    <p><span class="lang-en">Hand your paper forms in at the <i>centre des imp&ocirc;ts</i> closest to where you were living on
+      December 31 of the tax year &mdash; you can also send them by tracked mail, but delivering in person is
+      often more reliable. An appointment usually isn't required, but this can vary by office. After filing,
+      you'll typically receive your fiscal number anywhere from 3&ndash;9 months later, which lets you file online
+      the following year &mdash; if you visit your local office in person, you can ask them to email you this
+      number sooner.</span>
+      <span class="lang-fr">D&eacute;posez vos formulaires papier au <i>centre des imp&ocirc;ts</i> le plus proche de votre
+      lieu de r&eacute;sidence au 31 d&eacute;cembre de l'ann&eacute;e fiscale &mdash; vous pouvez aussi les envoyer en recommand&eacute;
+      avec suivi, mais le d&eacute;p&ocirc;t en personne est souvent plus fiable. Un rendez-vous n'est g&eacute;n&eacute;ralement pas
+      requis, mais cela peut varier selon le bureau. Apr&egrave;s d&eacute;p&ocirc;t, vous recevrez g&eacute;n&eacute;ralement votre num&eacute;ro
+      fiscal entre 3 et 9 mois plus tard, ce qui vous permettra de d&eacute;clarer en ligne l'ann&eacute;e suivante &mdash; en
+      vous rendant sur place, vous pouvez demander &agrave; ce que ce num&eacute;ro vous soit envoy&eacute; par e-mail plus
+      t&ocirc;t.</span></p>
+
+    <div class="note-box">
+      <b><span class="lang-en">Haven't filed for a previous year?</span><span class="lang-fr">Vous n'avez pas d&eacute;clar&eacute; une ann&eacute;e pr&eacute;c&eacute;dente&nbsp;?</span></b>
+      <span class="lang-en">Some assistants have been able to backfile late returns going back
+      a few years, since France's general statute of limitations for income tax is around three years. Rules and
+      exceptions vary, so treat this as a starting point for a conversation with your local tax office, not a
+      guarantee &mdash; ask them directly about your specific situation before assuming you can backfile.</span>
+      <span class="lang-fr">Certains assistants ont pu d&eacute;poser des d&eacute;clarations tardives remontant &agrave; quelques
+      ann&eacute;es, le d&eacute;lai de prescription g&eacute;n&eacute;ral pour l'imp&ocirc;t sur le revenu en France &eacute;tant d'environ trois
+      ans. Les r&egrave;gles et exceptions varient, consid&eacute;rez donc ceci comme un point de d&eacute;part pour une
+      conversation avec votre centre des imp&ocirc;ts, pas une garantie &mdash; demandez-leur directement pour votre
+      situation avant de supposer que vous pouvez d&eacute;poser en retard.</span>
+    </div>
+
+    <h3 class="sub-title"><span class="lang-en">Documents Needed for Your First Declaration</span><span class="lang-fr">Documents n&eacute;cessaires pour votre premi&egrave;re d&eacute;claration</span></h3>
+    <ul>
+      <li><span class="lang-en">A copy of your ID (passport and visa)</span><span class="lang-fr">Une copie de votre pi&egrave;ce d'identit&eacute; (passeport et visa)</span></li>
+      <li><span class="lang-en">Your IBAN</span><span class="lang-fr">Votre IBAN</span></li>
+      <li><span class="lang-en">Your lease (bail), or other proof of housing matching your situation</span><span class="lang-fr">Votre bail, ou autre justificatif de logement correspondant &agrave; votre situation</span></li>
+      <li><span class="lang-en">If you're hosted rather than renting: an attestation d'h&eacute;bergement, plus a copy of your host's ID
+        and a utility bill (e.g. EDF) proving their address</span>
+        <span class="lang-fr">Si vous &ecirc;tes h&eacute;berg&eacute;(e) plut&ocirc;t que locataire&nbsp;: une attestation d'h&eacute;bergement, plus
+        une copie de la pi&egrave;ce d'identit&eacute; de votre h&ocirc;te et une facture (ex&nbsp;: EDF) prouvant son adresse</span></li>
+      <li><span class="lang-en">If living in a hotel: an attestation from the hotel confirming your stay</span><span class="lang-fr">Si vous vivez &agrave; l'h&ocirc;tel&nbsp;: une attestation de l'h&ocirc;tel confirmant votre s&eacute;jour</span></li>
+      <li><span class="lang-en">Your December payslip isn't strictly required, but doesn't hurt to include if you have it</span><span class="lang-fr">Votre fiche de paie de d&eacute;cembre n'est pas strictement requise, mais ne fait pas de mal si vous l'avez</span></li>
+    </ul>
+
+    <h3 class="sub-title"><span class="lang-en">Key Forms</span><span class="lang-fr">Formulaires cl&eacute;s</span></h3>
+    <div class="form-card">
+      <h3>Cerfa 2042 &mdash; <span class="lang-en">Main Income Tax Return</span><span class="lang-fr">D&eacute;claration principale de revenus</span></h3>
+      <p><span class="lang-en">The core annual return every assistant files. Covers personal details, your situation, and your income
+        for the year. As a first-time filer, you'll tick the box confirming this is your first declaration rather
+        than entering a fiscal number. If you're single (not married or PACS'd), you only fill in the
+        "d&eacute;clarant 1" section. Your department code will be <b>99</b>, used for anyone born outside France.
+        Find the current form at </span>
+        <span class="lang-fr">La d&eacute;claration annuelle principale que chaque assistant remplit. Couvre vos
+        informations personnelles, votre situation et vos revenus de l'ann&eacute;e. En tant que primo-d&eacute;clarant,
+        cochez la case confirmant qu'il s'agit de votre premi&egrave;re d&eacute;claration plut&ocirc;t que d'entrer un num&eacute;ro
+        fiscal. Si vous &ecirc;tes c&eacute;libataire (ni mari&eacute;(e) ni pacs&eacute;(e)), remplissez seulement la section
+        "d&eacute;clarant 1". Votre code d&eacute;partement sera <b>99</b>, utilis&eacute; pour toute personne n&eacute;e hors de
+        France. Trouvez le formulaire actuel sur </span>
+        <a href="https://www.impots.gouv.fr" target="_blank">impots.gouv.fr</a> &mdash;
+        <span class="lang-en">search "formulaire 2042" for the latest version, since the exact form updates yearly.</span><span class="lang-fr">cherchez "formulaire 2042" pour la derni&egrave;re version, le formulaire exact &eacute;tant mis &agrave; jour chaque ann&eacute;e.</span></p>
+    </div>
+    <div class="form-card">
+      <h3>Cerfa 3916 &mdash; <span class="lang-en">Foreign Bank Accounts</span><span class="lang-fr">Comptes bancaires &eacute;trangers</span></h3>
+      <p><span class="lang-en">Required for any non-French account you hold &mdash; including services like PayPal, Wise, or investment
+        platforms &mdash; filed separately for each account, every year. There's a financial penalty for
+        undeclared accounts, so don't skip this if it applies to you. Find the current form at</span>
+        <span class="lang-fr">Requis pour tout compte non fran&ccedil;ais que vous d&eacute;tenez &mdash; y compris des services
+        comme PayPal, Wise, ou des plateformes d'investissement &mdash; d&eacute;clar&eacute; s&eacute;par&eacute;ment pour chaque compte,
+        chaque ann&eacute;e. Il y a une p&eacute;nalit&eacute; financi&egrave;re pour les comptes non d&eacute;clar&eacute;s, ne n&eacute;gligez donc pas
+        cela si &ccedil;a s'applique &agrave; vous. Trouvez le formulaire actuel sur</span>
+        <a href="https://www.impots.gouv.fr" target="_blank">impots.gouv.fr</a> (<span class="lang-en">search "formulaire 3916"</span><span class="lang-fr">cherchez "formulaire 3916"</span>).</p>
+    </div>
+    <div class="form-card">
+      <h3>Cerfa 2047 &mdash; <span class="lang-en">Foreign Income</span><span class="lang-fr">Revenus &eacute;trangers</span></h3>
+      <p><span class="lang-en">Mainly relevant if you're a <b>renewing</b> assistant, to declare income earned in your home country
+        between contracts (for example, income from May&ndash;October if you had a gap between two contract
+        years). First-time assistants generally don't need this for income earned before arriving in France. Some
+        countries have tax treaties with France that prevent double taxation &mdash; confirm your own country's
+        situation. Find the current form at</span>
+        <span class="lang-fr">Principalement pertinent si vous &ecirc;tes un assistant qui <b>renouvelle</b>, pour
+        d&eacute;clarer les revenus per&ccedil;us dans votre pays entre deux contrats (par exemple, mai &agrave; octobre en cas
+        d'&eacute;cart entre deux ann&eacute;es de contrat). Les assistants de premi&egrave;re ann&eacute;e n'en ont g&eacute;n&eacute;ralement pas
+        besoin pour les revenus gagn&eacute;s avant leur arriv&eacute;e en France. Certains pays ont des conventions
+        fiscales avec la France &eacute;vitant la double imposition &mdash; confirmez la situation de votre propre pays.
+        Trouvez le formulaire actuel sur</span>
+        <a href="https://www.impots.gouv.fr" target="_blank">impots.gouv.fr</a>
+        (<span class="lang-en">search "formulaire 2047"</span><span class="lang-fr">cherchez "formulaire 2047"</span>).</p>
+    </div>
+
+    <div class="note-box">
+      <b><span class="lang-en">On the "pr&eacute;l&egrave;vement &agrave; la source" box (8HV on the main form):</span><span class="lang-fr">Sur la case "pr&eacute;l&egrave;vement &agrave; la source" (8HV sur le formulaire principal)&nbsp;:</span></b>
+      <span class="lang-en">this should normally
+      read <b>0,00</b> on your payslips, since an assistant's salary typically isn't high enough to have tax
+      withheld at source. Double-check your own payslips rather than assuming this box doesn't apply to you.</span>
+      <span class="lang-fr">cela devrait normalement afficher <b>0,00</b> sur vos fiches de paie, le salaire d'un
+      assistant n'&eacute;tant g&eacute;n&eacute;ralement pas assez &eacute;lev&eacute; pour un pr&eacute;l&egrave;vement &agrave; la source. V&eacute;rifiez vos
+      propres fiches de paie plut&ocirc;t que de supposer que cette case ne vous concerne pas.</span>
+    </div>
+
+    <p><span class="lang-en">Home-country tax obligations vary a lot by nationality, so it's worth checking your own country's rules
+      rather than assuming another country's approach applies to you. As one example: the US has a foreign earned
+      income exclusion that lets qualifying citizens exclude a set amount of foreign-earned income from US tax
+      each year (around $130,000&ndash;$132,900 depending on the tax year, adjusted annually for inflation) &mdash;
+      since assistant salaries fall well under this, many US assistants owe no US federal tax on this income,
+      though the exact figure and rules should be confirmed each tax season since they change yearly. If you're
+      Ugandan or from another country, a chat with a local tax advisor or your national revenue authority is the
+      safest way to confirm what, if anything, you owe at home.</span>
+      <span class="lang-fr">Les obligations fiscales dans votre pays d'origine varient beaucoup selon la
+      nationalit&eacute;, il vaut donc mieux v&eacute;rifier les r&egrave;gles de votre propre pays plut&ocirc;t que de supposer que
+      l'approche d'un autre pays s'applique &agrave; vous. Par exemple&nbsp;: les &Eacute;tats-Unis ont une exclusion de
+      revenus &eacute;trangers permettant aux citoyens &eacute;ligibles d'exclure un montant fixe de revenus &eacute;trangers de
+      l'imp&ocirc;t am&eacute;ricain chaque ann&eacute;e (environ 130&nbsp;000 &agrave; 132&nbsp;900$ selon l'ann&eacute;e fiscale, ajust&eacute; chaque
+      ann&eacute;e pour l'inflation) &mdash; le salaire d'un assistant &eacute;tant bien en dessous, beaucoup d'assistants
+      am&eacute;ricains ne doivent aucun imp&ocirc;t f&eacute;d&eacute;ral am&eacute;ricain sur ce revenu, bien que le montant exact et les
+      r&egrave;gles doivent &ecirc;tre confirm&eacute;s chaque saison fiscale car ils changent chaque ann&eacute;e. Si vous &ecirc;tes
+      ougandais(e) ou d'un autre pays, discuter avec un conseiller fiscal local ou votre administration fiscale
+      nationale est le moyen le plus s&ucirc;r de confirmer ce que vous devez, le cas &eacute;ch&eacute;ant, chez vous.</span></p>
+
+    <h2 class="section-title"><span class="lang-en">Paychecks</span><span class="lang-fr">Fiches de paie</span></h2>
+    <p><span class="lang-en">Access your payslips online at </span><span class="lang-fr">Acc&eacute;dez &agrave; vos fiches de paie en ligne sur </span><a href="https://ensap.gouv.fr" target="_blank">ensap.gouv.fr</a> &mdash;
+      <span class="lang-en">many assistants find they can't access this portal, in which case your academy secretary or rectorat can provide
+      copies directly.</span><span class="lang-fr">beaucoup d'assistants n'arrivent pas &agrave; acc&eacute;der &agrave; ce portail, auquel cas le secr&eacute;tariat de votre &eacute;cole ou le rectorat peut fournir des copies directement.</span></p>
+    <ul>
+      <li><span class="lang-en">Your first pay can take a while. If you need a <i>salary advance</i> (<i>avance sur salaire</i>), ask your school secretary early, as schools are advised to arrange this before about 10 October. The exact cut-off can vary, so confirm with your school</span><span class="lang-fr">Votre premi&egrave;re paie peut tarder. Si vous avez besoin d'une <i>avance sur salaire</i>, demandez-la t&ocirc;t &agrave; votre secr&eacute;tariat&nbsp;: il est conseill&eacute; aux &eacute;tablissements de la pr&eacute;parer avant le 10 octobre environ. La date limite exacte peut varier, confirmez-la avec votre &eacute;cole</span></li>
+      <li><span class="lang-en">To be paid, your academy's payroll office typically needs a bank RIB with a French bank address, a valid ID, a signed sworn statement (<i>d&eacute;claration sur l'honneur</i>) and your social security number</span><span class="lang-fr">Pour &ecirc;tre pay&eacute;(e), le service de paie de votre acad&eacute;mie demande g&eacute;n&eacute;ralement un RIB avec une adresse bancaire en France, une pi&egrave;ce d'identit&eacute; valide, une d&eacute;claration sur l'honneur sign&eacute;e et votre num&eacute;ro de s&eacute;curit&eacute; sociale</span></li>
+      <li><span class="lang-en">You start with a <i>provisional</i> INSEE number; apply for the permanent one quickly, because you need it to open your ENSAP account. Payslips are generally not sent on paper</span><span class="lang-fr">Vous commencez avec un num&eacute;ro INSEE <i>provisoire</i>&nbsp;; demandez vite le num&eacute;ro d&eacute;finitif, car il est n&eacute;cessaire pour ouvrir votre compte ENSAP. Les fiches de paie ne sont g&eacute;n&eacute;ralement pas envoy&eacute;es sur papier</span></li>
+      <li><span class="lang-en">Check that the "pr&eacute;l&egrave;vement &agrave; la source" (source deduction) line on your first
+        couple of paychecks shows 0%</span><span class="lang-fr">V&eacute;rifiez que la ligne "pr&eacute;l&egrave;vement &agrave; la source" affiche 0% sur vos premi&egrave;res fiches de paie</span></li>
+      <li><span class="lang-en">If you're unsure your pay is correct, comparing notes with other assistants in your academy group chat
+        can help confirm the expected amount</span>
+        <span class="lang-fr">Si vous doutez de l'exactitude de votre paie, comparer avec d'autres assistants dans le
+        groupe de discussion de votre acad&eacute;mie peut aider &agrave; confirmer le montant attendu</span></li>
+      <li><span class="lang-en">If you received two months of salary together (due to a late start) make sure the source deduction
+        reflects your real single-month salary, not the combined amount, or you risk being taxed as though you
+        earn that much every month</span>
+        <span class="lang-fr">Si vous avez re&ccedil;u deux mois de salaire ensemble (d&ucirc; &agrave; un d&eacute;marrage tardif),
+        assurez-vous que le pr&eacute;l&egrave;vement refl&egrave;te votre salaire mensuel r&eacute;el, pas le montant combin&eacute;, sinon
+        vous risquez d'&ecirc;tre impos&eacute;(e) comme si vous gagniez ce montant chaque mois</span></li>
+      <li><span class="lang-en">Any tax overpayment from an error like this gets refunded after you file your tax return</span><span class="lang-fr">Tout trop-per&ccedil;u d'imp&ocirc;t d&ucirc; &agrave; une telle erreur est rembours&eacute; apr&egrave;s votre d&eacute;claration</span></li>
+    </ul>
+
+    <div class="note-box">
+      <b><span class="lang-en">Haven't been paid in October?</span><span class="lang-fr">Pas pay&eacute;(e) en octobre&nbsp;?</span></b>
+      <span class="lang-en">This is unfortunately common &mdash; your first paycheck often doesn't
+      land until October or November (see Financial Reality on the Application page). Some assistants can apply
+      for an early payment, though approval isn't guaranteed. If you're not paid in October, contact your
+      Rectorat to confirm they've received your documents, and budget to cover both months yourself in the
+      meantime &mdash; there's unfortunately little else to be done but wait for November's payment.</span>
+      <span class="lang-fr">Cela arrive malheureusement souvent &mdash; votre premier salaire n'arrive souvent qu'en
+      octobre ou novembre (voir R&eacute;alit&eacute; Financi&egrave;re sur la page Candidature). Certains assistants peuvent
+      demander un paiement anticip&eacute;, bien que l'accord ne soit pas garanti. Si vous n'&ecirc;tes pas pay&eacute;(e) en
+      octobre, contactez votre rectorat pour confirmer qu'il a re&ccedil;u vos documents, et pr&eacute;voyez de couvrir les
+      deux mois vous-m&ecirc;me en attendant &mdash; il n'y a malheureusement pas grand-chose d'autre &agrave; faire
+      qu'attendre le paiement de novembre.</span>
+    </div>
+
+    <h3 class="sub-title"><span class="lang-en">Closing a Bank Account or Phone Plan</span><span class="lang-fr">Fermer un compte bancaire ou forfait t&eacute;l&eacute;phonique</span></h3>
+    <p><span class="lang-en">France still relies heavily on postal mail for this kind of thing. Most accounts can be closed by sending a
+      signed, dated letter stating your intended closure date (some providers, like Free Mobile, publish a free
+      template letter online) &mdash; or by booking an appointment with your bank or provider directly. Be
+      explicit about your intended closing date in the letter, or they may simply close the account the moment
+      they receive it. As covered above, leave your bank account open for a few months after your contract ends
+      to make sure any final paychecks and your prime are successfully received.</span>
+      <span class="lang-fr">La France d&eacute;pend encore beaucoup du courrier postal pour ce genre de d&eacute;marche. La
+      plupart des comptes peuvent &ecirc;tre ferm&eacute;s en envoyant une lettre sign&eacute;e et dat&eacute;e indiquant la date de
+      cl&ocirc;ture souhait&eacute;e (certains fournisseurs, comme Free Mobile, publient un mod&egrave;le gratuit en ligne) &mdash; ou
+      en prenant rendez-vous directement avec votre banque ou fournisseur. Soyez explicite sur la date de cl&ocirc;ture
+      souhait&eacute;e dans la lettre, sinon ils pourraient fermer le compte d&egrave;s r&eacute;ception. Comme mentionn&eacute;
+      ci-dessus, gardez votre compte bancaire ouvert quelques mois apr&egrave;s la fin de votre contrat pour vous
+      assurer de bien recevoir vos derniers salaires et votre prime.</span></p>
+
+    <h2 class="section-title"><span class="lang-en">The Prime (End-of-Contract Bonus)</span><span class="lang-fr">La prime (bonus de fin de contrat)</span></h2>
+    <p><span class="lang-en">Assistants are generally eligible for a "prime" (bonus) at the end of their contract &mdash; roughly 10% of
+      your total program salary, deposited any time between May and September depending on your academy. Ask a
+      mentor or your rectorat for a realistic timeline specific to your academy.</span>
+      <span class="lang-fr">Les assistants sont g&eacute;n&eacute;ralement &eacute;ligibles &agrave; une "prime" en fin de contrat &mdash;
+      environ 10% de votre salaire total du programme, vers&eacute;e entre mai et septembre selon l'acad&eacute;mie.
+      Demandez &agrave; un mentor ou &agrave; votre rectorat un d&eacute;lai r&eacute;aliste sp&eacute;cifique &agrave; votre acad&eacute;mie.</span></p>
+    <div class="note-box">
+      <b><span class="lang-en">Important:</span><span class="lang-fr">Important&nbsp;:</span></b> <span class="lang-en">if you close your French bank account before this payment arrives, you won't be able to
+      receive it. Keep your account open until you've confirmed the prime has been paid.</span>
+      <span class="lang-fr">si vous fermez votre compte bancaire fran&ccedil;ais avant l'arriv&eacute;e de ce paiement, vous ne
+      pourrez pas le recevoir. Gardez votre compte ouvert jusqu'&agrave; confirmation du versement de la prime.</span>
+    </div>
+    <p><span class="lang-en">Prime simulator: </span><span class="lang-fr">Simulateur de prime&nbsp;: </span><a href="https://code.travail.gouv.fr/outils/indemnite-precarite" target="_blank">code.travail.gouv.fr</a></p>
+
+    <h2 class="section-title"><span class="lang-en">Unemployment (Ch&ocirc;mage)</span><span class="lang-fr">Ch&ocirc;mage</span></h2>
+    <p><span class="lang-en">Assistants are <b>not</b> eligible for unemployment benefits after their contract ends. Unlike standard
+      French employees, assistant paychecks don't include contributions toward unemployment insurance, so there's
+      nothing to draw from afterward. EU citizens should research their own specific eligibility rules, as these
+      may differ.</span>
+      <span class="lang-fr">Les assistants ne sont <b>pas</b> &eacute;ligibles aux allocations ch&ocirc;mage apr&egrave;s la fin de
+      leur contrat. Contrairement aux employ&eacute;s fran&ccedil;ais standards, les fiches de paie des assistants
+      n'incluent pas de cotisations ch&ocirc;mage, il n'y a donc rien &agrave; en tirer ensuite. Les citoyens de l'UE
+      devraient se renseigner sur leurs propres r&egrave;gles d'&eacute;ligibilit&eacute;, qui peuvent diff&eacute;rer.</span></p>
+
+    <h2 class="section-title"><span class="lang-en">Getting Help: Your Rights &amp; Unions</span><span class="lang-fr">Obtenir de l'aide&nbsp;: vos droits et les syndicats</span></h2>
+    <p><span class="lang-en">Workers have rights in France, and that includes language assistants. Some assistants each year run into
+      real trouble getting paid, receiving payslips, transport reimbursements, or contracts on time. If that
+      happens to you, you're not without options.</span>
+      <span class="lang-fr">Les travailleurs ont des droits en France, et cela inclut les assistants de langue.
+      Chaque ann&eacute;e, certains assistants rencontrent de r&eacute;els probl&egrave;mes pour &ecirc;tre pay&eacute;s, recevoir leurs
+      fiches de paie, remboursements de transport, ou contrats &agrave; temps. Si cela vous arrive, vous n'&ecirc;tes pas
+      sans options.</span></p>
+
+    <div class="step-box">
+      <p style="margin-bottom:8px;"><span class="lang-en">A teachers' union, <b>Force Ouvri&egrave;re</b>, has a contact experienced
+        specifically with language assistant issues: <b>Marie-Laetitia</b>. Since she works within the teachers'
+        section of the union, she can typically respond in your preferred language. The union has branches all
+        over France.</span>
+        <span class="lang-fr">Un syndicat d'enseignants, <b>Force Ouvri&egrave;re</b>, a un contact sp&eacute;cialis&eacute; dans les
+        probl&egrave;mes des assistants de langue&nbsp;: <b>Marie-Laetitia</b>. Travaillant au sein de la section
+        enseignants du syndicat, elle peut g&eacute;n&eacute;ralement r&eacute;pondre dans la langue de votre choix. Le syndicat a
+        des antennes partout en France.</span></p>
+      <ul style="margin-bottom:0;">
+        <li><span class="lang-en">Email: </span><span class="lang-fr">E-mail&nbsp;: </span><a href="mailto:snfolc@udfo75.net">snfolc@udfo75.net</a></li>
+        <li><span class="lang-en">Phone / WhatsApp: </span><span class="lang-fr">T&eacute;l&eacute;phone / WhatsApp&nbsp;: </span>06 67 98 40 70</li>
+        <li><span class="lang-en">Website: </span><span class="lang-fr">Site web&nbsp;: </span><a href="https://www.force-ouvriere.fr/" target="_blank">force-ouvriere.fr</a></li>
+        <li><span class="lang-en">Cost to join: around &euro;25/year &mdash; membership simply lapses if you don't renew, no exit process needed</span><span class="lang-fr">Co&ucirc;t d'adh&eacute;sion&nbsp;: environ 25&euro;/an &mdash; l'adh&eacute;sion expire simplement si vous ne la renouvelez pas, aucune d&eacute;marche de sortie n&eacute;cessaire</span></li>
+      </ul>
+    </div>
+
+    <div class="note-box">
+      <b><span class="lang-en">Why joining can matter:</span><span class="lang-fr">Pourquoi adh&eacute;rer peut faire la diff&eacute;rence&nbsp;:</span></b>
+      <span class="lang-en">a Rectorat isn't obliged to meet individually with a language assistant, but
+      it <i>is</i> required to meet with union representatives &mdash; and that's often where unresolved issues
+      actually get fixed.</span>
+      <span class="lang-fr">un rectorat n'est pas oblig&eacute; de rencontrer individuellement un assistant de langue,
+      mais il <i>doit</i> rencontrer les repr&eacute;sentants syndicaux &mdash; et c'est souvent l&agrave; que les probl&egrave;mes
+      non r&eacute;solus se r&egrave;glent r&eacute;ellement.</span>
+    </div>
+
+    <p><b><span class="lang-en">A real example:</span><span class="lang-fr">Un exemple r&eacute;el&nbsp;:</span></b> <span class="lang-en">in one past case, dozens of assistants in the acad&eacute;mie de Paris went unpaid
+      for months. Those who joined Force Ouvri&egrave;re were able to escalate the issue through official
+      channels, and it was eventually resolved &mdash; they received their back pay, and changes were made to how
+      assistant paperwork was handled going forward.</span>
+      <span class="lang-fr">dans un cas pass&eacute;, des dizaines d'assistants de l'acad&eacute;mie de Paris n'ont pas &eacute;t&eacute;
+      pay&eacute;s pendant des mois. Ceux qui ont rejoint Force Ouvri&egrave;re ont pu faire remonter le probl&egrave;me par les
+      canaux officiels, et il a fini par &ecirc;tre r&eacute;solu &mdash; ils ont re&ccedil;u leur salaire en retard, et des
+      changements ont &eacute;t&eacute; apport&eacute;s &agrave; la gestion des dossiers des assistants par la suite.</span></p>
+
+    <p style="font-size:13.5px; color:var(--ink-soft);"><i><span class="lang-en">Contact details and membership costs can change &mdash; confirm the current information directly on the union's website before reaching out.</span><span class="lang-fr">Les coordonn&eacute;es et co&ucirc;ts d'adh&eacute;sion peuvent changer &mdash; confirmez les informations actuelles directement sur le site du syndicat avant de les contacter.</span></i></p>
+  </div>
+
+  
+{% endblock %}

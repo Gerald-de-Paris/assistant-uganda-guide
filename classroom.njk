@@ -1,0 +1,293 @@
+---
+permalink: classroom.html
+title: "Classroom Toolkit | Assistant Uganda"
+description: "Ideas, games and lesson plans for Ugandan language assistants teaching English in French schools, from maternelle to lycée, with Uganda-based examples."
+ogTitle: "Classroom Toolkit | Assistant Uganda"
+ogDescription: "Ideas, games and lesson plans for Ugandan language assistants teaching English in French schools, from maternelle to lycée, with Uganda-based examples."
+canon: "/classroom.html"
+afterLang: ""
+langExtra: ""
+pageLocked: false
+---
+{% extends "base.njk" %}
+{% block css %}
+  :root {
+    --blue: #1B3A6B; --red: #B23A2E; --gold: #D9A441;
+    --cream: #F7F4EC; --ink: #232220; --ink-soft: #5A5850;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Source Serif 4', Georgia, serif; background: var(--cream); color: var(--ink); line-height: 1.65; user-select: none; -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; animation: fadeIn 0.5s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; color: var(--blue); font-weight: 600; letter-spacing: -0.3px; }
+  a { color: var(--blue); text-decoration: underline; }
+  nav a { text-decoration: none; }
+
+  .ribbon { height: 6px; display: flex; }
+  .ribbon div { flex: 1; }
+  .ribbon .b1 { background: var(--blue); } .ribbon .b2 { background: var(--gold); } .ribbon .b3 { background: var(--red); }
+
+  nav { background: var(--blue); padding: 14px 40px; display: flex; flex-wrap: wrap; gap: 24px; font-family: 'Inter', sans-serif; }
+  nav a { color: var(--cream); font-size: 13.5px; opacity: 0.85; letter-spacing: 0.2px; transition: opacity 0.15s ease; }
+  nav a:hover { opacity: 1; text-decoration: underline; }
+
+  .content-wrap { max-width: 800px; margin: 0 auto; padding: 50px 40px 70px; }
+  .eyebrow { color: var(--red); font-size: 12.5px; letter-spacing: 2px; text-transform: uppercase; font-weight: 600; margin-bottom: 10px; font-family: 'Inter', sans-serif; }
+  h1.page-title { font-size: 32px; margin-bottom: 10px; }
+  p.lead { font-size: 15.5px; color: var(--ink-soft); margin-bottom: 20px; }
+  h2.section-title { font-size: 21px; margin-top: 38px; margin-bottom: 12px; border-bottom: 2px solid var(--gold); padding-bottom: 6px; }
+  h3.sub-title { font-size: 16.5px; margin-top: 20px; margin-bottom: 8px; color: var(--red); }
+  p { margin-bottom: 14px; font-size: 15.5px; }
+  ul, ol { margin: 0 0 14px 20px; font-size: 15px; }
+  li { margin-bottom: 6px; }
+
+  .note-box { background: white; border-left: 4px solid var(--red); padding: 14px 18px; margin: 18px 0; font-size: 14.5px; border-radius: 4px; }
+  .step-box { background: white; border: 1px solid #e7e2d3; border-radius: 8px; padding: 18px 20px; margin: 14px 0; }
+  .deadline-tag {
+    display: inline-block; background: var(--red); color: white; font-size: 12.5px;
+    font-weight: 700; padding: 4px 12px; border-radius: 20px; margin-bottom: 10px;
+  }
+
+  .provider-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 14px 0 20px; }
+  .provider-card { background: white; border: 1px solid #e7e2d3; border-radius: 8px; padding: 16px 18px; }
+  .provider-card h3 { font-size: 16px; margin-bottom: 6px; color: var(--blue); }
+  .provider-card ul { margin: 6px 0 0 16px; font-size: 13.5px; }
+
+  .vocab-list { margin: 10px 0 20px; font-size: 14.5px; }
+  .vocab-list li { list-style: none; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid #e7e2d3; }
+  .vocab-list .term { font-weight: 700; color: var(--blue); }
+
+  .region-list { margin: 10px 0 20px; }
+  .region-item { background: white; border: 1px solid #e7e2d3; border-radius: 8px; padding: 14px 18px; margin-bottom: 10px; }
+  .region-item .rname { font-weight: 700; color: var(--blue); font-size: 15px; display: block; margin-bottom: 4px; }
+  .region-item p { font-size: 14px; margin-bottom: 4px; }
+
+  .option-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 14px 0 20px; }
+  .option-card { background: white; border: 1px solid #e7e2d3; border-radius: 8px; padding: 14px 16px; }
+  .option-card h3 { font-size: 15px; margin-bottom: 5px; color: var(--red); }
+  .option-card p { font-size: 13.5px; margin-bottom: 0; }
+
+  footer { background: var(--blue); color: var(--cream); text-align: center; padding: 24px 20px; font-size: 12.5px; opacity: 0.9; }
+
+  @media (max-width: 600px) {
+    nav { padding: 12px 20px; gap: 14px; }
+    .content-wrap { padding: 30px 20px 50px; }
+  }
+
+  .lang-toggle-btn {
+    background: transparent; border: 1.5px solid var(--cream); color: var(--cream);
+    padding: 5px 14px; border-radius: 20px; font-size: 12.5px; font-weight: 600; cursor: pointer; margin-left: auto;
+    font-family: 'Inter', sans-serif; transition: background 0.15s ease;
+  }
+  .lang-toggle-btn:hover { background: rgba(255,255,255,0.15); }
+  body.lang-fr .lang-en { display: none; }
+  body:not(.lang-fr) .lang-fr { display: none; }
+
+  /* ---------- SITE LOCK / "COMING SOON" OVERLAY ---------- */
+  body.site-locked > *:not(.site-lock-overlay) {
+    filter: blur(10px);
+    pointer-events: none;
+    user-select: none;
+  }
+  .site-lock-overlay {
+    position: fixed; inset: 0; z-index: 9999;
+    background: rgba(247,244,236,0.85);
+    display: flex; align-items: center; justify-content: center;
+    padding: 30px; text-align: center;
+  }
+  .site-lock-overlay .box {
+    max-width: 440px; background: white; border: 1px solid #e7e2d3; border-radius: 12px;
+    padding: 40px 32px; box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+  }
+  .site-lock-overlay h2 { margin-bottom: 10px; font-size: 22px; }
+  .site-lock-overlay p { color: var(--ink-soft); font-size: 14.5px; margin-bottom: 0; }
+{% endblock %}
+
+{% block content %}
+  <div class="content-wrap">
+    <p class="eyebrow">In the Classroom</p>
+    <h1 class="page-title">Classroom Toolkit</h1>
+    <p class="lead">Practical ideas for teaching English to French pupils from nursery to sixth form, written for Ugandan
+      assistants. Use what fits, adapt the rest, and bring your own Uganda into every lesson. Your teachers know their pupils
+      best, so always agree your plans with them first.</p>
+
+    <div class="note-box"><b>Where this comes from.</b> These notes are a general collection of classroom ideas written in our own
+      words, adapted from what assistants in different countries have shared. Games like bingo, charades and hangman are
+      traditional and free for anyone to use. The examples here are set in Uganda.</div>
+
+    <h2 class="section-title">Your Role in One Page</h2>
+    <div class="step-box">
+      <ul>
+        <li>You are the <b>assistant</b>, not the class teacher. You support the teacher with spoken English, vocabulary,
+          simple sentences and everyday expressions.</li>
+        <li>Your first job is to make pupils curious about English and about the places English connects them to, including Uganda.</li>
+        <li>You are an adult in the room, not a classmate. Stay warm and approachable, but be clear about limits so lessons stay respectful.</li>
+        <li>You are never alone in this. If something worries you, speak to your class teacher or your <i>professeur r&eacute;f&eacute;rent</i>.</li>
+      </ul>
+    </div>
+
+    <h2 class="section-title">Working With Your Teachers</h2>
+    <div class="step-box">
+      <ul>
+        <li>Ask in your first week what the class is learning this term and what the teacher hopes you will cover.</li>
+        <li>Find out what pupils already know, and whether it is their first contact with English.</li>
+        <li>Set a small goal for each class group each week, and tell the teacher in advance if you want to lead a specific activity.</li>
+        <li>Ask for the teaching materials the school already has, especially flashcards for the current vocabulary.</li>
+        <li>Teachers work differently. Some give you free rein, others plan every minute and hand you a script. Ask early, so you are neither lost nor caught unprepared.</li>
+        <li>Ask for honest feedback after your first few sessions, then adjust.</li>
+        <li>Let the teacher help you with discipline. It is normal and wise.</li>
+      </ul>
+    </div>
+
+    <h2 class="section-title">Know the Age Groups</h2>
+    <div class="option-grid">
+      <div class="option-card"><h3>Maternelle (3&ndash;6)</h3><p>Petite, moyenne and grande section. Short attention spans and lots of energy. Songs, movement, objects and picture cards work best.</p></div>
+      <div class="option-card"><h3>CP &amp; CE1 (6&ndash;8)</h3><p>Mostly spoken work, little writing, often about 30-minute sessions. Routines, songs, flashcard games and simple role play.</p></div>
+      <div class="option-card"><h3>CE2 to CM2 (8&ndash;11)</h3><p>More writing and longer sessions, often about an hour. Recap old vocabulary, add new words, practise questions and answers, then short descriptions.</p></div>
+      <div class="option-card"><h3>Coll&egrave;ge (11&ndash;15)</h3><p>Pupils are building grammar and confidence. Short speaking tasks, pairs, games with a language goal, and plenty of encouragement.</p></div>
+      <div class="option-card"><h3>Lyc&eacute;e (15&ndash;18)</h3><p>Conversation, opinions and debate. Topics from their lives such as phones, social media, travel and careers work well.</p></div>
+    </div>
+    <p style="font-size:13.5px;color:var(--ink-soft);">Session lengths differ between schools. Treat the times above as a starting guess and confirm yours with the teacher.</p>
+
+    <h2 class="section-title">Maternelle: Keep It Short, Physical and Fun</h2>
+    <div class="step-box">
+      <ul>
+        <li><b>Songs and action rhymes.</b> Body-part songs, weather songs and seasonal songs. Do the actions with them.</li>
+        <li><b>Book reading.</b> Read a picture book, point to objects, and invite the group to repeat the words.</li>
+        <li><b>Flashcard games.</b> Happy families, "point to&hellip;", and "what is missing?".</li>
+        <li><b>A daily routine.</b> Greeting, counting, the alphabet, and how the children feel today.</li>
+        <li><b>Object hunts.</b> Ask them to find something red, or something to write with, in the classroom.</li>
+        <li><b>Plan for improvising.</b> If a plan flops after three minutes, switch to a song and carry on.</li>
+      </ul>
+      <p style="margin-top:8px;"><b>Avoid:</b> activities that are too hard, too many activities in one session, forcing a child to speak, depending entirely on technology, and being alone with one pupil in a classroom or corridor.</p>
+    </div>
+
+    <h2 class="section-title">Primaire: Games That Teach Vocabulary and Sentences</h2>
+    <p>Most of these need only a board, paper and pens. Always give an example first, set a time limit, and let pupils check meanings in their books or on a word list.</p>
+    <div class="option-grid">
+      <div class="option-card"><h3>Theme bingo</h3><p>Pick a theme (colours, animals, fruit). Pupils write 16 theme words in a 4&times;4 grid, in any order. Call words at random. First straight line shouts "Bingo!". Play again with a new theme. For a group version, let teams fill one big paper together.</p></div>
+      <div class="option-card"><h3>Word search</h3><p>Choose 8&ndash;12 words on one theme and hide them in a letter grid, across, down and diagonally, then fill the gaps with random letters. Teams race to find the most words.</p></div>
+      <div class="option-card"><h3>Letter-pool words</h3><p>Each pupil in a team gives the first and last letters of their own name. The team writes as many English words as it can from that pool before time runs out, then reads out and uses some in sentences.</p></div>
+      <div class="option-card"><h3>Dictionary race</h3><p>Give each pupil a French&ndash;English dictionary. Say "Look for the word&hellip;" and the first to find it and call out the French meaning scores a point.</p></div>
+      <div class="option-card"><h3>Draw and guess</h3><p>Two teams, a board split in two. One pupil from each team draws a word, with no letters or numbers allowed. Teammates shout the guess in English.</p></div>
+      <div class="option-card"><h3>Charades</h3><p>Write short sentences on slips of paper (He goes swimming every week). One pupil acts, the team guesses the full sentence within the time limit.</p></div>
+      <div class="option-card"><h3>Running dictation</h3><p>Stick short texts around the room. One partner runs to read, memorises a chunk, runs back and dictates it. The other writes. The first accurate pair wins.</p></div>
+      <div class="option-card"><h3>Directions game</h3><p>Teach go straight, turn left, turn right, stop. Put pictures of places on the board (school, market, health centre, church, bus stop). A blindfolded pupil draws a line to the place while teammates give directions.</p></div>
+      <div class="option-card"><h3>Paper-bag skit</h3><p>Give each group a bag with several everyday objects. They invent a short scene using every object and perform it in English.</p></div>
+      <div class="option-card"><h3>Scattergories</h3><p>Pupils suggest categories (river, food, animal, country). Pick a letter, shout GO, and groups write one answer per category starting with that letter. Unique answers score.</p></div>
+      <div class="option-card"><h3>Simon says</h3><p>Great for body parts and commands. "Simon says touch your nose." No "Simon says", no action.</p></div>
+      <div class="option-card"><h3>Telephone whisper</h3><p>Whisper a sentence along a line. The last pupil says what they heard. Good for listening and pronunciation.</p></div>
+      <div class="option-card"><h3>Kim's game</h3><p>Show nine pictures or objects for 30 seconds. Cover or remove them and ask teams to recall as many as possible in English.</p></div>
+      <div class="option-card"><h3>Baggage claim</h3><p>Pupils write facts about themselves on a "bag" card, cards are shuffled, and each pupil walks round asking questions to find the owner of the card they picked up.</p></div>
+      <div class="option-card"><h3>Hangman and word wheel</h3><p>Classic quick fillers. Make a spinning wheel online with categories or questions for turns and speaking prompts.</p></div>
+    </div>
+
+    <h3 class="sub-title">Story time that builds vocabulary</h3>
+    <div class="step-box">
+      <ol>
+        <li>Tell a short story, or invite pupils to share one in French if you need to unlock them.</li>
+        <li>Ask pupils to catch one new or hard word each and write it on the board.</li>
+        <li>Break the word into sounds, say it slowly and have the class repeat.</li>
+        <li>Give the meaning (in French if needed) and ask pupils to build a new sentence with each word.</li>
+        <li>Finish with a few comprehension questions and one question about the lesson of the story.</li>
+      </ol>
+      <p>Choose short folk tales, ideally from Uganda, with a clear message about honesty, kindness or patience. Tell them in your own words, pause often to check understanding, and keep the vocabulary list to about five words.</p>
+    </div>
+
+    <h2 class="section-title">Coll&egrave;ge and Lyc&eacute;e: Speaking Tasks That Work</h2>
+    <div class="step-box">
+      <ul>
+        <li><b>First-day dialogue.</b> In pairs, pupils imagine meeting a new classmate and write a short dialogue to become friends.</li>
+        <li><b>Two truths and a lie, "presentation" version.</b> Pupils introduce a partner and slip in false details. The class stands up whenever they hear a false one.</li>
+        <li><b>Describe an imaginary person.</b> Put lists of appearance, clothes, colours and personality words on the board. Pairs invent a person and describe them.</li>
+        <li><b>Lost at the airport.</b> One pupil describes a person to a shop assistant to help find them. Good for physical description and polite requests.</li>
+        <li><b>Hot seat.</b> One pupil answers questions from the class in character, as themselves, or as a famous person.</li>
+        <li><b>Picture description.</b> Show a photo and ask what is happening, what happened before, and what happens next.</li>
+        <li><b>Short video, then summary.</b> Show a clip, then have groups summarise it. Test every video before the lesson.</li>
+        <li><b>Story continuation.</b> Each pupil adds one sentence to a story.</li>
+        <li><b>Pick and act (verbs and tenses).</b> Pupils pick a slip such as "jump and hurt your leg" and act it out. The partner names the verbs and says a sentence in the present, past and continuous forms. Three points for every correct sentence.</li>
+        <li><b>Have you ever&hellip;?</b> Everyone writes yes or no, then one pupil asks and others answer "Yes, I have" or "No, I haven't". It practises the present perfect and helps the class get to know each other.</li>
+        <li><b>Human numbers.</b> Pupils hold large digit cards. Call out a number such as 901 and the right pupils must line up in order within ten seconds.</li>
+        <li><b>Mini projects.</b> Readers prepare a short news bulletin, artists make a small magazine about their country, musicians write a few lines of lyrics to a simple beat.</li>
+        <li><b>Quiz board.</b> Draw a grid with categories (About me, General knowledge, Uganda, Class topics, Pronunciation) and point values. Include tongue twisters, numbers to read aloud, or pairs like ship and sheep.</li>
+      </ul>
+    </div>
+    <h3 class="sub-title">Discussion topics older pupils enjoy</h3>
+    <ul>
+      <li>Smartphones and screen time: how much is too much?</li>
+      <li>Cyberbullying: what it is, how it feels, what helps.</li>
+      <li>Online fraud and fake news. A good Ugandan angle is mobile money scams: how they work and how people protect themselves.</li>
+      <li>Careers: ask pupils to name jobs they want, the tools they would use and key words connected with them.</li>
+      <li>How life is similar and different in Uganda and France: school day, food, transport, music, family.</li>
+    </ul>
+    <p>Prepare a few guiding questions in advance, give pupils thinking time before speaking, and treat sensitive topics with care. Pupils may have experienced what you are discussing.</p>
+
+    <h2 class="section-title">Bring Uganda Into the Classroom</h2>
+    <p>French pupils are usually delighted when the assistant shares real life from home. Choose simple, true and positive things, show pictures, and invite questions. Say what you know, and say "I don't know" when you don't.</p>
+    <div class="option-grid">
+      <div class="option-card"><h3>Where and what</h3><p>Uganda is in East Africa, on the equator, with Kampala as its capital. English and Swahili are official languages, and many Ugandans speak a local language at home too.</p></div>
+      <div class="option-card"><h3>Nature</h3><p>Lake Victoria, the source of the Nile near Jinja, the Rwenzori mountains and the mountain gorillas of the south-west make a great picture set.</p></div>
+      <div class="option-card"><h3>Food</h3><p>Matooke, groundnut sauce, posho, chapati, mandazi and the street favourite called rolex (a chapati rolled around an egg omelette). Bring a recipe card or a picture quiz.</p></div>
+      <div class="option-card"><h3>Greetings</h3><p>Teach a few Luganda words: <i>Oli otya?</i> (how are you?), <i>Bulungi</i> (fine), <i>Webale</i> (thank you). Ask pupils to greet each other.</p></div>
+      <div class="option-card"><h3>Names</h3><p>In Buganda, twins have special names such as Wasswa and Babirye (first-born twins) and Kato and Nakato (second-born twins). Their parents are called Ssalongo and Nnalongo. Ask pupils what their own names mean, or when they were chosen.</p></div>
+      <div class="option-card"><h3>Games</h3><p>Omweso is a traditional board game played with seeds in rows of holes, like the mancala family of games. Show a picture or draw the board. Ludo is also hugely popular. Teach a skipping or hand-clapping game from your own childhood.</p></div>
+      <div class="option-card"><h3>Music and dance</h3><p>Bakisimba is a Baganda dance, and Larakaraka is an Acholi dance. Show a short clip (screened in advance) and teach one easy step. Ask your local community which songs they would suggest.</p></div>
+      <div class="option-card"><h3>Arts and crafts</h3><p>Paper-bead jewellery, basket weaving and bark cloth are well-known Ugandan crafts. Pupils can try paper beads, weave paper strips, or design a pattern in Uganda&rsquo;s flag colours: black, yellow and red.</p></div>
+      <div class="option-card"><h3>School life</h3><p>Pupils love comparing uniforms, school meals, break time games and how they get to school. Prepare a few photos of a typical day.</p></div>
+    </div>
+    <div class="note-box"><b>Share Uganda fairly.</b> Show modern, varied places as well as villages and wildlife. Pupils may arrive with stereotypes of Africa as one country and one story. Calmly say that Uganda has its own cities, languages, universities and traditions, and let a few good pictures do the work.</div>
+    <p><b>Questions pupils often ask:</b> Do you have lions? Is it always hot? Do you eat insects? Do you speak French? What do you eat? Is Uganda dangerous? Prepare a calm, honest, short answer to each, in simple English.</p>
+
+    <h2 class="section-title">Pupils With Extra Needs</h2>
+    <div class="step-box">
+      <p><b>ULIS</b> classes support pupils with learning or developmental differences. These pupils may be accompanied by an <b>AESH</b>, a classroom support worker. Welcome them in the class, invite them to take part, never force them, and ask the teacher or AESH what helps.</p>
+      <p><b>Young pupils talk without a filter.</b> A child may say something blunt or unkind. Stay calm. If you feel hurt or threatened, tell the class teacher or your <i>professeur r&eacute;f&eacute;rent</i> and do not carry it alone.</p>
+    </div>
+
+    <h2 class="section-title">Planning a Session</h2>
+    <div class="step-box">
+      <h3 class="sub-title" style="margin-top:0;">A 30-minute primary session</h3>
+      <ol>
+        <li>Greeting routine and "How do you feel today?" (3 min)</li>
+        <li>Quick review of last week&rsquo;s words with flashcards (5 min)</li>
+        <li>New vocabulary: say, repeat, point, mime (8 min)</li>
+        <li>Game that uses the words (10 min)</li>
+        <li>Short song or goodbye routine (4 min)</li>
+      </ol>
+      <h3 class="sub-title">A 55-minute lyc&eacute;e session</h3>
+      <ol>
+        <li>Warm-up question on the board (5 min)</li>
+        <li>New topic input: picture, clip, or short text (10 min)</li>
+        <li>Pair work with a speaking goal (15 min)</li>
+        <li>Whole-class sharing and light correction (15 min)</li>
+        <li>Quick game or exit question (10 min)</li>
+      </ol>
+      <p style="margin-top:10px;"><b>Always:</b> prepare before class, bring a backup activity, do not over-plan, adjust your vocabulary to the age group, and keep pupils busy and involved.</p>
+    </div>
+
+    <h2 class="section-title">Mini Vocabulary for the Classroom</h2>
+    <ul class="vocab-list">
+      <li><span class="term">Maternelle</span> &mdash; nursery and pre-school years, ages 3 to 6.</li>
+      <li><span class="term">Primaire</span> &mdash; primary school: CP, CE1, CE2, CM1, CM2.</li>
+      <li><span class="term">Coll&egrave;ge / Lyc&eacute;e</span> &mdash; lower and upper secondary school.</li>
+      <li><span class="term">Prof r&eacute;f&eacute;rent</span> &mdash; the teacher who looks after you at school.</li>
+      <li><span class="term">ULIS</span> &mdash; school unit for pupils with learning or developmental differences.</li>
+      <li><span class="term">AESH</span> &mdash; classroom assistant who supports pupils with special needs.</li>
+      <li><span class="term">FLA</span> &mdash; foreign language assistant (you).</li>
+      <li><span class="term">Flashcard / carte image</span> &mdash; picture card for a word.</li>
+    </ul>
+
+    <h2 class="section-title">Where to Find Free Materials</h2>
+    <ul>
+      <li><a href="https://learnenglishkids.britishcouncil.org/" target="_blank" rel="noopener" style="color:var(--blue);text-decoration:underline;">LearnEnglish Kids (British Council)</a> for songs, stories and games</li>
+      <li><a href="https://supersimple.com/" target="_blank" rel="noopener" style="color:var(--blue);text-decoration:underline;">Super Simple</a> for action songs and simple videos</li>
+      <li><a href="https://www.canva.com/" target="_blank" rel="noopener" style="color:var(--blue);text-decoration:underline;">Canva</a> for making your own flashcards and posters</li>
+      <li>Your school&rsquo;s own cupboard, library and the teacher&rsquo;s textbooks</li>
+      <li>Other assistants, who often share lesson ideas in group chats</li>
+    </ul>
+    <p>AI tools can help you brainstorm, but never rely on them alone. Check facts, keep activities age-appropriate, and always screen any video before you show it.</p>
+
+    <div class="note-box"><b>Remember:</b> you do not have to be a trained teacher. Be prepared, be kind, be curious, and have fun. Expect drawings and hugs from the little ones.</div>
+  </div>
+
+  
+{% endblock %}

@@ -1,0 +1,329 @@
+---
+permalink: index.html
+title: "Assistant Uganda | A Guide to Surviving Your Assistantship in France"
+description: "Guide non officiel pour les Ougandais candidats au programme d'assistants de langue en France (TAPIF/ALVE). Unofficial guide for Ugandan applicants."
+ogTitle: "Assistant Uganda | Guide du programme d'assistants de langue en France"
+ogDescription: "Guide non officiel pour les Ougandais candidats au programme d'assistants de langue en France (TAPIF/ALVE). Unofficial guide for Ugandan applicants."
+canon: "/"
+afterLang: ""
+langExtra: ""
+pageLocked: false
+---
+{% extends "base.njk" %}
+{% block css %}
+  /* ---------- COLOR TOKENS ----------
+     These are our approved brand colors.
+     Using variables means if we ever want to change a color,
+     we only change it here, once, instead of everywhere. */
+  :root {
+    --blue: #1B3A6B;
+    --red: #B23A2E;
+    --gold: #D9A441;
+    --cream: #F7F4EC;
+    --ink: #232220;
+    --ink-soft: #5A5850;
+  }
+
+  /* ---------- BASIC RESET ---------- */
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.65;
+    animation: fadeIn 0.5s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  h1, h2, h3 {
+    font-family: 'Fraunces', Georgia, serif;
+    color: var(--blue);
+    font-weight: 600;
+    letter-spacing: -0.3px;
+  }
+
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  /* ---------- TOP TRICOLOR + GOLD RIBBON ---------- */
+  .ribbon {
+    height: 6px;
+    display: flex;
+  }
+  .ribbon div { flex: 1; }
+  .ribbon .b1 { background: var(--blue); }
+  .ribbon .b2 { background: var(--gold); }
+  .ribbon .b3 { background: var(--red); }
+
+  /* ---------- NAVIGATION MENU ---------- */
+  nav {
+    background: var(--blue);
+    padding: 14px 40px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    font-family: 'Inter', sans-serif;
+  }
+  nav a {
+    color: var(--cream);
+    font-size: 13.5px;
+    opacity: 0.85;
+    letter-spacing: 0.2px;
+    transition: opacity 0.15s ease;
+  }
+  nav a:hover {
+    opacity: 1;
+    text-decoration: underline;
+  }
+
+  /* ---------- HERO SECTION ---------- */
+  .hero {
+    position: relative;
+    padding: 60px 40px 50px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .eyebrow {
+    color: var(--red);
+    font-size: 12.5px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 14px;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .divider {
+    width: 56px;
+    height: 2px;
+    background: var(--gold);
+    margin: 0 0 22px;
+  }
+
+  .hero h1 {
+    font-size: 40px;
+    line-height: 1.25;
+    max-width: 620px;
+    margin-bottom: 18px;
+  }
+
+  .hero p.subtitle {
+    color: var(--ink-soft);
+    font-size: 17px;
+    font-style: italic;
+    max-width: 540px;
+    margin-bottom: 30px;
+  }
+
+  .hero .buttons a {
+    display: inline-block;
+    padding: 13px 24px;
+    border-radius: 6px;
+    font-size: 13.5px;
+    font-weight: 500;
+    margin-right: 14px;
+    margin-bottom: 10px;
+    font-family: 'Inter', sans-serif;
+    letter-spacing: 0.2px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .hero .buttons a:hover {
+    transform: translateY(-2px);
+  }
+  .btn-primary {
+    background: var(--blue);
+    color: var(--cream) !important;
+    box-shadow: 0 4px 14px rgba(27,58,107,0.25);
+  }
+  .btn-secondary {
+    background: transparent;
+    border: 1.5px solid var(--blue);
+    color: var(--blue) !important;
+  }
+
+  /* ---------- SECTION CARDS (links to the rest of the site) ---------- */
+  .sections {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px 40px 60px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+  }
+
+  .card {
+    background: white;
+    border: 1px solid #e7e2d3;
+    border-radius: 10px;
+    padding: 22px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(27,58,107,0.12);
+  }
+  .card h3 {
+    font-size: 17px;
+    margin-bottom: 6px;
+  }
+  .card p {
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer {
+    background: var(--blue);
+    color: var(--cream);
+    text-align: center;
+    padding: 24px 20px;
+    font-size: 12.5px;
+    opacity: 0.9;
+  }
+
+  /* ---------- MOBILE ADJUSTMENTS ---------- */
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 28px; }
+    nav { padding: 12px 20px; gap: 14px; }
+    .hero, .sections { padding-left: 20px; padding-right: 20px; }
+  }
+
+  /* ---------- LANGUAGE TOGGLE ----------
+     Every piece of translatable text is written TWICE: once inside
+     a <span class="lang-en"> and once inside a <span class="lang-fr">.
+     By default the French one is hidden. Clicking the button adds
+     class="lang-fr" to <body>, which flips which one shows. */
+  .lang-toggle-btn {
+    background: transparent;
+    border: 1.5px solid var(--cream);
+    color: var(--cream);
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-left: auto;
+    font-family: 'Inter', sans-serif;
+    transition: background 0.15s ease;
+  }
+  .lang-toggle-btn:hover { background: rgba(255,255,255,0.15); }
+
+  body.lang-fr .lang-en { display: none; }
+  body:not(.lang-fr) .lang-fr { display: none; }
+
+  /* ---------- SITE LOCK / "COMING SOON" OVERLAY ---------- */
+  body.site-locked > *:not(.site-lock-overlay) {
+    filter: blur(10px);
+    pointer-events: none;
+    user-select: none;
+  }
+  .site-lock-overlay {
+    position: fixed; inset: 0; z-index: 9999;
+    background: rgba(247,244,236,0.85);
+    display: flex; align-items: center; justify-content: center;
+    padding: 30px; text-align: center;
+  }
+  .site-lock-overlay .box {
+    max-width: 440px; background: white; border: 1px solid #e7e2d3; border-radius: 12px;
+    padding: 40px 32px; box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+  }
+  .site-lock-overlay h2 { margin-bottom: 10px; font-size: 22px; }
+  .site-lock-overlay p { color: var(--ink-soft); font-size: 14.5px; margin-bottom: 0; }
+{% endblock %}
+
+{% block content %}
+  <!-- Hero section: the welcome message -->
+  <section class="hero">
+    <p class="eyebrow">
+      <span class="lang-en">Language Assistant Guide</span><span class="lang-fr">Guide des Assistant(e)s des Langues</span>
+    </p>
+    <div class="divider"></div>
+
+    <h1>
+      <span class="lang-en">A Guide to Surviving Your Assistantship in France</span>
+      <span class="lang-fr">Un guide pour r&eacute;ussir votre programme en France</span>
+    </h1>
+
+    <p class="subtitle">
+      <span class="lang-en">Prepared for Ugandan language assistants heading to France &mdash; and useful for assistants from other countries too.</span>
+      <span class="lang-fr">Pr&eacute;par&eacute; pour les assistant(e)s de langues ougandais(es) &mdash; utile aussi pour les assistants d'autres pays.</span>
+    </p>
+
+    <div class="buttons">
+      <a href="about.html" class="btn-primary"><span class="lang-en">Start Reading</span><span class="lang-fr">Commencer</span></a>
+      <a href="eligibility.html" class="btn-secondary"><span class="lang-en">Eligibility &amp; Steps</span><span class="lang-fr">&Eacute;ligibilit&eacute; et &Eacute;tapes</span></a>
+    </div>
+  </section>
+
+  <!-- Quick links to each section of the site -->
+  <section class="sections">
+    <a href="about.html" class="card">
+      <h3><span class="lang-en">About the Program</span><span class="lang-fr">&Agrave; Propos du Programme</span></h3>
+      <p><span class="lang-en">What the assistantship is and how it works.</span><span class="lang-fr">Ce qu'est l'assistanat et comment il fonctionne.</span></p>
+    </a>
+    <a href="eligibility.html" class="card">
+      <h3><span class="lang-en">Eligibility</span><span class="lang-fr">&Eacute;ligibilit&eacute;</span></h3>
+      <p><span class="lang-en">Who can apply and what's required.</span><span class="lang-fr">Qui peut postuler et ce qui est requis.</span></p>
+    </a>
+    <a href="application.html" class="card">
+      <h3><span class="lang-en">Application Process</span><span class="lang-fr">Processus de Candidature</span></h3>
+      <p><span class="lang-en">Step-by-step guide to applying.</span><span class="lang-fr">Guide &eacute;tape par &eacute;tape pour postuler.</span></p>
+    </a>
+    <a href="documents.html" class="card">
+      <h3><span class="lang-en">Required Documents</span><span class="lang-fr">Documents Requis</span></h3>
+      <p><span class="lang-en">Everything you need to prepare.</span><span class="lang-fr">Tout ce qu'il faut pr&eacute;parer.</span></p>
+    </a>
+    <a href="life-in-france.html" class="card">
+      <h3><span class="lang-en">Life in France</span><span class="lang-fr">Vivre en France</span></h3>
+      <p><span class="lang-en">What to expect once you arrive.</span><span class="lang-fr">&Agrave; quoi s'attendre &agrave; l'arriv&eacute;e.</span></p>
+    </a>
+    <a href="housing.html" class="card">
+      <h3><span class="lang-en">Housing</span><span class="lang-fr">Logement</span></h3>
+      <p><span class="lang-en">Finding an apartment, scams to avoid, and your rights.</span><span class="lang-fr">Trouver un logement, arnaques &agrave; &eacute;viter et vos droits.</span></p>
+    </a>
+    <a href="medical.html" class="card">
+      <h3><span class="lang-en">Medical</span><span class="lang-fr">Sant&eacute;</span></h3>
+      <p><span class="lang-en">Carte Vitale, doctors, and healthcare basics.</span><span class="lang-fr">Carte Vitale, m&eacute;decins et bases de la sant&eacute;.</span></p>
+    </a>
+    <a href="money.html" class="card">
+      <h3><span class="lang-en">Money &amp; Taxes</span><span class="lang-fr">Argent et Imp&ocirc;ts</span></h3>
+      <p><span class="lang-en">Banking, budgeting, and taxes explained.</span><span class="lang-fr">Banque, budget et imp&ocirc;ts expliqu&eacute;s.</span></p>
+    </a>
+    <a href="culture.html" class="card">
+      <h3><span class="lang-en">Culture &amp; Community</span><span class="lang-fr">Culture et Communaut&eacute;</span></h3>
+      <p><span class="lang-en">Language, friendships, and wellbeing abroad.</span><span class="lang-fr">Langue, amiti&eacute;s et bien-&ecirc;tre &agrave; l'&eacute;tranger.</span></p>
+    </a>
+    <a href="next-steps.html" class="card">
+      <h3><span class="lang-en">Renewal &amp; Next Steps</span><span class="lang-fr">Renouvellement</span></h3>
+      <p><span class="lang-en">Renewing, leaving, or what comes after.</span><span class="lang-fr">Renouveler, partir, ou l'apr&egrave;s.</span></p>
+    </a>
+    <a href="opportunities.html" class="card">
+      <h3><span class="lang-en">Opportunities &amp; Scholarships</span><span class="lang-fr">Opportunit&eacute;s et Bourses</span></h3>
+      <p><span class="lang-en">Scholarships and funding beyond the assistantship.</span><span class="lang-fr">Bourses et financements au-del&agrave; de l'assistanat.</span></p>
+    </a>
+    <a href="classroom.html" class="card">
+      <h3><span class="lang-en">Classroom Toolkit</span><span class="lang-fr">Bo&icirc;te &agrave; outils de classe</span></h3>
+      <p><span class="lang-en">Games, lesson ideas and Uganda-themed activities for your pupils.</span><span class="lang-fr">Jeux, id&eacute;es de cours et activit&eacute;s sur l'Ouganda pour vos &eacute;l&egrave;ves.</span></p>
+    </a>
+    <a href="glossary.html" class="card">
+      <h3><span class="lang-en">Glossary</span><span class="lang-fr">Glossaire</span></h3>
+      <p><span class="lang-en">French terms and abbreviations, explained.</span><span class="lang-fr">Termes et abr&eacute;viations fran&ccedil;ais expliqu&eacute;s.</span></p>
+    </a>
+  </section>
+
+  <!-- Footer with copyright notice -->
+  
+{% endblock %}

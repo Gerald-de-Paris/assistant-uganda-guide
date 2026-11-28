@@ -1,0 +1,379 @@
+---
+permalink: documents.html
+title: "Required Documents | Assistant Uganda"
+description: "Passeport, casier judiciaire, vaccins, liste de bagages et contacts utiles avant le départ. Documents and packing checklist."
+ogTitle: "Documents | Assistant Uganda"
+ogDescription: "Passeport, casier judiciaire, vaccins, liste de bagages et contacts utiles avant le départ. Documents and packing checklist."
+canon: "/documents.html"
+afterLang: ""
+langExtra: ""
+pageLocked: false
+---
+{% extends "base.njk" %}
+{% block css %}
+  :root {
+    --blue: #1B3A6B; --red: #B23A2E; --gold: #D9A441;
+    --cream: #F7F4EC; --ink: #232220; --ink-soft: #5A5850;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Source Serif 4', Georgia, serif; background: var(--cream); color: var(--ink); line-height: 1.65; animation: fadeIn 0.5s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; color: var(--blue); font-weight: 600; letter-spacing: -0.3px; }
+  a { color: var(--blue); text-decoration: underline; }
+  nav a { text-decoration: none; }
+
+  .ribbon { height: 6px; display: flex; }
+  .ribbon div { flex: 1; }
+  .ribbon .b1 { background: var(--blue); } .ribbon .b2 { background: var(--gold); } .ribbon .b3 { background: var(--red); }
+
+  nav { background: var(--blue); padding: 14px 40px; display: flex; flex-wrap: wrap; gap: 24px; font-family: 'Inter', sans-serif; }
+  nav a { color: var(--cream); font-size: 13.5px; opacity: 0.85; letter-spacing: 0.2px; transition: opacity 0.15s ease; }
+  nav a:hover { opacity: 1; text-decoration: underline; }
+
+  .content-wrap { max-width: 800px; margin: 0 auto; padding: 50px 40px 70px; }
+  .eyebrow { color: var(--red); font-size: 12.5px; letter-spacing: 2px; text-transform: uppercase; font-weight: 600; margin-bottom: 10px; font-family: 'Inter', sans-serif; }
+  h1.page-title { font-size: 32px; margin-bottom: 10px; }
+  p.lead { font-size: 15.5px; color: var(--ink-soft); margin-bottom: 20px; }
+  h2.section-title { font-size: 21px; margin-top: 38px; margin-bottom: 12px; border-bottom: 2px solid var(--gold); padding-bottom: 6px; }
+  h3.sub-title { font-size: 16.5px; margin-top: 20px; margin-bottom: 8px; color: var(--red); }
+  p { margin-bottom: 14px; font-size: 15.5px; }
+  ul, ol { margin: 0 0 14px 20px; font-size: 15px; }
+  li { margin-bottom: 6px; }
+
+  .note-box { background: white; border-left: 4px solid var(--red); padding: 14px 18px; margin: 18px 0; font-size: 14.5px; border-radius: 4px; }
+  .step-box { background: white; border: 1px solid #e7e2d3; border-radius: 8px; padding: 18px 20px; margin: 14px 0; }
+  .deadline-tag {
+    display: inline-block; background: var(--red); color: white; font-size: 12.5px;
+    font-weight: 700; padding: 4px 12px; border-radius: 20px; margin-bottom: 10px;
+  }
+
+  .lang-list { columns: 3; column-gap: 20px; font-size: 14px; margin: 10px 0 20px; }
+  .lang-list li { list-style: none; margin-bottom: 4px; }
+
+  .check-list { margin: 10px 0 20px; }
+  .check-list li {
+    list-style: none; background: white; border: 1px solid #e7e2d3; border-radius: 6px;
+    padding: 10px 14px 10px 36px; margin-bottom: 8px; font-size: 14.5px; position: relative;
+  }
+  .check-list li::before { content: "☐"; position: absolute; left: 12px; color: var(--gold); font-size: 15px; }
+
+  .pack-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin: 14px 0 20px; }
+  .pack-col { background: white; border: 1px solid #e7e2d3; border-radius: 8px; padding: 16px 18px; }
+  .pack-col h3 { font-size: 15.5px; margin-bottom: 8px; color: var(--red); }
+  .pack-col ul { margin: 0 0 0 16px; font-size: 13.5px; }
+  .pack-col li { margin-bottom: 5px; }
+
+  .contact-list { margin: 10px 0 20px; font-size: 14.5px; }
+  .contact-list li { list-style: none; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid #e7e2d3; }
+  .contact-list .clabel { font-weight: 600; color: var(--blue); display: block; margin-bottom: 2px; }
+
+  footer { background: var(--blue); color: var(--cream); text-align: center; padding: 24px 20px; font-size: 12.5px; opacity: 0.9; }
+
+  @media (max-width: 600px) {
+    nav { padding: 12px 20px; gap: 14px; }
+    .content-wrap { padding: 30px 20px 50px; }
+    .lang-list { columns: 2; }
+  }
+
+  .lang-toggle-btn {
+    background: transparent; border: 1.5px solid var(--cream); color: var(--cream);
+    padding: 5px 14px; border-radius: 20px; font-size: 12.5px; font-weight: 600; cursor: pointer; margin-left: auto;
+    font-family: 'Inter', sans-serif; transition: background 0.15s ease;
+  }
+  .lang-toggle-btn:hover { background: rgba(255,255,255,0.15); }
+  body.lang-fr .lang-en { display: none; }
+  body:not(.lang-fr) .lang-fr { display: none; }
+
+  /* ---------- SITE LOCK / "COMING SOON" OVERLAY ---------- */
+  body.site-locked > *:not(.site-lock-overlay) {
+    filter: blur(10px);
+    pointer-events: none;
+    user-select: none;
+  }
+  .site-lock-overlay {
+    position: fixed; inset: 0; z-index: 9999;
+    background: rgba(247,244,236,0.85);
+    display: flex; align-items: center; justify-content: center;
+    padding: 30px; text-align: center;
+  }
+  .site-lock-overlay .box {
+    max-width: 440px; background: white; border: 1px solid #e7e2d3; border-radius: 12px;
+    padding: 40px 32px; box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+  }
+  .site-lock-overlay h2 { margin-bottom: 10px; font-size: 22px; }
+  .site-lock-overlay p { color: var(--ink-soft); font-size: 14.5px; margin-bottom: 0; }
+{% endblock %}
+
+{% block content %}
+  <div class="content-wrap">
+    <p class="eyebrow">Pre-Arrival &middot; Required Documents</p>
+    <h1 class="page-title">Documents You'll Need</h1>
+    <p class="lead"><span class="lang-en">Please read this section before your departure to France. Everything here covers tasks and
+      documents to prepare before you leave.</span>
+      <span class="lang-fr">Merci de lire cette section avant votre d&eacute;part pour la France. Elle couvre les t&acirc;ches et
+      documents &agrave; pr&eacute;parer avant votre d&eacute;part.</span></p>
+
+    <h2 class="section-title"><span class="lang-en">Passport</span><span class="lang-fr">Passeport</span></h2>
+    <p><span class="lang-en">Make sure your passport stays valid through the entire time you'll serve as an assistant. If it isn't, start
+      a renewal process immediately. In the meantime, upload your current passport to ADELE and update it with the
+      new one as soon as possible.</span>
+      <span class="lang-fr">Assurez-vous que votre passeport reste valide pendant toute la dur&eacute;e de votre mission. Si ce
+      n'est pas le cas, entamez imm&eacute;diatement une demande de renouvellement. En attendant, t&eacute;l&eacute;chargez votre
+      passeport actuel sur ADELE et mettez-le &agrave; jour avec le nouveau d&egrave;s que possible.</span></p>
+
+    <h2 class="section-title"><span class="lang-en">Birth Certificate</span><span class="lang-fr">Acte de naissance</span></h2>
+    <p><span class="lang-en">Locate or request an <b>official</b> copy of your birth certificate &mdash; not a photocopy. You need the
+      original or an official copy. Officially recognized European languages generally don't require translation,
+      though at some point during your life in France you may still need an English birth certificate translated
+      (for example, for a driver's license application).</span>
+      <span class="lang-fr">Retrouvez ou demandez une copie <b>officielle</b> de votre acte de naissance &mdash; pas une simple
+      photocopie. Il vous faut l'original ou une copie officielle. Les langues europ&eacute;ennes officiellement
+      reconnues ne n&eacute;cessitent g&eacute;n&eacute;ralement pas de traduction, mais il se peut qu'&agrave; un moment de votre s&eacute;jour vous
+      ayez besoin d'une traduction de votre acte de naissance anglais (par exemple pour un &eacute;change de permis de
+      conduire).</span></p>
+
+    <h3 class="sub-title"><span class="lang-en">Recognized European Languages</span><span class="lang-fr">Langues europ&eacute;ennes reconnues</span></h3>
+    <ul class="lang-list">
+      <li><span class="lang-en">Bulgarian</span><span class="lang-fr">Bulgare</span></li><li><span class="lang-en">Croatian</span><span class="lang-fr">Croate</span></li><li><span class="lang-en">Czech</span><span class="lang-fr">Tch&egrave;que</span></li><li><span class="lang-en">Danish</span><span class="lang-fr">Danois</span></li><li><span class="lang-en">Dutch</span><span class="lang-fr">N&eacute;erlandais</span></li>
+      <li><span class="lang-en">English</span><span class="lang-fr">Anglais</span></li><li><span class="lang-en">Estonian</span><span class="lang-fr">Estonien</span></li><li><span class="lang-en">Finnish</span><span class="lang-fr">Finnois</span></li><li>Fran&ccedil;ais</li><li><span class="lang-en">German</span><span class="lang-fr">Allemand</span></li>
+      <li><span class="lang-en">Greek</span><span class="lang-fr">Grec</span></li><li><span class="lang-en">Hungarian</span><span class="lang-fr">Hongrois</span></li><li><span class="lang-en">Irish</span><span class="lang-fr">Irlandais</span></li><li><span class="lang-en">Italian</span><span class="lang-fr">Italien</span></li><li><span class="lang-en">Latvian</span><span class="lang-fr">Letton</span></li>
+      <li><span class="lang-en">Lithuanian</span><span class="lang-fr">Lituanien</span></li><li><span class="lang-en">Maltese</span><span class="lang-fr">Maltais</span></li><li><span class="lang-en">Polish</span><span class="lang-fr">Polonais</span></li><li><span class="lang-en">Portuguese</span><span class="lang-fr">Portugais</span></li><li><span class="lang-en">Romanian</span><span class="lang-fr">Roumain</span></li>
+      <li><span class="lang-en">Slovak</span><span class="lang-fr">Slovaque</span></li><li><span class="lang-en">Slovenian</span><span class="lang-fr">Slov&egrave;ne</span></li><li><span class="lang-en">Spanish</span><span class="lang-fr">Espagnol</span></li><li><span class="lang-en">Swedish</span><span class="lang-fr">Su&eacute;dois</span></li>
+    </ul>
+
+    <h2 class="section-title">Background Check (Casier Judiciaire)</h2>
+    <p><span class="lang-en">All assistants need an Identity History Summary / background check from their home country &mdash; called
+      different things depending on the country. The French refer to this as <i>un casier judiciaire</i>. Your
+      school needs proof of this to finalize your dossier.</span>
+      <span class="lang-fr">Tous les assistants ont besoin d'un extrait de casier judiciaire de leur pays d'origine &mdash;
+      appel&eacute; diff&eacute;remment selon les pays. En France, on parle <i>d'un casier judiciaire</i>. Votre &eacute;tablissement en a
+      besoin comme preuve pour finaliser votre dossier.</span></p>
+
+    <div class="note-box">
+      <span class="deadline-tag"><span class="lang-en">Deadline: June 30</span><span class="lang-fr">&Eacute;ch&eacute;ance&nbsp;: 30 juin</span></span><br>
+      <span class="lang-en">You cannot upload this document to ADELE until you've been placed in your schools and Section 6 becomes
+      available. As of 2024, you must usually upload your birth certificate and background check in Section 6
+      before receiving your arr&ecirc;te (ADN). Some rectorats send the ADN before these documents are uploaded &mdash;
+      if that happens, email the documents directly to your Rectorat.</span>
+      <span class="lang-fr">Vous ne pouvez pas t&eacute;l&eacute;charger ce document sur ADELE tant que vous n'&ecirc;tes pas affect&eacute;(e)
+      dans vos &eacute;tablissements et que la section 6 n'est pas disponible. Depuis 2024, vous devez g&eacute;n&eacute;ralement
+      t&eacute;l&eacute;charger votre acte de naissance et votre casier judiciaire dans la section 6 avant de recevoir votre
+      arr&ecirc;te (ADN). Certains rectorats envoient l'ADN avant que ces documents soient t&eacute;l&eacute;charg&eacute;s &mdash; si cela
+      arrive, envoyez les documents directement par e-mail &agrave; votre rectorat.</span>
+      <br><br><i><span class="lang-en">This deadline can shift slightly year to year &mdash; confirm the current date with Campus France Uganda or FEI rather than relying only on this page.</span><span class="lang-fr">Cette &eacute;ch&eacute;ance peut varier l&eacute;g&egrave;rement chaque ann&eacute;e &mdash; confirmez la date actuelle aupr&egrave;s de Campus France Ouganda ou de la FEI plut&ocirc;t que de vous fier uniquement &agrave; cette page.</span></i>
+    </div>
+
+    <p><span class="lang-en">Some academies may email you requesting a scanned copy &mdash; this is normal, just send it by email
+      (par mail). If your academy doesn't specifically request a scanned copy, you only need to upload it into
+      Section 6 of ADELE. Renewing assistants can ask their academy whether last year's Federal Identity History
+      Summary will still be accepted.</span>
+      <span class="lang-fr">Certaines acad&eacute;mies peuvent vous demander par e-mail une copie scann&eacute;e &mdash; c'est normal,
+      envoyez-la simplement par e-mail (par mail). Si votre acad&eacute;mie ne demande pas sp&eacute;cifiquement une copie
+      scann&eacute;e, il vous suffit de la t&eacute;l&eacute;charger dans la section 6 d'ADELE. Les assistants qui renouvellent
+      peuvent demander &agrave; leur acad&eacute;mie si le document de l'ann&eacute;e derni&egrave;re sera encore accept&eacute;.</span></p>
+
+    <h3 class="sub-title"><span class="lang-en">How to Get Your Certificate of Good Conduct (Uganda)</span><span class="lang-fr">Comment obtenir votre certificat de bonne conduite (Ouganda)</span></h3>
+    <div class="step-box">
+      <ol>
+        <li><span class="lang-en">Register on the Uganda Police Certificate Services Portal: </span><span class="lang-fr">Inscrivez-vous sur le portail de la police ougandaise&nbsp;: </span><a href="https://service.upf.go.ug" target="_blank">service.upf.go.ug</a></li>
+        <li><span class="lang-en">Complete the online application with your personal details</span><span class="lang-fr">Compl&eacute;tez la demande en ligne avec vos informations personnelles</span></li>
+        <li><span class="lang-en">Pay the application fee &mdash; currently UGX 76,000, plus applicable bank or mobile money charges
+          </span><span class="lang-fr">Payez les frais de dossier &mdash; actuellement 76&nbsp;000 UGX, plus les frais bancaires ou de mobile money applicables
+          </span><i>(<span class="lang-en">confirm the current fee on the portal, as it can change</span><span class="lang-fr">confirmez le tarif actuel sur le portail, car il peut changer</span>)</i></li>
+        <li><span class="lang-en">Book an appointment for fingerprint capture at your selected Uganda Police INTERPOL office</span><span class="lang-fr">R&eacute;servez un rendez-vous pour la prise d'empreintes au bureau INTERPOL de la police ougandaise de votre choix</span></li>
+        <li><span class="lang-en">Attend your appointment with: your original National ID or passport, two passport-size photographs,
+          your printed application form, and proof of payment</span>
+          <span class="lang-fr">Pr&eacute;sentez-vous au rendez-vous avec&nbsp;: votre carte d'identit&eacute; ou passeport original, deux photos
+          d'identit&eacute;, votre formulaire imprim&eacute;, et la preuve de paiement</span></li>
+        <li><span class="lang-en">After processing (typically about 5 working days), collect your Certificate of Good Conduct &mdash;
+          generally valid for 6 months</span>
+          <span class="lang-fr">Apr&egrave;s traitement (g&eacute;n&eacute;ralement environ 5 jours ouvr&eacute;s), r&eacute;cup&eacute;rez votre certificat de bonne
+          conduite &mdash; g&eacute;n&eacute;ralement valable 6 mois</span></li>
+      </ol>
+    </div>
+
+    <h2 class="section-title"><span class="lang-en">Vaccination Records</span><span class="lang-fr">Carnet de vaccination</span></h2>
+    <p><span class="lang-en">Bring your <b>Yellow Card</b> (International Certificate of Vaccination, including your Yellow Fever
+      vaccination) along with any other vaccination records &mdash; Uganda is a yellow fever risk country, so
+      this can be requested when travelling or re-entering, and it's genuinely useful to have on hand rather than
+      needing to request a replacement while abroad.</span>
+      <span class="lang-fr">Apportez votre <b>carnet jaune</b> (certificat international de vaccination, incluant
+      votre vaccination contre la fi&egrave;vre jaune) ainsi que tout autre carnet de vaccination &mdash; l'Ouganda
+      &eacute;tant un pays &agrave; risque pour la fi&egrave;vre jaune, ce document peut &ecirc;tre demand&eacute; lors de vos voyages ou
+      &agrave; votre retour, et il est bien plus simple de l'avoir sur soi que d'en demander un duplicata depuis
+      l'&eacute;tranger.</span></p>
+
+    <h2 class="section-title"><span class="lang-en">About the ADELE Platform</span><span class="lang-fr">&Agrave; propos de la plateforme ADELE</span></h2>
+    <p><span class="lang-en">ADELE is the online platform you'll use to upload your background check and birth certificate. You'll also
+      use it to accept or refuse your assistantship offer, and to receive your work contract (arr&ecirc;t&eacute; de
+      nomination / ADN), which you'll need for your visa appointment.</span>
+      <span class="lang-fr">ADELE est la plateforme en ligne que vous utiliserez pour t&eacute;l&eacute;charger votre casier judiciaire
+      et votre acte de naissance. Vous l'utiliserez aussi pour accepter ou refuser votre offre d'assistanat, et pour
+      recevoir votre contrat de travail (arr&ecirc;t&eacute; de nomination / ADN), n&eacute;cessaire pour votre rendez-vous visa.</span></p>
+    <p><span class="lang-en">Technical difficulties: email FEI directly at </span><span class="lang-fr">Probl&egrave;mes techniques&nbsp;: contactez directement la FEI par e-mail &agrave; </span><a href="mailto:assistant@france-education-international.fr">assistant@france-education-international.fr</a></p>
+
+    <h3 class="sub-title">ADELE FAQs</h3>
+    <div class="step-box">
+      <p style="margin-bottom:8px;"><b><span class="lang-en">My arr&ecirc;te has incorrect personal information (name, date of birth, etc.):</span><span class="lang-fr">Mon arr&ecirc;te contient des informations personnelles incorrectes (nom, date de naissance, etc.)&nbsp;:</span></b> <span class="lang-en">Contact Campus France Uganda.</span><span class="lang-fr">Contactez Campus France Ouganda.</span></p>
+      <p style="margin-bottom:8px;"><b><span class="lang-en">I haven't received my arr&ecirc;te yet:</span><span class="lang-fr">Je n'ai pas encore re&ccedil;u mon arr&ecirc;te&nbsp;:</span></b> <span class="lang-en">It can take until late July, or even late August, to receive your school and placement info. Don't worry &mdash; it's coming! Make sure you respond to the survey sent by FEI or TAPIF (USA).</span><span class="lang-fr">Cela peut prendre jusqu'&agrave; fin juillet, voire fin ao&ucirc;t, pour recevoir vos informations d'affectation. Ne vous inqui&eacute;tez pas &mdash; &ccedil;a arrive&nbsp;! Pensez &agrave; r&eacute;pondre au sondage envoy&eacute; par la FEI ou TAPIF (USA).</span></p>
+      <p style="margin-bottom:0;"><b><span class="lang-en">Where can I find my arr&ecirc;te?</span><span class="lang-fr">O&ugrave; puis-je trouver mon arr&ecirc;te&nbsp;?</span></b> <span class="lang-en">It will be located in Section 6 of your ADELE account.</span><span class="lang-fr">Il se trouve dans la section 6 de votre compte ADELE.</span></p>
+    </div>
+
+    <h2 class="section-title"><span class="lang-en">To-Do List (June &mdash; Before You Receive Your Arr&ecirc;te)</span><span class="lang-fr">Liste de t&acirc;ches (juin &mdash; avant de recevoir votre arr&ecirc;te)</span></h2>
+    <ul class="check-list">
+      <li><span class="lang-en">Start saving up money</span><span class="lang-fr">Commencez &agrave; &eacute;conomiser</span></li>
+      <li><span class="lang-en">Wait for the ADELE email (renewals already have an ADELE account)</span><span class="lang-fr">Attendez l'e-mail ADELE (les assistants qui renouvellent ont d&eacute;j&agrave; un compte)</span></li>
+      <li><span class="lang-en">Renewals: check with your academy whether they'll accept your background check from last year</span><span class="lang-fr">Renouvellements&nbsp;: v&eacute;rifiez avec votre acad&eacute;mie si votre casier judiciaire de l'ann&eacute;e derni&egrave;re sera accept&eacute;</span></li>
+      <li><span class="lang-en">For fingerprints taken in France, you can contact </span><span class="lang-fr">Pour des empreintes prises en France, contactez </span><a href="mailto:fingerprintsparis@gmail.com">fingerprintsparis@gmail.com</a></li>
+      <li><span class="lang-en">New applicants: apply for a federal identity history summary, submit your fingerprints, and upload by </span><span class="lang-fr">Nouveaux candidats&nbsp;: demandez votre casier judiciaire, soumettez vos empreintes, et t&eacute;l&eacute;chargez avant le </span><b>30 <span class="lang-en">June</span><span class="lang-fr">juin</span></b> <i>(<span class="lang-en">confirm this exact date each cycle, as it can shift</span><span class="lang-fr">confirmez cette date chaque ann&eacute;e, car elle peut varier</span>)</i></li>
+      <li><span class="lang-en">Locate your birth certificate &mdash; a French translation isn't required as long as it's originally in English</span><span class="lang-fr">Retrouvez votre acte de naissance &mdash; une traduction fran&ccedil;aise n'est pas requise s'il est d&eacute;j&agrave; en anglais</span></li>
+    </ul>
+
+    <div class="note-box">
+      <b><span class="lang-en">A few general tips:</span><span class="lang-fr">Quelques conseils g&eacute;n&eacute;raux&nbsp;:</span></b> <span class="lang-en">Consider ordering a SIM card that can be shipped to you before you leave. Research
+      your region's climate across the seasons you'll be there so you know what to pack or buy. And start practicing
+      your French &mdash; there are plenty of ways to do this before you go.</span>
+      <span class="lang-fr">Envisagez de commander une carte SIM qui peut vous &ecirc;tre livr&eacute;e avant votre d&eacute;part.
+      Renseignez-vous sur le climat de votre r&eacute;gion selon les saisons pour savoir quoi emporter ou acheter. Et
+      commencez &agrave; pratiquer votre fran&ccedil;ais &mdash; il existe de nombreuses fa&ccedil;ons de le faire avant de partir.</span>
+    </div>
+
+    <h2 class="section-title"><span class="lang-en">After You Have Your School Assignment</span><span class="lang-fr">Une fois votre affectation re&ccedil;ue</span></h2>
+    <p><span class="lang-en">Once you've received your work contract (arr&ecirc;te), first confirm that you've uploaded all required
+      documents in ADELE (background check, birth certificate, etc.) &mdash; academies sometimes send the arr&ecirc;te
+      before this step is complete, so don't skip it.</span>
+      <span class="lang-fr">Une fois votre contrat de travail (arr&ecirc;te) re&ccedil;u, v&eacute;rifiez d'abord que vous avez t&eacute;l&eacute;charg&eacute;
+      tous les documents requis sur ADELE (casier judiciaire, acte de naissance, etc.) &mdash; certaines acad&eacute;mies
+      envoient l'arr&ecirc;te avant que cette &eacute;tape soit termin&eacute;e, alors ne la n&eacute;gligez pas.</span></p>
+    <p><span class="lang-en">Next, look up the visa application process for your specific country. Once your visa appointment is secured,
+      reach out to your <b>Professeur R&eacute;f&eacute;rent (Prof Ref)</b> &mdash; your main school contact, who helps
+      with administration and paperwork. Many are also willing to help with things outside school, like your housing
+      search or opening a bank account, though this isn't guaranteed &mdash; it doesn't hurt to ask.</span>
+      <span class="lang-fr">Ensuite, renseignez-vous sur la proc&eacute;dure de visa de votre pays. Une fois votre rendez-vous
+      visa obtenu, contactez votre <b>Professeur R&eacute;f&eacute;rent (Prof Ref)</b> &mdash; votre contact principal &agrave;
+      l'&eacute;cole, qui aide avec l'administration et les papiers. Beaucoup sont aussi pr&ecirc;ts &agrave; aider en dehors de
+      l'&eacute;cole, comme pour la recherche de logement ou l'ouverture d'un compte bancaire, bien que ce ne soit pas
+      garanti &mdash; &ccedil;a ne co&ucirc;te rien de demander.</span></p>
+
+    <h3 class="sub-title"><span class="lang-en">Structuring Your First Email to Your Prof Ref</span><span class="lang-fr">Structurer votre premier e-mail &agrave; votre Prof Ref</span></h3>
+    <div class="step-box">
+      <ul>
+        <li><span class="lang-en">Introduce yourself in French, mentioning that this information is also on your ADELE account</span><span class="lang-fr">Pr&eacute;sentez-vous en fran&ccedil;ais, en mentionnant que ces informations figurent aussi sur votre compte ADELE</span></li>
+        <li><span class="lang-en">Use </span><span class="lang-fr">Utilisez </span><i>"vous"</i>, <span class="lang-en">and check your grammar at least twice before sending</span><span class="lang-fr">et v&eacute;rifiez votre grammaire au moins deux fois avant d'envoyer</span></li>
+        <li><span class="lang-en">Keep the email short &mdash; focus on one or two questions rather than everything at once</span><span class="lang-fr">Gardez l'e-mail court &mdash; concentrez-vous sur une ou deux questions plut&ocirc;t que tout &agrave; la fois</span></li>
+      </ul>
+    </div>
+    <p><span class="lang-en">After that, start researching your city and region &mdash; some assistants are placed in smaller towns and
+      commute from a bigger city. Check what transport options are available, and your Prof Ref can help with this too.</span>
+      <span class="lang-fr">Ensuite, renseignez-vous sur votre ville et votre r&eacute;gion &mdash; certains assistants sont
+      affect&eacute;s dans de petites villes et font la navette depuis une plus grande ville. V&eacute;rifiez les options de
+      transport disponibles, et votre Prof Ref peut aussi vous y aider.</span></p>
+
+    <h2 class="section-title"><span class="lang-en">Packing List</span><span class="lang-fr">Liste de bagages</span></h2>
+    <p><span class="lang-en">This is a guide only &mdash; not every item will be essential for every assistant.</span><span class="lang-fr">Ceci est un guide indicatif &mdash; tous les articles ne seront pas essentiels pour chaque assistant.</span></p>
+    <div class="pack-grid">
+      <div class="pack-col">
+        <h3><span class="lang-en">Clothing</span><span class="lang-fr">V&ecirc;tements</span></h3>
+        <ul>
+          <li><span class="lang-en">Swimwear &amp; towel</span><span class="lang-fr">Maillot de bain et serviette</span></li>
+          <li><span class="lang-en">Sandals &amp; comfortable walking shoes</span><span class="lang-fr">Sandales et chaussures de marche confortables</span></li>
+          <li><span class="lang-en">Smart shoes for formal events</span><span class="lang-fr">Chaussures habill&eacute;es pour &eacute;v&eacute;nements formels</span></li>
+          <li><span class="lang-en">Winter coat, sweatshirt</span><span class="lang-fr">Manteau d'hiver, pull</span></li>
+          <li><span class="lang-en">Casual work clothes (most schools have a relaxed dress code for assistants)</span><span class="lang-fr">V&ecirc;tements d&eacute;contract&eacute;s pour le travail (la plupart des &eacute;coles ont un code vestimentaire souple pour les assistants)</span></li>
+          <li><span class="lang-en">Pajamas, underwear, socks</span><span class="lang-fr">Pyjamas, sous-v&ecirc;tements, chaussettes</span></li>
+          <li><span class="lang-en">Hat, gloves, scarf</span><span class="lang-fr">Bonnet, gants, &eacute;charpe</span></li>
+          <li><span class="lang-en">Jeans, dresses/skirts, t-shirts</span><span class="lang-fr">Jeans, robes/jupes, t-shirts</span></li>
+          <li><span class="lang-en">One nice outfit for special occasions</span><span class="lang-fr">Une belle tenue pour occasions sp&eacute;ciales</span></li>
+          <li><span class="lang-en">Workout clothes &amp; shoes, belt</span><span class="lang-fr">V&ecirc;tements et chaussures de sport, ceinture</span></li>
+        </ul>
+      </div>
+      <div class="pack-col">
+        <h3><span class="lang-en">Toiletries</span><span class="lang-fr">Toilette</span></h3>
+        <ul>
+          <li><span class="lang-en">Shampoo, conditioner, body wash</span><span class="lang-fr">Shampoing, apr&egrave;s-shampoing, gel douche</span></li>
+          <li><span class="lang-en">Toothpaste &amp; toothbrush</span><span class="lang-fr">Dentifrice et brosse &agrave; dents</span></li>
+          <li><span class="lang-en">Hairbrush, makeup, perfume</span><span class="lang-fr">Brosse &agrave; cheveux, maquillage, parfum</span></li>
+          <li><span class="lang-en">Deodorant, sun cream</span><span class="lang-fr">D&eacute;odorant, cr&egrave;me solaire</span></li>
+          <li><span class="lang-en">Pads/tampons/cups, face wash</span><span class="lang-fr">Serviettes/tampons/coupes, nettoyant visage</span></li>
+        </ul>
+        <p style="font-size:13px; color:var(--ink-soft); margin-top:8px;"><span class="lang-en">Most of these can be bought after arrival unless you rely on specific brands.</span><span class="lang-fr">La plupart peuvent &ecirc;tre achet&eacute;s apr&egrave;s l'arriv&eacute;e, sauf si vous d&eacute;pendez de marques sp&eacute;cifiques.</span></p>
+      </div>
+      <div class="pack-col">
+        <h3><span class="lang-en">Electronics</span><span class="lang-fr">&Eacute;lectronique</span></h3>
+        <ul>
+          <li><span class="lang-en">Laptop &amp; charger</span><span class="lang-fr">Ordinateur portable et chargeur</span></li>
+          <li><span class="lang-en">Phone &amp; charger</span><span class="lang-fr">T&eacute;l&eacute;phone et chargeur</span></li>
+          <li><span class="lang-en">Portable charger</span><span class="lang-fr">Chargeur portable</span></li>
+          <li><span class="lang-en">Headphones (with an aux jack, for the flight)</span><span class="lang-fr">&Eacute;couteurs (avec prise jack, pour le vol)</span></li>
+        </ul>
+        <p style="font-size:13px; color:var(--ink-soft); margin-top:8px;"><b><span class="lang-en">Caution:</span><span class="lang-fr">Attention&nbsp;:</span></b> <span class="lang-en">hair tools like straighteners often can't handle different voltages and can be a fire hazard. Only bring them if you can confirm dual-voltage support &mdash; otherwise buy cheap ones locally.</span><span class="lang-fr">les appareils comme les lisseurs supportent souvent mal les diff&eacute;rences de voltage et peuvent pr&eacute;senter un risque d'incendie. N'en apportez que si vous confirmez leur compatibilit&eacute; double voltage &mdash; sinon, achetez-en un pas cher sur place.</span></p>
+      </div>
+      <div class="pack-col">
+        <h3><span class="lang-en">Paperwork</span><span class="lang-fr">Documents</span></h3>
+        <ul>
+          <li><span class="lang-en">Passport &amp; visa</span><span class="lang-fr">Passeport et visa</span></li>
+          <li><span class="lang-en">Printed colour copy of your arr&ecirc;te</span><span class="lang-fr">Copie couleur imprim&eacute;e de votre arr&ecirc;te</span></li>
+          <li><span class="lang-en">Birth certificate (official copy)</span><span class="lang-fr">Acte de naissance (copie officielle)</span></li>
+          <li><span class="lang-en">ID / driver's licence from home</span><span class="lang-fr">Carte d'identit&eacute; / permis de conduire de votre pays</span></li>
+        </ul>
+      </div>
+      <div class="pack-col">
+        <h3><span class="lang-en">Miscellaneous</span><span class="lang-fr">Divers</span></h3>
+        <ul>
+          <li><span class="lang-en">Some euros in cash (around &euro;200 if possible) for before your French bank account is set up</span><span class="lang-fr">Un peu d'euros en liquide (environ 200&euro; si possible) avant l'ouverture de votre compte bancaire fran&ccedil;ais</span></li>
+          <li><span class="lang-en">Sunglasses / sun hat</span><span class="lang-fr">Lunettes de soleil / chapeau</span></li>
+          <li><span class="lang-en">An e-reader if you love books but are limited on luggage space</span><span class="lang-fr">Une liseuse si vous aimez les livres mais avez peu de place dans vos bagages</span></li>
+          <li><span class="lang-en">Sports or musical equipment</span><span class="lang-fr">&Eacute;quipement sportif ou musical</span></li>
+          <li><span class="lang-en">Something from home to share with students/colleagues &mdash; check with your Prof Ref before bringing food items, as rules vary by school</span><span class="lang-fr">Quelque chose de votre pays &agrave; partager avec &eacute;l&egrave;ves/coll&egrave;gues &mdash; v&eacute;rifiez avec votre Prof Ref avant d'apporter des aliments, les r&egrave;gles variant selon l'&eacute;cole</span></li>
+          <li><span class="lang-en">Feminine hygiene products for the first few months, until you find a brand you like locally</span><span class="lang-fr">Des produits d'hygi&egrave;ne f&eacute;minine pour les premiers mois, le temps de trouver une marque adapt&eacute;e sur place</span></li>
+          <li><span class="lang-en">A few cultural items to introduce Uganda to your students &mdash; a small flag, traditional cloth or
+            beads, coins/notes, or a recording of local music all work well</span>
+            <span class="lang-fr">Quelques objets culturels pour pr&eacute;senter l'Ouganda &agrave; vos &eacute;l&egrave;ves &mdash; un
+            petit drapeau, un tissu ou des perles traditionnelles, des pi&egrave;ces/billets, ou un enregistrement de
+            musique locale fonctionnent bien</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="sub-title"><span class="lang-en">Packing &amp; Travel Safety Tips</span><span class="lang-fr">Conseils de s&eacute;curit&eacute; pour l'emballage et le voyage</span></h3>
+    <div class="step-box">
+      <ul style="margin-bottom:0;">
+        <li><span class="lang-en">Check food items for insects/pests before packing, and label anything you're bringing clearly</span><span class="lang-fr">V&eacute;rifiez les aliments contre les insectes/nuisibles avant de les emballer, et &eacute;tiquetez clairement ce que vous apportez</span></li>
+        <li><span class="lang-en">Don't pack sharp or pointed objects in your cabin bag or backpack</span><span class="lang-fr">Ne mettez pas d'objets tranchants ou pointus dans votre bagage cabine ou sac &agrave; dos</span></li>
+        <li><span class="lang-en">Declare any food items at check-in before your bags are checked in</span><span class="lang-fr">D&eacute;clarez tout aliment &agrave; l'enregistrement avant que vos bagages ne soient enregistr&eacute;s</span></li>
+        <li><span class="lang-en">Never carry someone else's bag for them through security or customs</span><span class="lang-fr">Ne transportez jamais le bagage de quelqu'un d'autre pour lui &agrave; travers la s&eacute;curit&eacute; ou la douane</span></li>
+        <li><span class="lang-en">Take photos of your packed luggage and its contents before you travel &mdash; useful if a bag ever
+          gets lost, damaged, or swapped</span>
+          <span class="lang-fr">Prenez des photos de vos bagages faits et de leur contenu avant de voyager &mdash;
+          utile en cas de perte, de d&eacute;g&acirc;t, ou d'&eacute;change de bagage</span></li>
+        <li><span class="lang-en">Mark your luggage distinctively (a ribbon, tag, or sticker) so it's easy to spot on arrival, and
+          consider a padlock</span>
+          <span class="lang-fr">Marquez vos bagages de fa&ccedil;on distinctive (ruban, &eacute;tiquette, autocollant) pour
+          les rep&eacute;rer facilement &agrave; l'arriv&eacute;e, et envisagez un cadenas</span></li>
+      </ul>
+    </div>
+
+    <div class="note-box">
+      <b><span class="lang-en">Visa process reference:</span><span class="lang-fr">R&eacute;f&eacute;rence sur le processus de visa&nbsp;:</span></b> <span class="lang-en">there's a walkthrough video originally made for Kenyan language assistants that
+      may still be useful for Ugandan applicants, since the process is broadly similar:</span>
+      <span class="lang-fr">il existe une vid&eacute;o explicative faite &agrave; l'origine pour les assistants kenyans, qui peut
+      rester utile aux candidats ougandais, le processus &eacute;tant globalement similaire&nbsp;:</span>
+      <a href="https://www.youtube.com/watch?v=0rLMVdgfOZM" target="_blank"><span class="lang-en">Visa Application Process video</span><span class="lang-fr">Vid&eacute;o sur le processus de visa</span></a>.
+      <span class="lang-en">Always confirm the exact steps for Uganda with your embassy, since requirements can differ.</span><span class="lang-fr">Confirmez toujours les &eacute;tapes exactes pour l'Ouganda aupr&egrave;s de votre ambassade, les exigences pouvant diff&eacute;rer.</span>
+    </div>
+
+    <h2 class="section-title"><span class="lang-en">Important Contacts &amp; Resources</span><span class="lang-fr">Contacts et ressources importants</span></h2>
+    <ul class="contact-list">
+      <li><span class="clabel">FEI (<span class="lang-en">general contact</span><span class="lang-fr">contact g&eacute;n&eacute;ral</span>)</span> <a href="mailto:assistant@france-education-international.fr">assistant@france-education-international.fr</a> &mdash; 1, avenue L&eacute;on Journault, 92318 S&egrave;vres cedex</li>
+      <li><span class="clabel"><span class="lang-en">Find your Rectorat / education contacts</span><span class="lang-fr">Trouvez votre rectorat / contacts &eacute;ducation</span></span> <a href="https://lannuaire.service-public.fr" target="_blank">lannuaire.service-public.fr</a></li>
+      <li><span class="clabel"><span class="lang-en">Official list of certified translators (Paris)</span><span class="lang-fr">Liste officielle des traducteurs asserment&eacute;s (Paris)</span></span> <a href="https://www.cours-appel.justice.fr/paris/experts-judiciaires" target="_blank">cours-appel.justice.fr/paris</a></li>
+      <li><span class="clabel"><span class="lang-en">Certified translators by region</span><span class="lang-fr">Traducteurs asserment&eacute;s par r&eacute;gion</span></span> <a href="https://www.service-public.fr/particuliers/vosdroits/F12956" target="_blank">service-public.fr</a></li>
+      <li><span class="clabel"><span class="lang-en">How to find a certified translator</span><span class="lang-fr">Comment trouver un traducteur asserment&eacute;</span></span> <a href="https://www.courdecassation.fr/experts-agrees-par-les-cours-dappel" target="_blank">courdecassation.fr</a></li>
+      <li><span class="clabel"><span class="lang-en">School contacts directory</span><span class="lang-fr">Annuaire des contacts scolaires</span></span> <a href="https://www.education.gouv.fr/annuaire/" target="_blank">education.gouv.fr/annuaire</a></li>
+      <li><span class="clabel"><span class="lang-en">Official school directory</span><span class="lang-fr">Annuaire officiel des &eacute;coles</span></span> <a href="https://annuaire-education.fr/" target="_blank">annuaire-education.fr</a></li>
+      <li><span class="clabel"><span class="lang-en">Find your local OFII contact</span><span class="lang-fr">Trouvez votre contact OFII local</span></span> <a href="https://www.ofii.fr/ou-nous-trouver/" target="_blank">ofii.fr/ou-nous-trouver</a></li>
+    </ul>
+  </div>
+
+  
+{% endblock %}

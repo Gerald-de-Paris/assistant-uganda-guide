@@ -1,0 +1,559 @@
+---
+permalink: next-steps.html
+title: "Renewal &amp; Next Steps | Assistant Uganda"
+description: "Renouveler, partir, master, concours d'enseignant et démarches de fin de contrat. Renewal and what comes after."
+ogTitle: "Renouvellement et suite | Assistant Uganda"
+ogDescription: "Renouveler, partir, master, concours d'enseignant et démarches de fin de contrat. Renewal and what comes after."
+canon: "/next-steps.html"
+afterLang: ""
+langExtra: ""
+pageLocked: false
+---
+{% extends "base.njk" %}
+{% block css %}
+  :root {
+    --blue: #1B3A6B; --red: #B23A2E; --gold: #D9A441;
+    --cream: #F7F4EC; --ink: #232220; --ink-soft: #5A5850;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    background: var(--cream); color: var(--ink); line-height: 1.65;
+    animation: fadeIn 0.5s ease;
+    user-select: none; -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none;
+  }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; color: var(--blue); font-weight: 600; letter-spacing: -0.3px; }
+  a { color: var(--blue); text-decoration: underline; }
+  nav a { text-decoration: none; }
+
+  .ribbon { height: 6px; display: flex; }
+  .ribbon div { flex: 1; }
+  .ribbon .b1 { background: var(--blue); } .ribbon .b2 { background: var(--gold); } .ribbon .b3 { background: var(--red); }
+
+  nav { background: var(--blue); padding: 14px 40px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; font-family: 'Inter', sans-serif; }
+  nav a { color: var(--cream); font-size: 13.5px; opacity: 0.85; letter-spacing: 0.2px; transition: opacity 0.15s ease; }
+  nav a:hover { opacity: 1; text-decoration: underline; }
+
+  .content-wrap { max-width: 800px; margin: 0 auto; padding: 50px 40px 70px; }
+  .eyebrow { color: var(--red); font-size: 12.5px; letter-spacing: 2px; text-transform: uppercase; font-weight: 600; margin-bottom: 10px; font-family: 'Inter', sans-serif; }
+  h1.page-title { font-size: 32px; margin-bottom: 10px; }
+  p.lead { font-size: 15.5px; color: var(--ink-soft); margin-bottom: 20px; }
+  h2.section-title { font-size: 21px; margin-top: 38px; margin-bottom: 12px; border-bottom: 2px solid var(--gold); padding-bottom: 6px; }
+  h3.sub-title { font-size: 16.5px; margin-top: 20px; margin-bottom: 8px; color: var(--red); }
+  p { margin-bottom: 14px; font-size: 15.5px; }
+  ul, ol { margin: 0 0 14px 20px; font-size: 15px; }
+  li { margin-bottom: 6px; }
+
+  .note-box { background: white; border-left: 4px solid var(--red); padding: 14px 18px; margin: 18px 0; font-size: 14.5px; border-radius: 4px; }
+  .warn-box { background: #FBEDEA; border: 1px solid var(--red); padding: 14px 18px; margin: 18px 0; font-size: 14px; border-radius: 6px; }
+  .step-box { background: white; border: 1px solid #e7e2d3; border-radius: 8px; padding: 18px 20px; margin: 14px 0; }
+  .support-box {
+    background: var(--blue); color: var(--cream); padding: 18px 22px; margin: 18px 0; border-radius: 8px; font-size: 14.5px;
+  }
+  .support-box a { color: var(--gold); }
+
+  .check-list { margin: 10px 0 20px; }
+  .check-list li {
+    list-style: none; background: white; border: 1px solid #e7e2d3; border-radius: 6px;
+    padding: 10px 14px 10px 36px; margin-bottom: 8px; font-size: 14.5px; position: relative;
+  }
+  .check-list li::before { content: "☐"; position: absolute; left: 12px; color: var(--gold); font-size: 15px; }
+
+  footer { background: var(--blue); color: var(--cream); text-align: center; padding: 24px 20px; font-size: 12.5px; opacity: 0.9; }
+
+  .lang-toggle-btn {
+    background: transparent; border: 1.5px solid var(--cream); color: var(--cream);
+    padding: 5px 14px; border-radius: 20px; font-size: 12.5px; font-weight: 600; cursor: pointer; margin-left: auto;
+    font-family: 'Inter', sans-serif; transition: background 0.15s ease;
+  }
+  .lang-toggle-btn:hover { background: rgba(255,255,255,0.15); }
+  body.lang-fr .lang-en { display: none; }
+  body:not(.lang-fr) .lang-fr { display: none; }
+
+  @media (max-width: 600px) {
+    nav { padding: 12px 20px; gap: 14px; }
+    .content-wrap { padding: 30px 20px 50px; }
+  }
+
+  /* ---------- SITE LOCK / "COMING SOON" OVERLAY ---------- */
+  body.site-locked > *:not(.site-lock-overlay) {
+    filter: blur(10px);
+    pointer-events: none;
+    user-select: none;
+  }
+  .site-lock-overlay {
+    position: fixed; inset: 0; z-index: 9999;
+    background: rgba(247,244,236,0.85);
+    display: flex; align-items: center; justify-content: center;
+    padding: 30px; text-align: center;
+  }
+  .site-lock-overlay .box {
+    max-width: 440px; background: white; border: 1px solid #e7e2d3; border-radius: 12px;
+    padding: 40px 32px; box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+  }
+  .site-lock-overlay h2 { margin-bottom: 10px; font-size: 22px; }
+  .site-lock-overlay p { color: var(--ink-soft); font-size: 14.5px; margin-bottom: 0; }
+{% endblock %}
+
+{% block content %}
+  <div class="content-wrap">
+    <p class="eyebrow"><span class="lang-en">Looking Ahead</span><span class="lang-fr">Perspectives</span></p>
+    <h1 class="page-title"><span class="lang-en">Renewal, Leaving &amp; What Comes Next</span><span class="lang-fr">Renouvellement, d&eacute;part et la suite</span></h1>
+    <p class="lead"><span class="lang-en">This program has good times and hard times, like any job. Whatever you decide is right for
+      you, here's what each path actually involves.</span>
+      <span class="lang-fr">Ce programme a de bons et de mauvais moments, comme tout emploi. Quelle que soit la
+      d&eacute;cision qui vous convient, voici ce que chaque option implique r&eacute;ellement.</span></p>
+
+    <h2 class="section-title"><span class="lang-en">Leaving the Program Early</span><span class="lang-fr">Quitter le programme t&ocirc;t</span></h2>
+    <p><span class="lang-en">Quitting is a serious decision, and only you know what's genuinely best for your situation &mdash; there's
+      no judgment in choosing to leave if that's the right call for you.</span>
+      <span class="lang-fr">D&eacute;missionner est une d&eacute;cision s&eacute;rieuse, et vous seul(e) savez ce qui est vraiment le
+      mieux pour votre situation &mdash; aucun jugement si c'est le bon choix pour vous.</span></p>
+    <div class="step-box">
+      <ul style="margin-bottom:0;">
+        <li><span class="lang-en">Start by contacting your Professeur R&eacute;f&eacute;rent, who can guide you on next steps</span><span class="lang-fr">Commencez par contacter votre Professeur R&eacute;f&eacute;rent, qui peut vous guider sur les prochaines &eacute;tapes</span></li>
+        <li><span class="lang-en">You'll likely also need to contact FEI (</span><span class="lang-fr">Vous devrez probablement aussi contacter la FEI (</span><a href="mailto:assistant@france-education-international.fr">assistant@france-education-international.fr</a>)
+          <span class="lang-en">and your academy/rectorat &mdash; how much of this falls to you versus your secretary varies by situation</span><span class="lang-fr">et votre acad&eacute;mie/rectorat &mdash; ce qui vous revient par rapport &agrave; votre secr&eacute;taire varie selon la situation</span></li>
+        <li><span class="lang-en">Write a resignation letter stating your exact last working day. Where possible, give notice so your
+          academy has a chance to find a replacement</span>
+          <span class="lang-fr">R&eacute;digez une lettre de d&eacute;mission indiquant votre dernier jour exact de travail.
+          Dans la mesure du possible, donnez un pr&eacute;avis pour que votre acad&eacute;mie puisse trouver un
+          remplacement</span></li>
+        <li><span class="lang-en">You'll also need to formally quit through the button on your ADELE account, in addition to the steps above</span><span class="lang-fr">Vous devrez aussi d&eacute;missionner formellement via le bouton sur votre compte ADELE, en plus des &eacute;tapes ci-dessus</span></li>
+      </ul>
+    </div>
+    <div class="warn-box">
+      <span class="lang-en">Your visa is directly tied to your job. Quitting means forfeiting your right to stay in France under that
+      visa &mdash; trying to remain in the country afterward without authorization can lead to real immigration
+      consequences and isn't recommended.</span>
+      <span class="lang-fr">Votre visa est directement li&eacute; &agrave; votre emploi. D&eacute;missionner signifie perdre votre
+      droit de rester en France sous ce visa &mdash; tenter de rester dans le pays sans autorisation peut entra&icirc;ner
+      de r&eacute;elles cons&eacute;quences en mati&egrave;re d'immigration et n'est pas recommand&eacute;.</span>
+    </div>
+
+    <h2 class="section-title"><span class="lang-en">Second Jobs</span><span class="lang-fr">Emplois secondaires</span></h2>
+    <p><span class="lang-en">Assistants on a Travailleur Temporaire visa are <b>not permitted to hold any other job</b> alongside the
+      assistantship &mdash; including informal or "under the table" work. This is a hard legal limit tied to the
+      visa itself, not just a guideline. The main exceptions are EU citizens, or those separately holding a
+      student visa.</span>
+      <span class="lang-fr">Les assistants avec un visa Travailleur Temporaire <b>n'ont pas le droit d'avoir un
+      autre emploi</b> en parall&egrave;le de leur mission &mdash; y compris le travail informel ou "au noir". C'est
+      une limite l&eacute;gale stricte li&eacute;e au visa lui-m&ecirc;me, pas juste une recommandation. Les principales
+      exceptions sont les citoyens de l'UE, ou ceux ayant s&eacute;par&eacute;ment un visa &eacute;tudiant.</span></p>
+    <p style="font-size:13px; color:var(--ink-soft);"><span class="lang-en">Based on France's Code du travail (Article L1221-1), Code de la s&eacute;curit&eacute;
+      sociale (Article L243-1-2), CESEDA (Articles L5221-5 and L5221-8), and the Circulaire du 18-8-2023 specific
+      to language assistants, which states non-EU assistants cannot hold another activity, while EU-national
+      assistants may request permission for additional work through their hierarchy.</span>
+      <span class="lang-fr">Bas&eacute; sur le Code du travail fran&ccedil;ais (Article L1221-1), le Code de la s&eacute;curit&eacute;
+      sociale (Article L243-1-2), le CESEDA (Articles L5221-5 et L5221-8), et la Circulaire du 18-8-2023
+      sp&eacute;cifique aux assistants de langue, qui stipule que les assistants hors UE ne peuvent exercer une autre
+      activit&eacute;, tandis que les assistants ressortissants de l'UE peuvent demander une autorisation
+      suppl&eacute;mentaire aupr&egrave;s de leur hi&eacute;rarchie.</span></p>
+
+    <h2 class="section-title"><span class="lang-en">Renewing Your Contract</span><span class="lang-fr">Renouveler votre contrat</span></h2>
+    <p><span class="lang-en">The renewal process changes somewhat each year, so it's worth checking in with current assistants (via
+      community social media groups) closer to the time for the latest specifics. A couple of general points:</span>
+      <span class="lang-fr">Le processus de renouvellement change quelque peu chaque ann&eacute;e, il vaut donc la
+      peine de vous renseigner aupr&egrave;s des assistants actuels (via les groupes communautaires) plus pr&egrave;s de
+      la date pour les derniers d&eacute;tails. Quelques points g&eacute;n&eacute;raux&nbsp;:</span></p>
+    <ul>
+      <li><span class="lang-en">Make sure you've listed at least a B2 level in French on your renewal application</span><span class="lang-fr">Assurez-vous d'avoir indiqu&eacute; au moins un niveau B2 en fran&ccedil;ais sur votre demande de renouvellement</span></li>
+      <li><span class="lang-en">Renewing typically involves a new motivation letter explaining your first year's experience, along with
+        an evaluation from your school, submitted by your school to FEI ahead of a March-ish deadline (confirm
+        current timing each year)</span>
+        <span class="lang-fr">Le renouvellement implique g&eacute;n&eacute;ralement une nouvelle lettre de motivation
+        expliquant votre exp&eacute;rience de premi&egrave;re ann&eacute;e, ainsi qu'une &eacute;valuation de votre &eacute;cole, soumise par
+        votre &eacute;cole &agrave; la FEI avant une &eacute;ch&eacute;ance vers mars (confirmez la date chaque ann&eacute;e)</span></li>
+      <li><span class="lang-en">If you're staying in the same region, buying a round-trip ticket for your break between contracts (if
+        you plan to return) can work out cheaper than two one-way tickets</span>
+        <span class="lang-fr">Si vous restez dans la m&ecirc;me r&eacute;gion, acheter un billet aller-retour pour votre
+        pause entre contrats (si vous pr&eacute;voyez de revenir) peut &ecirc;tre moins cher que deux allers simples</span></li>
+    </ul>
+    <p><span class="lang-en">Renewal contacts: </span><span class="lang-fr">Contacts renouvellement&nbsp;: </span><a href="mailto:renouvellement@france-education-international.fr">renouvellement@france-education-international.fr</a>,
+      01 45 07 60 00. <span class="lang-en">Renewal tutorials and current links are published each year on the</span><span class="lang-fr">Les tutoriels de renouvellement et liens actuels sont publi&eacute;s chaque ann&eacute;e sur le</span>
+      <a href="https://www.france-education-international.fr/venir-en-france/devenir-assistant-de-langue-en-france/votre-candidature" target="_blank"><span class="lang-en">FEI website</span><span class="lang-fr">site de la FEI</span></a> &mdash;
+      <span class="lang-en">search there directly for the current year's version rather than relying on an old link.</span><span class="lang-fr">cherchez-y directement la version de l'ann&eacute;e en cours plut&ocirc;t que de vous fier &agrave; un ancien lien.</span></p>
+
+    <h2 class="section-title"><span class="lang-en">End of Program</span><span class="lang-fr">Fin de programme</span></h2>
+    <p><span class="lang-en">If you're American, British, or from another nationality without EU/Schengen residency rights, it's widely
+      understood that to stay in Europe afterward on a 90-day tourist basis, you need to <b>leave the Schengen
+      Zone</b> (not the same as the EU &mdash; the UK and Ireland are common options) and re-enter to start that
+      90-day window fresh. Requirements vary by nationality, so confirm with your embassy or consulate. See our
+      </span><span class="lang-fr">Si vous &ecirc;tes am&eacute;ricain(e), britannique, ou d'une autre nationalit&eacute; sans
+      droits de r&eacute;sidence UE/Schengen, il est largement admis que pour rester en Europe ensuite en tant que
+      touriste (90 jours), vous devez <b>quitter l'espace Schengen</b> (diff&eacute;rent de l'UE &mdash; le
+      Royaume-Uni et l'Irlande sont des options courantes) et revenir pour red&eacute;marrer cette fen&ecirc;tre de 90
+      jours. Les exigences varient selon la nationalit&eacute;, confirmez donc aupr&egrave;s de votre ambassade ou
+      consulat. Voir notre</span>
+      <a href="life-in-france.html"><span class="lang-en">Life in France page</span><span class="lang-fr">page Vivre en France</span></a>
+      <span class="lang-en">for the current status of ETIAS, which will eventually
+      apply to this process once it launches.</span><span class="lang-fr">pour le statut actuel d'ETIAS, qui s'appliquera &eacute;ventuellement &agrave; ce processus une fois lanc&eacute;.</span></p>
+    <div class="warn-box">
+      <span class="lang-en">Overstaying a visa is not recommended under any circumstances &mdash; it can result in fines, being barred
+      from the EU, and can make you ineligible for future naturalization even in a different EU country.</span>
+      <span class="lang-fr">D&eacute;passer la dur&eacute;e de votre visa n'est recommand&eacute; en aucun cas &mdash; cela peut
+      entra&icirc;ner des amendes, une interdiction de l'UE, et vous rendre inadmissible &agrave; une future naturalisation
+      m&ecirc;me dans un autre pays de l'UE.</span>
+    </div>
+    <p><span class="lang-en">Your school can sign an official "attestation de services" confirming you completed your contract &mdash;
+      mostly useful for your own records: </span><span class="lang-fr">Votre &eacute;cole peut signer une "attestation de services" officielle confirmant que vous avez termin&eacute; votre contrat &mdash; surtout utile pour vos propres archives&nbsp;: </span><a href="https://www.france-education-international.fr/document/attestation-de-services-alve" target="_blank"><span class="lang-en">form here</span><span class="lang-fr">formulaire ici</span></a></p>
+
+    <h3 class="sub-title"><span class="lang-en">End-of-Program Checklist</span><span class="lang-fr">Liste de fin de programme</span></h3>
+    <ul class="check-list">
+      <li><span class="lang-en">Send the health insurance office form S1105 (transfer of residence outside France) with your departure date, and return your Carte Vitale</span><span class="lang-fr">Envoyez &agrave; l'assurance maladie le formulaire S1105 (transfert de r&eacute;sidence hors de France) avec votre date de d&eacute;part, et restituez votre carte Vitale</span></li>
+      <li><span class="lang-en">Sign the final completion document with your school</span><span class="lang-fr">Signez le document final de fin de contrat avec votre &eacute;cole</span></li>
+      <li><span class="lang-en">Give your bank advance notice of closing your account &mdash; but don't close it before the end of
+        summer, or you may not receive your prime (see Money &amp; Taxes)</span>
+        <span class="lang-fr">Pr&eacute;venez votre banque &agrave; l'avance pour la fermeture de compte &mdash; mais ne le
+        fermez pas avant la fin de l'&eacute;t&eacute;, sinon vous risquez de ne pas recevoir votre prime (voir Argent et
+        Imp&ocirc;ts)</span></li>
+      <li><span class="lang-en">Cancel subscriptions (phone plan, internet, etc.)</span><span class="lang-fr">R&eacute;siliez vos abonnements (forfait t&eacute;l&eacute;phone, internet, etc.)</span></li>
+      <li><span class="lang-en">Update your address with CAF (see Life in France)</span><span class="lang-fr">Mettez &agrave; jour votre adresse aupr&egrave;s de la CAF (voir Vivre en France)</span></li>
+      <li><span class="lang-en">Send your landlord/agency proper written notice (pr&eacute;avis) if ending a lease &mdash; see the
+        Housing page for the exact notice periods and a template tool</span>
+        <span class="lang-fr">Envoyez un pr&eacute;avis &eacute;crit &agrave; votre propri&eacute;taire/agence si vous r&eacute;siliez un bail
+        &mdash; voir la page Logement pour les d&eacute;lais exacts et un outil mod&egrave;le</span></li>
+      <li><span class="lang-en">Wait to receive your security deposit (caution) back from your landlord, and your prime from FEI,
+        before closing your French bank account</span>
+        <span class="lang-fr">Attendez de recevoir votre d&eacute;p&ocirc;t de garantie de votre propri&eacute;taire, ainsi que
+        votre prime de la FEI, avant de fermer votre compte bancaire fran&ccedil;ais</span></li>
+      <li><span class="lang-en">Notify your renters insurance company ahead of your departure to avoid being charged after you've left
+        (exact notice period varies &mdash; check your policy)</span>
+        <span class="lang-fr">Pr&eacute;venez votre assurance habitation avant votre d&eacute;part pour &eacute;viter d'&ecirc;tre
+        factur&eacute;(e) apr&egrave;s votre d&eacute;part (le d&eacute;lai de pr&eacute;avis varie &mdash; v&eacute;rifiez votre contrat)</span></li>
+      <li><span class="lang-en">Download or collect your end-of-contract attestation before you leave, rather than trying to request
+        it remotely afterward</span>
+        <span class="lang-fr">T&eacute;l&eacute;chargez ou r&eacute;cup&eacute;rez votre attestation de fin de contrat avant de partir,
+        plut&ocirc;t que d'essayer de la demander &agrave; distance ensuite</span></li>
+      <li><span class="lang-en">When booking your flight home, check the airline's baggage policy &mdash; some offer extra allowance
+        for return flights, which can help if you've accumulated more than you arrived with</span>
+        <span class="lang-fr">En r&eacute;servant votre vol retour, v&eacute;rifiez la politique bagages de la compagnie
+        &mdash; certaines offrent un suppl&eacute;ment de poids pour les vols retour, utile si vous avez accumul&eacute;
+        plus d'affaires qu'&agrave; l'arriv&eacute;e</span></li>
+    </ul>
+
+    <h2 class="section-title"><span class="lang-en">Life After Your Assistantship</span><span class="lang-fr">La vie apr&egrave;s votre assistanat</span></h2>
+
+    <h3 class="sub-title"><span class="lang-en">Master's Programs</span><span class="lang-fr">Programmes de master</span></h3>
+    <div class="warn-box">
+      <span class="lang-en">Rules here are nationality-specific and change often &mdash; France's Monmaster system has shifted policy
+      several times in recent years. Confirm everything directly with Campus France or your target university
+      before relying on this.</span>
+      <span class="lang-fr">Les r&egrave;gles ici d&eacute;pendent de la nationalit&eacute; et changent souvent &mdash; le syst&egrave;me
+      Monmaster fran&ccedil;ais a chang&eacute; de politique plusieurs fois ces derni&egrave;res ann&eacute;es. Confirmez tout
+      directement aupr&egrave;s de Campus France ou de votre universit&eacute; cible avant de vous y fier.</span>
+    </div>
+    <p><span class="lang-en">Broadly: if you're already living in France, you can generally apply through <b>Mon Master</b> (free,
+      deadline typically around March&ndash;April) &mdash; but you'll likely still need to go through
+      <b>Campus France</b> as well, since a student visa appointment requires the documents Campus France
+      provides. Applying through both is commonly recommended. If you're not yet living in France, Campus France
+      (also called &Eacute;tudes en France) is the main route, with a fee of roughly &euro;200&ndash;250, and a
+      deadline typically around <b>December 31/January 1</b> the year before you'd start &mdash; so preparation
+      needs to start early.</span>
+      <span class="lang-fr">En g&eacute;n&eacute;ral&nbsp;: si vous vivez d&eacute;j&agrave; en France, vous pouvez g&eacute;n&eacute;ralement postuler
+      via <b>Mon Master</b> (gratuit, &eacute;ch&eacute;ance g&eacute;n&eacute;ralement vers mars-avril) &mdash; mais vous devrez
+      probablement aussi passer par <b>Campus France</b>, car un rendez-vous visa &eacute;tudiant n&eacute;cessite les
+      documents fournis par Campus France. Postuler via les deux est souvent recommand&eacute;. Si vous ne vivez pas
+      encore en France, Campus France (aussi appel&eacute; &Eacute;tudes en France) est la voie principale, avec des
+      frais d'environ 200&ndash;250&euro;, et une &eacute;ch&eacute;ance g&eacute;n&eacute;ralement vers le <b>31 d&eacute;cembre/1er
+      janvier</b> de l'ann&eacute;e pr&eacute;c&eacute;dente &mdash; la pr&eacute;paration doit donc commencer t&ocirc;t.</span></p>
+
+    <div class="step-box">
+      <p style="margin-bottom:6px;"><b><span class="lang-en">A typical Mon Master dossier includes:</span><span class="lang-fr">Un dossier Mon Master typique comprend&nbsp;:</span></b></p>
+      <ul style="margin-bottom:0;">
+        <li><span class="lang-en">Personal information, contact details, and your CV (in French and English)</span><span class="lang-fr">Informations personnelles, coordonn&eacute;es, et votre CV (en fran&ccedil;ais et anglais)</span></li>
+        <li><span class="lang-en">Your secondary school diploma details (a translated equivalence usually isn't needed if you already
+          have a Bachelor's degree)</span>
+          <span class="lang-fr">Les d&eacute;tails de votre dipl&ocirc;me secondaire (une &eacute;quivalence traduite n'est
+          g&eacute;n&eacute;ralement pas n&eacute;cessaire si vous avez d&eacute;j&agrave; une licence)</span></li>
+        <li><span class="lang-en">All post-secondary certificates and degrees</span><span class="lang-fr">Tous les certificats et dipl&ocirc;mes post-secondaires</span></li>
+        <li><span class="lang-en">Your Bachelor's transcript, plus an official French translation</span><span class="lang-fr">Votre relev&eacute; de notes de licence, plus une traduction fran&ccedil;aise officielle</span></li>
+        <li><span class="lang-en">Any internship, professional experience (including your assistantship), sports/arts, or scholarship
+          information that applies to you</span>
+          <span class="lang-fr">Tout stage, exp&eacute;rience professionnelle (y compris votre assistanat), sport/art,
+          ou information de bourse qui s'applique &agrave; vous</span></li>
+      </ul>
+    </div>
+
+    <p><span class="lang-en">Most programs require proof of your French level &mdash; commonly B2, though many ask for C1 &mdash; via
+      the TCF or DELF/DALF exam. You'll also typically need an <b>ENIC-NARIC</b> equivalence certificate for your
+      Bachelor's degree specifically for the Master's application (separate from any used earlier for other
+      purposes). This costs over &euro;100 and can take a few months to arrive &mdash; current average processing
+      time runs <b>3&ndash;5 months</b>, so apply as early as possible. A certified translation of your transcript,
+      a motivation letter in French, and letters of recommendation are usually required too.</span>
+      <span class="lang-fr">La plupart des programmes exigent une preuve de votre niveau de fran&ccedil;ais &mdash;
+      couramment B2, bien que beaucoup demandent C1 &mdash; via le TCF ou DELF/DALF. Il vous faudra aussi
+      g&eacute;n&eacute;ralement une &eacute;quivalence <b>ENIC-NARIC</b> pour votre licence sp&eacute;cifiquement pour la demande de
+      master (s&eacute;par&eacute;e de toute autre utilis&eacute;e ailleurs). Cela co&ucirc;te plus de 100&euro; et peut prendre
+      quelques mois &mdash; le d&eacute;lai moyen actuel est de <b>3 &agrave; 5 mois</b>, postulez donc le plus t&ocirc;t
+      possible. Une traduction certifi&eacute;e de votre relev&eacute; de notes, une lettre de motivation en fran&ccedil;ais, et
+      des lettres de recommandation sont aussi g&eacute;n&eacute;ralement requises.</span></p>
+
+    <p><span class="lang-en">Useful starting points: the Campus France programme catalogue at
+      </span><span class="lang-fr">Points de d&eacute;part utiles&nbsp;: le catalogue de programmes Campus France sur
+      </span><a href="https://cataloguelm.campusfrance.org/master/#/region" target="_blank">campusfrance.org</a>, <span class="lang-en">and
+      scholarship information at</span><span class="lang-fr">et les informations de bourses sur</span> <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F12214" target="_blank">service-public.gouv.fr</a>.
+      <span class="lang-en">If you plan to stay in France after your studies to work, look into the RCE (recherche d'emploi) visa:</span><span class="lang-fr">Si vous pr&eacute;voyez de rester en France pour travailler apr&egrave;s vos &eacute;tudes, renseignez-vous sur le visa RCE (recherche d'emploi)&nbsp;:</span>
+      <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F17319" target="_blank">service-public.gouv.fr</a></p>
+
+    <h3 class="sub-title">Lecteur/Lectrice &amp; Ma&icirc;tre de Langue</h3>
+    <p><span class="lang-en">A step beyond the assistantship: a <b>Lecteur/Lectrice</b> position is similar in spirit but at university
+      level, usually around 12 hours/week for a take-home salary in the range of &euro;1,300&ndash;1,400/month.
+      Unlike an assistant, you'll typically teach classes on your own rather than alongside a teacher, and exact
+      requirements vary by university. Universities generally recruit roughly every two years, since contracts
+      are renewable for a maximum of two years.</span>
+      <span class="lang-fr">Un niveau au-dessus de l'assistanat&nbsp;: un poste de <b>Lecteur/Lectrice</b> est
+      similaire dans l'esprit mais au niveau universitaire, g&eacute;n&eacute;ralement environ 12h/semaine pour un
+      salaire net d'environ 1&nbsp;300 &agrave; 1&nbsp;400&euro;/mois. Contrairement &agrave; un assistant, vous
+      enseignerez g&eacute;n&eacute;ralement seul(e) plut&ocirc;t qu'aux c&ocirc;t&eacute;s d'un enseignant, et les exigences exactes
+      varient selon l'universit&eacute;. Les universit&eacute;s recrutent g&eacute;n&eacute;ralement tous les deux ans, les contrats
+      &eacute;tant renouvelables pour un maximum de deux ans.</span></p>
+    <p><b>Ma&icirc;tre de Langue (MdL)</b> <span class="lang-en">is the next level up from Lectrice, and always legally requires a
+      Master's degree. Job postings for both roles circulate through community Facebook groups and occasional
+      community-maintained spreadsheets &mdash; search "Lecteurs et Lectrices de Langue en France" and
+      "Saesfrance.org" for current postings, since these change constantly and specific links go stale quickly.
+      Relevant legal text: </span>
+      <span class="lang-fr">est le niveau suivant apr&egrave;s Lectrice, et exige toujours l&eacute;galement un master.
+      Les offres d'emploi pour ces deux r&ocirc;les circulent via des groupes Facebook communautaires et parfois des
+      tableurs maintenus par la communaut&eacute; &mdash; cherchez "Lecteurs et Lectrices de Langue en France" et
+      "Saesfrance.org" pour les offres actuelles, ces liens changeant constamment. Texte l&eacute;gal pertinent&nbsp;: </span>
+      <a href="https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000867627" target="_blank">legifrance.gouv.fr</a></p>
+
+    <h3 class="sub-title"><span class="lang-en">Becoming a Teacher in France (CAPES / CAFEP)</span><span class="lang-fr">Devenir enseignant en France (CAPES / CAFEP)</span></h3>
+    <p><span class="lang-en">To teach English (or another subject) as a qualified French teacher, you'd typically take the
+      <b>CAPES</b> exam, or its private-school equivalent, the <b>CAFEP</b>. As a non-EU citizen, you're only
+      eligible for CAFEP (teaching in "priv&eacute; sous contrat" schools) &mdash; EU citizens can sit either. The
+      exam content and sections are identical between the two; CAFEP candidates just compete against a smaller
+      pool, and passing thresholds can run higher as a result.</span>
+      <span class="lang-fr">Pour enseigner l'anglais (ou une autre mati&egrave;re) en tant qu'enseignant fran&ccedil;ais
+      qualifi&eacute;, vous passeriez g&eacute;n&eacute;ralement l'examen <b>CAPES</b>, ou son &eacute;quivalent priv&eacute;, le
+      <b>CAFEP</b>. En tant que citoyen hors UE, vous n'&ecirc;tes &eacute;ligible qu'au CAFEP (enseigner dans les &eacute;coles
+      "priv&eacute; sous contrat") &mdash; les citoyens de l'UE peuvent passer l'un ou l'autre. Le contenu et les
+      sections de l'examen sont identiques entre les deux&nbsp;; les candidats CAFEP sont juste en comp&eacute;tition
+      avec un groupe plus restreint, et les seuils de r&eacute;ussite peuvent &ecirc;tre plus &eacute;lev&eacute;s en cons&eacute;quence.</span></p>
+
+    <div class="warn-box">
+      <b><span class="lang-en">Exam themes, texts, and specific requirements change every session</span><span class="lang-fr">Les th&egrave;mes, textes et exigences sp&eacute;cifiques de l'examen changent chaque session</span></b> &mdash;
+      <span class="lang-en">anything describing a
+      specific year's exam content will be out of date by the time you take it. Treat the overview below as a
+      description of the exam's shape, not its current content.</span>
+      <span class="lang-fr">tout ce qui d&eacute;crit le contenu d'une ann&eacute;e sp&eacute;cifique sera p&eacute;rim&eacute; au moment o&ugrave;
+      vous passerez l'examen. Consid&eacute;rez l'aper&ccedil;u ci-dessous comme une description de la forme de l'examen,
+      pas de son contenu actuel.</span>
+    </div>
+
+    <div class="step-box">
+      <p style="margin-bottom:6px;"><b><span class="lang-en">General shape of the exam:</span><span class="lang-fr">Forme g&eacute;n&eacute;rale de l'examen&nbsp;:</span></b></p>
+      <ul style="margin-bottom:0;">
+        <li><span class="lang-en">Two tracks exist: "bac+5" (requiring a Master's degree) and "bac+3" (Bachelor's level, generally
+          considered less demanding, though may require a concurrent Master's afterward depending on your
+          teaching background)</span>
+          <span class="lang-fr">Deux fili&egrave;res existent&nbsp;: "bac+5" (exigeant un master) et "bac+3" (niveau
+          licence, g&eacute;n&eacute;ralement consid&eacute;r&eacute; moins exigeant, bien qu'un master concomitant puisse &ecirc;tre
+          requis ensuite selon votre parcours d'enseignement)</span></li>
+        <li><span class="lang-en">Written exams ("&eacute;preuves &eacute;crites") typically include a disciplinary essay (written in
+          English, comparing provided documents around a set theme), a translation section (th&egrave;me and
+          version, translating between French and English), and for bac+5, an applied/pedagogical section written
+          in French covering linguistics, phonology, and lesson planning</span>
+          <span class="lang-fr">Les &eacute;preuves &eacute;crites comprennent g&eacute;n&eacute;ralement une dissertation
+          disciplinaire (&eacute;crite en anglais, comparant des documents fournis autour d'un th&egrave;me donn&eacute;), une
+          section traduction (th&egrave;me et version), et pour le bac+5, une section appliqu&eacute;e/p&eacute;dagogique
+          &eacute;crite en fran&ccedil;ais couvrant la linguistique, la phonologie et la pr&eacute;paration de le&ccedil;ons</span></li>
+        <li><span class="lang-en">Results determine if you're invited to oral exams ("admissibilit&eacute;"), typically a couple of
+          months later, usually held in June in a city determined by your académie (transport/accommodation isn't reimbursed)</span>
+          <span class="lang-fr">Les r&eacute;sultats d&eacute;terminent si vous &ecirc;tes invit&eacute;(e) aux oraux
+          ("admissibilit&eacute;"), g&eacute;n&eacute;ralement quelques mois plus tard, en juin dans une ville d&eacute;termin&eacute;e par
+          votre acad&eacute;mie (transport/h&eacute;bergement non rembours&eacute;s)</span></li>
+      </ul>
+    </div>
+
+    <p><b><span class="lang-en">Common prerequisites:</span><span class="lang-fr">Pr&eacute;requis courants&nbsp;:</span></b> <span class="lang-en">a strong French level (C1 is generally recommended, and the register of French
+      expected is formal/"soutenu"), an ENIC-NARIC equivalence for your degree, certified translations of your
+      diplomas and transcripts, and a background check (casier judiciaire) from your home country &mdash; all of
+      which can take weeks to months, so start early. You'll register for the exam through the official Cyclades
+      platform.</span>
+      <span class="lang-fr">un bon niveau de fran&ccedil;ais (C1 g&eacute;n&eacute;ralement recommand&eacute;, le registre attendu &eacute;tant
+      soutenu), une &eacute;quivalence ENIC-NARIC pour votre dipl&ocirc;me, des traductions certifi&eacute;es de vos dipl&ocirc;mes
+      et relev&eacute;s, et un casier judiciaire de votre pays &mdash; tout cela pouvant prendre des semaines &agrave; des
+      mois, commencez donc t&ocirc;t. Vous vous inscrirez &agrave; l'examen via la plateforme officielle Cyclades.</span></p>
+
+    <p><b><span class="lang-en">Preparation resources:</span><span class="lang-fr">Ressources de pr&eacute;paration&nbsp;:</span></b> <span class="lang-en">the official "rapports du jury" (jury reports), published after each exam
+      session on </span><span class="lang-fr">les "rapports du jury" officiels, publi&eacute;s apr&egrave;s chaque session
+      d'examen sur </span><a href="https://www.devenirenseignant.gouv.fr" target="_blank">devenirenseignant.gouv.fr</a>,
+      <span class="lang-en">are considered essential reading &mdash; they explain exactly what's expected and where past candidates
+      lost points. Past exam papers are available through</span>
+      <span class="lang-fr">sont consid&eacute;r&eacute;s comme une lecture essentielle &mdash; ils expliquent exactement ce
+      qui est attendu et o&ugrave; les candidats pr&eacute;c&eacute;dents ont perdu des points. Les anciens sujets sont
+      disponibles via</span>
+      <a href="https://saesfrance.org/concours/capes/capes-externe/annales-capes-externe/" target="_blank">saesfrance.org</a>.
+      <span class="lang-en">Community Facebook groups searchable as "CAPES Anglais" are also a good source of shared study material and
+      support. If you're an assistant while preparing, your colleagues can be a genuine help &mdash; don't
+      hesitate to ask for practice partners or borrowed textbooks.</span>
+      <span class="lang-fr">Les groupes Facebook communautaires "CAPES Anglais" sont aussi une bonne source de
+      mat&eacute;riel de r&eacute;vision et de soutien. Si vous &ecirc;tes assistant(e) pendant votre pr&eacute;paration, vos
+      coll&egrave;gues peuvent vraiment vous aider &mdash; n'h&eacute;sitez pas &agrave; demander des partenaires
+      d'entra&icirc;nement ou &agrave; emprunter des manuels.</span></p>
+
+    <p style="font-size:13px; color:var(--ink-soft);"><i><span class="lang-en">This is a demanding, competitive exam ("concours") that
+      typically requires months of dedicated preparation &mdash; the summary above only outlines its shape, not a
+      study plan. Your académie and the official resources above are the right place for anything specific to
+      your situation.</span>
+      <span class="lang-fr">C'est un examen exigeant et comp&eacute;titif ("concours") n&eacute;cessitant g&eacute;n&eacute;ralement des
+      mois de pr&eacute;paration &mdash; le r&eacute;sum&eacute; ci-dessus ne d&eacute;crit que sa forme, pas un plan d'&eacute;tude. Votre
+      acad&eacute;mie et les ressources officielles ci-dessus sont l'endroit appropri&eacute; pour tout ce qui concerne
+      votre situation.</span></i></p>
+
+    <h3 class="sub-title"><span class="lang-en">Staying On As a Local Recruit</span><span class="lang-fr">Rester en tant que recrutement local</span></h3>
+    <p><span class="lang-en">If you already have the right to work in France independently (not on the assistant visa), you may be able
+      to apply as a "local recruit" &mdash; these positions fill posts left vacant by assistants who drop out
+      partway through the year, and do <b>not</b> sponsor a visa themselves. If interested, reach out to your
+      académie's language assistant coordinator directly (search "[your académie] contact assistants de langues"
+      to find the current contact, since staff and emails change).</span>
+      <span class="lang-fr">Si vous avez d&eacute;j&agrave; le droit de travailler en France ind&eacute;pendamment (pas sous le
+      visa assistant), vous pourriez postuler comme "recrutement local" &mdash; ces postes remplacent les
+      assistants qui abandonnent en cours d'ann&eacute;e, et ne sponsorisent <b>pas</b> de visa. Si int&eacute;ress&eacute;(e),
+      contactez directement le coordinateur des assistants de langue de votre acad&eacute;mie (cherchez "[votre
+      acad&eacute;mie] contact assistants de langues" pour trouver le contact actuel, le personnel et les e-mails
+      changeant).</span></p>
+
+    <h3 class="sub-title"><span class="lang-en">Other Routes</span><span class="lang-fr">Autres voies</span></h3>
+    <ul>
+      <li><b><span class="lang-en">Changing jobs/visas</span><span class="lang-fr">Changer d'emploi/visa</span></b> <span class="lang-en">while on your assistant contract, if you find other employment: </span><span class="lang-fr">pendant votre contrat d'assistant, si vous trouvez un autre emploi&nbsp;: </span><a href="https://www.demarches.interieur.gouv.fr/particuliers/etranger-france-carte-sejour-salarie-travailleur-temporaire" target="_blank">interieur.gouv.fr</a></li>
+    </ul>
+
+    <h3 class="sub-title"><span class="lang-en">PACS to a French Partner</span><span class="lang-fr">Se pacser avec un partenaire fran&ccedil;ais</span></h3>
+    <p><span class="lang-en">In France, couples have three legal relationship options: marriage, civil partnership (<b>PACS</b>
+      &mdash; Pacte Civil de Solidarit&eacute;), or informal cohabitation (concubinage), each with different
+      benefits. A PACS is a common route for a foreign partner in a relationship with a French national. A brief
+      overview of the process:</span>
+      <span class="lang-fr">En France, les couples ont trois options de relation l&eacute;gale&nbsp;: le mariage, le
+      <b>PACS</b> (Pacte Civil de Solidarit&eacute;), ou le concubinage, chacun avec ses avantages. Le PACS est une
+      voie courante pour un partenaire &eacute;tranger en relation avec un(e) Fran&ccedil;ais(e). Bref aper&ccedil;u du
+      processus&nbsp;:</span></p>
+
+    <div class="step-box">
+      <ol style="margin-bottom:0;">
+        <li><span class="lang-en">Start at the PACS section of </span><span class="lang-fr">Commencez sur la section PACS de </span><a href="https://www.service-public.fr/particuliers/vosdroits/N144" target="_blank">service-public.fr</a>,
+          <span class="lang-en">which asks a short series of questions (where you'll register, nationality, prior marriages, any legal
+          protection measures) and gives you tailored instructions. You can register at a mairie, with a notary,
+          or at an embassy/consulate if registering from abroad</span>
+          <span class="lang-fr">qui pose une courte s&eacute;rie de questions (o&ugrave; vous enregistrer, nationalit&eacute;,
+          mariages pr&eacute;c&eacute;dents, mesures de protection l&eacute;gale) et vous donne des instructions adapt&eacute;es. Vous
+          pouvez vous enregistrer &agrave; la mairie, chez un notaire, ou &agrave; une ambassade/consulat si vous
+          enregistrez depuis l'&eacute;tranger</span></li>
+        <li><span class="lang-en">Both partners separately complete a <i>d&eacute;claration conjointe de PACS</i> (which includes an
+          attestation confirming your shared residence) and a <i>convention de PACS</i> (either a simple or
+          detailed version, depending on your situation), plus photocopies of photo ID</span>
+          <span class="lang-fr">Les deux partenaires remplissent s&eacute;par&eacute;ment une <i>d&eacute;claration conjointe de
+          PACS</i> (incluant une attestation confirmant votre r&eacute;sidence commune) et une <i>convention de
+          PACS</i> (simple ou d&eacute;taill&eacute;e selon votre situation), plus des photocopies de pi&egrave;ce d'identit&eacute;
+          avec photo</span></li>
+        <li><span class="lang-en">Non-French partners not born in France also need an <i>attestation de non-PACS</i> (less than 3
+          months old), along with a certificat de coutume and certificat de c&eacute;libat (or your country's
+          equivalent official attestations)</span>
+          <span class="lang-fr">Les partenaires non fran&ccedil;ais non n&eacute;s en France ont aussi besoin d'une
+          <i>attestation de non-PACS</i> (moins de 3 mois), ainsi qu'un certificat de coutume et un certificat de
+          c&eacute;libat (ou les attestations officielles &eacute;quivalentes de votre pays)</span></li>
+      </ol>
+    </div>
+
+    <div class="note-box">
+      <b><span class="lang-en">Birth certificates:</span><span class="lang-fr">Actes de naissance&nbsp;:</span></b>
+      <span class="lang-en">French nationals generally don't need to provide one, since the mairie can access
+      civil status records directly. Everyone else needs a recent birth certificate (under 6 months old, ideally
+      under 3 &mdash; French civil documents are considered "living" and reflect ongoing status changes). If it's
+      not in French, it needs official translation, and depending on your country, may also need an apostille or
+      l&eacute;galisation. US citizens specifically need an apostilled birth certificate.</span>
+      <span class="lang-fr">les ressortissants fran&ccedil;ais n'ont g&eacute;n&eacute;ralement pas besoin d'en fournir un, la
+      mairie pouvant acc&eacute;der directement aux registres d'&eacute;tat civil. Tous les autres ont besoin d'un acte de
+      naissance r&eacute;cent (moins de 6 mois, id&eacute;alement moins de 3 &mdash; les documents civils fran&ccedil;ais sont
+      consid&eacute;r&eacute;s "vivants" et refl&egrave;tent les changements de statut en cours). S'il n'est pas en fran&ccedil;ais, il
+      faut une traduction officielle, et selon votre pays, une apostille ou l&eacute;galisation peut aussi &ecirc;tre
+      n&eacute;cessaire. Les citoyens am&eacute;ricains ont sp&eacute;cifiquement besoin d'un acte de naissance apostill&eacute;.</span>
+    </div>
+
+    <p><span class="lang-en">Translations must come from an officially certified translator (traducteur asserment&eacute;/agr&eacute;&eacute;)
+      &mdash; the official list, searchable by city: </span>
+      <span class="lang-fr">Les traductions doivent venir d'un traducteur asserment&eacute;/agr&eacute;&eacute; &mdash; liste
+      officielle, cherchable par ville&nbsp;: </span>
+      <a href="https://www.courdecassation.fr/experts-agrees-par-les-cours-dappel" target="_blank">courdecassation.fr</a></p>
+
+    <p><span class="lang-en">Once both partners have completed and signed their documents, you submit them together at the relevant
+      mairie office (some offer appointments for drop-off, others don't) &mdash; bring physical originals alongside any
+      photocopies. After review and approval (anywhere from hours to days), you'll receive a link to book your
+      official PACS appointment, which both partners must attend in person. The registering civil servant
+      verifies everything once more and registers the partnership on the spot &mdash; they don't keep copies, so
+      safeguard your own documentation afterward. If you ever lose it, your local mairie can issue a
+      <i>r&eacute;c&eacute;piss&eacute; d'enregistrement</i> (bring ID).</span>
+      <span class="lang-fr">Une fois que les deux partenaires ont compl&eacute;t&eacute; et sign&eacute; leurs documents, vous les
+      soumettez ensemble &agrave; la mairie concern&eacute;e (certaines offrent des rendez-vous, d'autres non) &mdash;
+      apportez les originaux physiques avec les photocopies. Apr&egrave;s v&eacute;rification et approbation (de quelques
+      heures &agrave; quelques jours), vous recevrez un lien pour r&eacute;server votre rendez-vous PACS officiel, auquel
+      les deux partenaires doivent assister en personne. L'officier d'&eacute;tat civil v&eacute;rifie tout une derni&egrave;re
+      fois et enregistre le partenariat sur place &mdash; ils ne gardent pas de copies, prot&eacute;gez donc vos
+      propres documents ensuite. Si vous les perdez, votre mairie peut &eacute;mettre un <i>r&eacute;c&eacute;piss&eacute;
+      d'enregistrement</i> (apportez une pi&egrave;ce d'identit&eacute;).</span></p>
+
+    <p style="font-size:13px; color:var(--ink-soft);"><i><span class="lang-en">Requirements vary by nationality and individual
+      circumstances &mdash; use the service-public.fr formula linked above to get instructions specific to your
+      exact situation rather than relying only on this summary.</span>
+      <span class="lang-fr">Les exigences varient selon la nationalit&eacute; et la situation individuelle &mdash;
+      utilisez le formulaire service-public.fr li&eacute; ci-dessus pour des instructions sp&eacute;cifiques &agrave; votre
+      situation exacte plut&ocirc;t que de vous fier uniquement &agrave; ce r&eacute;sum&eacute;.</span></i></p>
+
+    <h3 class="sub-title"><span class="lang-en">French Citizenship (Naturalization)</span><span class="lang-fr">Nationalit&eacute; fran&ccedil;aise (naturalisation)</span></h3>
+    <div class="warn-box">
+      <span class="lang-en">Reliable, complete information on this path is still being gathered for this guide &mdash; naturalization
+      is a long, document-heavy process, and getting details wrong could genuinely cost you time. Treat this as a
+      pointer to start your own research, not a full guide yet.</span>
+      <span class="lang-fr">Des informations fiables et compl&egrave;tes sur cette voie sont encore en cours de
+      rassemblement pour ce guide &mdash; la naturalisation est un processus long et lourd en documents, et une
+      erreur pourrait vraiment vous co&ucirc;ter du temps. Consid&eacute;rez ceci comme un point de d&eacute;part pour vos
+      propres recherches, pas encore un guide complet.</span>
+    </div>
+    <ul>
+      <li><span class="lang-en">A civic knowledge exam ("examen civique") became a requirement following a January 2024 law &mdash;
+        official info: </span><span class="lang-fr">Un examen de connaissances civiques ("examen civique") est devenu obligatoire suite &agrave; une loi de janvier 2024 &mdash; info officielle&nbsp;: </span><a href="https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000052381620" target="_blank">legifrance.gouv.fr</a></li>
+      <li><span class="lang-en">General naturalization pathway info: </span><span class="lang-fr">Infos g&eacute;n&eacute;rales sur la naturalisation&nbsp;: </span><a href="https://www.service-public.fr/particuliers/vosdroits/F2213" target="_blank">service-public.fr</a></li>
+      <li><span class="lang-en">A couple of things worth knowing early: order extra copies of your birth certificate (and your
+        parents' birth/marriage certificates) since translators and the prefecture may need to keep copies, and
+        many documents "expire" after a certain period, so build a timeline rather than gathering everything at once</span>
+        <span class="lang-fr">Quelques choses &agrave; savoir t&ocirc;t&nbsp;: commandez des copies suppl&eacute;mentaires de
+        votre acte de naissance (et ceux de vos parents), les traducteurs et la pr&eacute;fecture pouvant garder des
+        copies, et beaucoup de documents "expirent" apr&egrave;s un certain d&eacute;lai, construisez donc un calendrier
+        plut&ocirc;t que de tout rassembler d'un coup</span></li>
+    </ul>
+
+    <h3 class="sub-title"><span class="lang-en">A Few More Common Questions</span><span class="lang-fr">Quelques questions fr&eacute;quentes suppl&eacute;mentaires</span></h3>
+    <div class="step-box">
+      <p style="margin-bottom:8px;"><b><span class="lang-en">Can I switch schools or academies after being placed?</span><span class="lang-fr">Puis-je changer d'&eacute;cole ou d'acad&eacute;mie apr&egrave;s l'affectation&nbsp;?</span></b> <span class="lang-en">Changing
+        schools is rare and, when it happens, generally only within the same academy. Changing academies entirely
+        is essentially treated as impossible, though isolated exceptions have reportedly occurred in the past
+        &mdash; don't count on it.</span>
+        <span class="lang-fr">Changer d'&eacute;cole est rare et, quand cela arrive, g&eacute;n&eacute;ralement seulement au sein
+        de la m&ecirc;me acad&eacute;mie. Changer compl&egrave;tement d'acad&eacute;mie est essentiellement consid&eacute;r&eacute; comme
+        impossible, bien que des exceptions isol&eacute;es soient rapport&eacute;es par le pass&eacute; &mdash; ne comptez pas
+        dessus.</span></p>
+      <p style="margin-bottom:0;"><b><span class="lang-en">Can I bring my partner or family with me?</span><span class="lang-fr">Puis-je amener mon/ma partenaire ou ma famille&nbsp;?</span></b> <span class="lang-en">This has its own separate
+        visa/family process, worth researching directly and early if it applies to you &mdash; start with the
+        official </span><span class="lang-fr">Cela a son propre processus de visa/famille distinct, &agrave;
+        rechercher directement et t&ocirc;t si cela s'applique &agrave; vous &mdash; commencez par les pages</span>
+        <a href="https://www.service-public.fr/particuliers/vosdroits/N110" target="_blank">service-public.fr</a>
+        <span class="lang-en">family immigration pages, and confirm specifics with your consulate.</span><span class="lang-fr">officielles sur l'immigration familiale, et confirmez les d&eacute;tails aupr&egrave;s de votre consulat.</span></p>
+    </div>
+
+    <h3 class="sub-title"><span class="lang-en">Job Search Resources (Paris-focused)</span><span class="lang-fr">Ressources de recherche d'emploi (ax&eacute; sur Paris)</span></h3>
+    <ul>
+      <li><span class="lang-en">The American Chamber of Commerce in France is worth looking into for English-speaking professional networking</span><span class="lang-fr">La Chambre de Commerce Am&eacute;ricaine en France vaut la peine d'&ecirc;tre explor&eacute;e pour le r&eacute;seautage professionnel en anglais</span></li>
+      <li><span class="lang-en">Shakespeare and Company's "Tumbleweeding" program &mdash; a well-known scheme letting people stay above
+        the famous Paris bookshop in exchange for a few hours' work a day: </span>
+        <span class="lang-fr">Le programme "Tumbleweeding" de Shakespeare and Company &mdash; un dispositif connu
+        permettant de loger au-dessus de la c&eacute;l&egrave;bre librairie parisienne en &eacute;change de quelques heures de
+        travail par jour&nbsp;: </span><a href="https://www.shakespeareandcompany.com/tumbleweeding" target="_blank">shakespeareandcompany.com</a></li>
+    </ul>
+    <p style="font-size:13px; color:var(--ink-soft);"><i><span class="lang-en">Job-search links and requirements shift often and can be nationality-specific (many require you already hold the right to work in France) &mdash; treat these as starting points for your own research, not guarantees.</span><span class="lang-fr">Les liens et exigences de recherche d'emploi changent souvent et peuvent d&eacute;pendre de la nationalit&eacute; (beaucoup exigent d&eacute;j&agrave; le droit de travailler en France) &mdash; consid&eacute;rez-les comme des points de d&eacute;part, pas des garanties.</span></i></p>
+  </div>
+
+  
+{% endblock %}

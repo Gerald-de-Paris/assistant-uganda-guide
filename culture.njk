@@ -1,0 +1,371 @@
+---
+permalink: culture.html
+title: "Culture &amp; Community | Assistant Uganda"
+description: "Apprendre le français, se faire des amis, le mal du pays et les conseils du quotidien. Community and well-being."
+ogTitle: "Culture et communauté | Assistant Uganda"
+ogDescription: "Apprendre le français, se faire des amis, le mal du pays et les conseils du quotidien. Community and well-being."
+canon: "/culture.html"
+afterLang: ""
+langExtra: ""
+pageLocked: false
+---
+{% extends "base.njk" %}
+{% block css %}
+  :root {
+    --blue: #1B3A6B; --red: #B23A2E; --gold: #D9A441;
+    --cream: #F7F4EC; --ink: #232220; --ink-soft: #5A5850;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    background: var(--cream); color: var(--ink); line-height: 1.65;
+    animation: fadeIn 0.5s ease;
+    user-select: none; -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none;
+  }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; color: var(--blue); font-weight: 600; letter-spacing: -0.3px; }
+  a { color: var(--blue); text-decoration: underline; }
+  nav a { text-decoration: none; }
+
+  .ribbon { height: 6px; display: flex; }
+  .ribbon div { flex: 1; }
+  .ribbon .b1 { background: var(--blue); } .ribbon .b2 { background: var(--gold); } .ribbon .b3 { background: var(--red); }
+
+  nav { background: var(--blue); padding: 14px 40px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; font-family: 'Inter', sans-serif; }
+  nav a { color: var(--cream); font-size: 13.5px; opacity: 0.85; letter-spacing: 0.2px; transition: opacity 0.15s ease; }
+  nav a:hover { opacity: 1; text-decoration: underline; }
+
+  .content-wrap { max-width: 800px; margin: 0 auto; padding: 50px 40px 70px; }
+  .eyebrow { color: var(--red); font-size: 12.5px; letter-spacing: 2px; text-transform: uppercase; font-weight: 600; margin-bottom: 10px; font-family: 'Inter', sans-serif; }
+  h1.page-title { font-size: 32px; margin-bottom: 10px; }
+  p.lead { font-size: 15.5px; color: var(--ink-soft); margin-bottom: 20px; }
+  h2.section-title { font-size: 21px; margin-top: 38px; margin-bottom: 12px; border-bottom: 2px solid var(--gold); padding-bottom: 6px; }
+  h3.sub-title { font-size: 16.5px; margin-top: 20px; margin-bottom: 8px; color: var(--red); }
+  p { margin-bottom: 14px; font-size: 15.5px; }
+  ul, ol { margin: 0 0 14px 20px; font-size: 15px; }
+  li { margin-bottom: 6px; }
+
+  .note-box { background: white; border-left: 4px solid var(--red); padding: 14px 18px; margin: 18px 0; font-size: 14.5px; border-radius: 4px; }
+  .warn-box { background: #FBEDEA; border: 1px solid var(--red); padding: 14px 18px; margin: 18px 0; font-size: 14px; border-radius: 6px; }
+  .step-box { background: white; border: 1px solid #e7e2d3; border-radius: 8px; padding: 18px 20px; margin: 14px 0; }
+  .care-box {
+    background: var(--blue); color: var(--cream); padding: 20px 22px; margin: 20px 0; border-radius: 8px; font-size: 14.5px;
+  }
+  .care-box a { color: var(--gold); }
+  .phrase { font-style: italic; color: var(--blue); }
+
+  footer { background: var(--blue); color: var(--cream); text-align: center; padding: 24px 20px; font-size: 12.5px; opacity: 0.9; }
+
+  .lang-toggle-btn {
+    background: transparent; border: 1.5px solid var(--cream); color: var(--cream);
+    padding: 5px 14px; border-radius: 20px; font-size: 12.5px; font-weight: 600; cursor: pointer; margin-left: auto;
+    font-family: 'Inter', sans-serif; transition: background 0.15s ease;
+  }
+  .lang-toggle-btn:hover { background: rgba(255,255,255,0.15); }
+  body.lang-fr .lang-en { display: none; }
+  body:not(.lang-fr) .lang-fr { display: none; }
+
+  @media (max-width: 600px) {
+    nav { padding: 12px 20px; gap: 14px; }
+    .content-wrap { padding: 30px 20px 50px; }
+  }
+
+  /* ---------- SITE LOCK / "COMING SOON" OVERLAY ---------- */
+  body.site-locked > *:not(.site-lock-overlay) {
+    filter: blur(10px);
+    pointer-events: none;
+    user-select: none;
+  }
+  .site-lock-overlay {
+    position: fixed; inset: 0; z-index: 9999;
+    background: rgba(247,244,236,0.85);
+    display: flex; align-items: center; justify-content: center;
+    padding: 30px; text-align: center;
+  }
+  .site-lock-overlay .box {
+    max-width: 440px; background: white; border: 1px solid #e7e2d3; border-radius: 12px;
+    padding: 40px 32px; box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+  }
+  .site-lock-overlay h2 { margin-bottom: 10px; font-size: 22px; }
+  .site-lock-overlay p { color: var(--ink-soft); font-size: 14.5px; margin-bottom: 0; }
+{% endblock %}
+
+{% block content %}
+  <div class="content-wrap">
+    <p class="eyebrow"><span class="lang-en">Practical Life</span><span class="lang-fr">Vie pratique</span></p>
+    <h1 class="page-title"><span class="lang-en">Culture &amp; Community</span><span class="lang-fr">Culture et communaut&eacute;</span></h1>
+    <p class="lead"><span class="lang-en">Language practice, everyday culture shocks, friendships, and honest talk about the harder parts of living abroad.</span>
+      <span class="lang-fr">Pratique de la langue, chocs culturels du quotidien, amiti&eacute;s, et un discours honn&ecirc;te
+      sur les parties plus difficiles de la vie &agrave; l'&eacute;tranger.</span></p>
+
+    <h2 class="section-title"><span class="lang-en">Improving Your French</span><span class="lang-fr">Am&eacute;liorer votre fran&ccedil;ais</span></h2>
+    <p><span class="lang-en">Arriving without full fluency is completely normal, and immersion genuinely helps faster than you'd expect.
+      A few things that help along the way:</span>
+      <span class="lang-fr">Arriver sans ma&icirc;triser parfaitement la langue est tout &agrave; fait normal, et
+      l'immersion aide vraiment plus vite que vous ne le pensez. Quelques astuces qui aident en chemin&nbsp;:</span></p>
+    <ul>
+      <li><span class="lang-en">Keeping a diary in French</span><span class="lang-fr">Tenir un journal en fran&ccedil;ais</span></li>
+      <li><span class="lang-en">Using Duolingo or similar apps</span><span class="lang-fr">Utiliser Duolingo ou des applis similaires</span></li>
+      <li><span class="lang-en">Listening to French podcasts during your commute</span><span class="lang-fr">&Eacute;couter des podcasts fran&ccedil;ais pendant vos trajets</span></li>
+      <li><span class="lang-en">Reading French books, and watching French TV shows and films</span><span class="lang-fr">Lire des livres fran&ccedil;ais, et regarder des s&eacute;ries et films fran&ccedil;ais</span></li>
+      <li><span class="lang-en">Practicing with real people whenever you can &mdash; colleagues, friends, and language exchange or
+        polyglot clubs are all great for this; nothing replaces actual conversation</span>
+        <span class="lang-fr">Pratiquer avec de vraies personnes autant que possible &mdash; coll&egrave;gues, amis, clubs
+        d'&eacute;change linguistique ou polyglottes sont excellents pour cela&nbsp;; rien ne remplace une vraie
+        conversation</span></li>
+    </ul>
+    <p><span class="lang-en">If you're considering a Master's program later, you may need a placement exam like the DALF, DELF, or TCF
+      &mdash; prep books are widely available in bookstores and online, and if your school has access to
+      GlobalExams, it's a useful practice resource. It's also worth picking up some informal/slang vocabulary,
+      mainly so you can recognize and manage it appropriately if it comes up in the classroom.</span>
+      <span class="lang-fr">Si vous envisagez un master plus tard, un examen de niveau comme le DALF, DELF ou TCF
+      pourrait &ecirc;tre requis &mdash; des livres de pr&eacute;paration sont largement disponibles en librairie et en
+      ligne, et si votre &eacute;cole a acc&egrave;s &agrave; GlobalExams, c'est une ressource utile. Il vaut aussi la peine
+      d'apprendre du vocabulaire familier/argotique, surtout pour pouvoir le reconna&icirc;tre et le g&eacute;rer de mani&egrave;re
+      appropri&eacute;e s'il appara&icirc;t en classe.</span></p>
+
+    <h2 class="section-title"><span class="lang-en">Package Delivery</span><span class="lang-fr">Livraison de colis</span></h2>
+    <p><span class="lang-en">One common culture shock: French mail carriers generally won't leave packages outside your door. You need
+      to be home to receive anything that doesn't fit in your mailbox &mdash; plan around this, or ask a neighbour
+      to accept it for you, or use a pickup locker (often found in train stations). International packages from
+      family or friends abroad may require a trip to the post office, and you may need to pay a customs fee to
+      collect them.</span>
+      <span class="lang-fr">Un choc culturel courant&nbsp;: les facteurs fran&ccedil;ais ne laissent g&eacute;n&eacute;ralement pas les
+      colis devant votre porte. Vous devez &ecirc;tre pr&eacute;sent(e) pour recevoir tout ce qui ne tient pas dans votre
+      bo&icirc;te aux lettres &mdash; anticipez cela, demandez &agrave; un voisin de l'accepter pour vous, ou utilisez un
+      point relais (souvent en gare). Les colis internationaux de famille ou d'amis &agrave; l'&eacute;tranger peuvent
+      n&eacute;cessiter un passage &agrave; la poste, et il faudra peut-&ecirc;tre payer des frais de douane pour les
+      r&eacute;cup&eacute;rer.</span></p>
+
+    <h2 class="section-title"><span class="lang-en">Friendships &amp; Social Life</span><span class="lang-fr">Amiti&eacute;s et vie sociale</span></h2>
+    <p><span class="lang-en">Moving to a new country can feel isolating at first, and that's completely normal. Online groups for
+      assistants (like the ones where guides like this one circulate) are a good way to meet people in the same
+      situation. That said, try to branch out beyond just other assistants &mdash; getting to know colleagues and
+      locals is a big part of what makes the experience worthwhile. Saying yes to a coffee or dinner invite from a
+      colleague, or looking for local (rather than expat-focused) social spots, can go a long way toward building
+      a life here rather than just visiting it.</span>
+      <span class="lang-fr">D&eacute;m&eacute;nager dans un nouveau pays peut sembler isolant au d&eacute;but, et c'est tout &agrave; fait
+      normal. Les groupes en ligne pour assistants (comme ceux o&ugrave; circulent des guides comme celui-ci) sont un
+      bon moyen de rencontrer des personnes dans la m&ecirc;me situation. Cela dit, essayez d'aller au-del&agrave; des
+      autres assistants &mdash; conna&icirc;tre des coll&egrave;gues et des habitants fait une grande partie de la valeur de
+      l'exp&eacute;rience. Accepter un caf&eacute; ou un d&icirc;ner avec un coll&egrave;gue, ou chercher des lieux locaux (plut&ocirc;t
+      qu'orient&eacute;s expatri&eacute;s), aide beaucoup &agrave; construire une vie ici plut&ocirc;t qu'&agrave; simplement visiter.</span></p>
+    <p><span class="lang-en">Apps like BumbleBFF can help with platonic friendships specifically, separate from dating apps.</span><span class="lang-fr">Des applis comme BumbleBFF aident sp&eacute;cifiquement pour les amiti&eacute;s platoniques, s&eacute;par&eacute;ment des applis de rencontre.</span></p>
+
+    <h2 class="section-title"><span class="lang-en">Dating &amp; Relationships</span><span class="lang-fr">Rencontres et relations</span></h2>
+    <p><span class="lang-en">Dating apps commonly used in France include Tinder, Hinge, and Bumble, alongside a French-specific app
+      called Fruitz. Being clear about what you're looking for in your profile is generally appreciated. Cultural
+      norms around dating and relationships (for example, around exclusivity) can vary a lot depending on where
+      you and a partner are each from &mdash; it's worth taking time to understand those differences rather than
+      assuming shared expectations.</span>
+      <span class="lang-fr">Les applis de rencontre courantes en France incluent Tinder, Hinge et Bumble, ainsi
+      qu'une appli fran&ccedil;aise appel&eacute;e Fruitz. &Ecirc;tre clair(e) sur ce que vous cherchez dans votre profil est
+      g&eacute;n&eacute;ralement appr&eacute;ci&eacute;. Les normes culturelles autour des rencontres (par exemple sur l'exclusivit&eacute;)
+      varient beaucoup selon d'o&ugrave; vous et un partenaire venez &mdash; prenez le temps de comprendre ces
+      diff&eacute;rences plut&ocirc;t que de supposer des attentes partag&eacute;es.</span></p>
+
+    <h3 class="sub-title"><span class="lang-en">Sexual Health</span><span class="lang-fr">Sant&eacute; sexuelle</span></h3>
+    <p><span class="lang-en">Condoms are available from street vending machines (often near pharmacies), in metro stations, and at
+      pharmacies. For STD testing, a <b>CeGIDD</b> centre provides free testing, including bloodwork, for
+      <b>everyone</b> &mdash; regardless of immigration or S&eacute;cu status. Appointments can be booked online,
+      though they sometimes fill up in advance, so it's also worth trying a walk-in. Find your nearest CeGIDD:</span>
+      <span class="lang-fr">Des pr&eacute;servatifs sont disponibles dans des distributeurs de rue (souvent pr&egrave;s des
+      pharmacies), dans le m&eacute;tro, et en pharmacie. Pour un d&eacute;pistage IST, un centre <b>CeGIDD</b> propose des
+      tests gratuits, prises de sang incluses, pour <b>tout le monde</b> &mdash; peu importe le statut migratoire
+      ou de S&eacute;cu. Les rendez-vous peuvent se prendre en ligne, mais ils se remplissent parfois &agrave; l'avance,
+      donc tentez aussi le sans rendez-vous. Trouvez votre CeGIDD le plus proche&nbsp;:</span>
+      <a href="https://www.sida-info-service.org/annuaire/" target="_blank">sida-info-service.org</a></p>
+    <p><span class="lang-en">France provides accessible reproductive healthcare, including contraception and abortion care, through the
+      standard healthcare system, regardless of nationality or residency status. If you need this information:</span>
+      <span class="lang-fr">La France offre un acc&egrave;s aux soins reproductifs, contraception et avortement inclus,
+      via le syst&egrave;me de sant&eacute; classique, peu importe la nationalit&eacute; ou le statut de r&eacute;sidence. Pour ces
+      informations&nbsp;:</span>
+      <a href="https://www.angloinfo.com/how-to/france/healthcare/pregnancy-birth/termination-abortion" target="_blank">angloinfo.com &mdash; <span class="lang-en">abortion access in France</span><span class="lang-fr">acc&egrave;s &agrave; l'avortement en France</span></a></p>
+
+    <h2 class="section-title"><span class="lang-en">Homesickness &amp; the Harder Days</span><span class="lang-fr">Mal du pays et jours difficiles</span></h2>
+    <p><span class="lang-en">It's okay &mdash; genuinely normal &mdash; to have hard weeks during this experience, alongside the good
+      ones. Moving away from your support system, and living somewhere you don't speak the language perfectly, is
+      tiring. That doesn't make you any less grateful for the opportunity, and it doesn't take away from the good
+      parts. It just makes you human. Give yourself real time to adjust before deciding the program isn't for
+      you &mdash; but if you've genuinely given it a shot and are still struggling, that's a valid outcome too, and
+      support exists either way.</span>
+      <span class="lang-fr">C'est normal &mdash; vraiment normal &mdash; d'avoir des semaines difficiles pendant cette
+      exp&eacute;rience, en plus des bonnes. S'&eacute;loigner de son r&eacute;seau de soutien, et vivre l&agrave; o&ugrave; vous ne parlez
+      pas la langue parfaitement, est fatigant. Cela ne vous rend pas moins reconnaissant(e) pour l'opportunit&eacute;,
+      et cela n'enl&egrave;ve rien aux bons moments. Cela vous rend simplement humain(e). Donnez-vous du temps pour vous
+      adapter avant de d&eacute;cider que le programme n'est pas pour vous &mdash; mais si vous avez vraiment essay&eacute; et
+      que &ccedil;a ne va toujours pas, c'est aussi une issue valable, et du soutien existe dans tous les cas.</span></p>
+
+    <div class="care-box">
+      <b><span class="lang-en">If you're struggling, please reach out</span><span class="lang-fr">Si vous traversez une p&eacute;riode difficile, n'h&eacute;sitez pas &agrave; demander de l'aide</span></b> &mdash;
+      <span class="lang-en">to a friend, a professional, or one of these resources:</span><span class="lang-fr">&agrave; un ami, un professionnel, ou l'une de ces ressources&nbsp;:</span>
+      <ul style="margin:10px 0 0 18px;">
+        <li><b>3114</b> &mdash; <span class="lang-en">France's national, free, 24/7 suicide prevention helpline</span><span class="lang-fr">ligne nationale gratuite de pr&eacute;vention du suicide, 24h/24</span></li>
+        <li><b>SOS Help</b> &mdash; <span class="lang-en">free, confidential support by phone, in English, for the international community in France</span><span class="lang-fr">soutien gratuit et confidentiel par t&eacute;l&eacute;phone, en anglais, pour la communaut&eacute; internationale en France</span></li>
+        <li><b>112</b> &mdash; <span class="lang-en">EU-wide emergency number, for any urgent situation</span><span class="lang-fr">num&eacute;ro d'urgence europ&eacute;en, pour toute situation urgente</span></li>
+        <li><span class="lang-en">A fuller directory of French helplines: </span><span class="lang-fr">Un annuaire plus complet des lignes d'assistance fran&ccedil;aises&nbsp;: </span><a href="https://www.therapyroute.com/article/suicide-hotlines-and-crisis-lines-in-france" target="_blank">therapyroute.com</a></li>
+      </ul>
+    </div>
+
+    <p><span class="lang-en">It's also worth hearing the other side: plenty of assistants describe their year as close to perfect,
+      with colleagues who went out of their way to include them, host family dinners, help with settling in, and
+      lasting friendships that outlasted the contract itself. Experiences genuinely range widely &mdash; go in
+      with an open, positive mindset, but without assuming everything will be effortless either way.</span>
+      <span class="lang-fr">Il vaut aussi la peine d'entendre l'autre son de cloche&nbsp;: beaucoup d'assistants
+      d&eacute;crivent leur ann&eacute;e comme presque parfaite, avec des coll&egrave;gues qui se sont vraiment investis pour
+      les int&eacute;grer, des d&icirc;ners en famille d'accueil, de l'aide pour s'installer, et des amiti&eacute;s durables
+      au-del&agrave; du contrat. Les exp&eacute;riences varient vraiment beaucoup &mdash; abordez cela avec un esprit ouvert
+      et positif, mais sans supposer que tout sera sans effort non plus.</span></p>
+
+    <div class="note-box">
+      <b><span class="lang-en">It's okay to bring an advocate.</span><span class="lang-fr">C'est normal de vous faire accompagner.</span></b>
+      <span class="lang-en">If you're dealing with a difficult situation &mdash; a conflict with
+      a principal or colleague, for example &mdash; it's completely reasonable to ask a colleague, another Prof
+      Ref, or a mentor to accompany you and help advocate, especially if language is a barrier. Most people
+      genuinely want to help, but if a situation feels off, trust that instinct and get a second opinion from
+      someone you trust rather than navigating it alone.</span>
+      <span class="lang-fr">Si vous g&eacute;rez une situation difficile &mdash; un conflit avec un principal ou un
+      coll&egrave;gue, par exemple &mdash; il est tout &agrave; fait raisonnable de demander &agrave; un coll&egrave;gue, un autre Prof
+      Ref, ou un mentor de vous accompagner et de vous aider &agrave; vous exprimer, surtout si la langue est un
+      obstacle. La plupart des gens veulent vraiment aider, mais si une situation vous semble suspecte, faites
+      confiance &agrave; cet instinct et demandez un second avis &agrave; quelqu'un de confiance plut&ocirc;t que de g&eacute;rer
+      seul(e).</span>
+    </div>
+
+    <h2 class="section-title"><span class="lang-en">Responding to Discrimination at School</span><span class="lang-fr">R&eacute;agir face &agrave; la discrimination &agrave; l'&eacute;cole</span></h2>
+    <p><span class="lang-en">Occasionally, a colleague or student may say something racist, homophobic, sexist, or otherwise
+      discriminatory. This is genuinely difficult to navigate as a foreign assistant &mdash; you're often without
+      your usual support network, managing language and cultural barriers at the same time, and explaining why a
+      comment is hurtful is harder with children than adults. This section focuses specifically on the school
+      context.</span>
+      <span class="lang-fr">Il arrive qu'un coll&egrave;gue ou un &eacute;l&egrave;ve dise quelque chose de raciste, homophobe,
+      sexiste ou discriminatoire. C'est vraiment difficile &agrave; g&eacute;rer en tant qu'assistant &eacute;tranger &mdash; vous
+      &ecirc;tes souvent sans votre r&eacute;seau de soutien habituel, g&eacute;rant langue et barri&egrave;res culturelles &agrave; la
+      fois, et expliquer pourquoi un commentaire est blessant est plus difficile avec des enfants qu'avec des
+      adultes. Cette section se concentre sp&eacute;cifiquement sur le contexte scolaire.</span></p>
+
+    <div class="note-box">
+      <span class="lang-en">Your feelings about this are valid, whatever they are &mdash; confusion, anger, sadness, or delayed
+      processing weeks later are all normal reactions. Standard "just ignore it" teaching advice doesn't really
+      apply to discriminatory remarks the way it might to a student just being rude. Talk to someone you trust
+      &mdash; a colleague, friend, fellow assistant, or a professional. You can't single-handedly fix a much
+      bigger societal issue, and that's okay too &mdash; but speaking up, even briefly, has real value both for you
+      and for the students involved, including ones who may have experienced the same thing themselves.</span>
+      <span class="lang-fr">Vos ressentis face &agrave; cela sont valables, quels qu'ils soient &mdash; confusion, col&egrave;re,
+      tristesse, ou une prise de conscience diff&eacute;r&eacute;e des semaines plus tard sont toutes des r&eacute;actions
+      normales. Le conseil classique "ignore-le" ne s'applique pas vraiment aux remarques discriminatoires comme
+      il pourrait s'appliquer &agrave; un &eacute;l&egrave;ve simplement impoli. Parlez &agrave; quelqu'un de confiance &mdash; un
+      coll&egrave;gue, un ami, un autre assistant, ou un professionnel. Vous ne pouvez pas r&eacute;soudre seul(e) un
+      probl&egrave;me soci&eacute;tal bien plus vaste, et c'est normal aussi &mdash; mais s'exprimer, m&ecirc;me bri&egrave;vement, a une
+      vraie valeur pour vous comme pour les &eacute;l&egrave;ves concern&eacute;s, y compris ceux qui ont peut-&ecirc;tre v&eacute;cu la
+      m&ecirc;me chose.</span>
+    </div>
+
+    <h3 class="sub-title"><span class="lang-en">Responding in the Moment</span><span class="lang-fr">R&eacute;agir sur le moment</span></h3>
+    <ol>
+      <li><span class="lang-en">Report what happened to a teacher or another adult straight away, and ask them to speak with the student(s) involved</span><span class="lang-fr">Signalez ce qui s'est pass&eacute; imm&eacute;diatement &agrave; un enseignant ou un autre adulte, et demandez-lui de parler aux &eacute;l&egrave;ve(s) concern&eacute;(s)</span></li>
+      <li><span class="lang-en">Where appropriate, a short 1:1 conversation with the student can help: ask them to clarify what they said
+        (</span><span class="lang-fr">Si appropri&eacute;, une courte conversation en t&ecirc;te-&agrave;-t&ecirc;te avec l'&eacute;l&egrave;ve peut aider&nbsp;: demandez-lui de clarifier ce qu'il a dit
+        (</span><span class="phrase">"Pardon, qu'est-ce que tu as dit ?"</span>), <span class="lang-en">explain that it was hurtful
+        (</span><span class="lang-fr">expliquez que c'&eacute;tait blessant
+        (</span><span class="phrase">"Ça me gêne parce que..."</span>), <span class="lang-en">and calmly ask for understanding and an apology
+        (</span><span class="lang-fr">et demandez calmement de la compr&eacute;hension et des excuses
+        (</span><span class="phrase">"Est-ce que tu comprends ? Est-ce que tu peux me dire 'désolé' ?"</span>)</li>
+    </ol>
+
+    <h3 class="sub-title"><span class="lang-en">Responding Afterwards</span><span class="lang-fr">R&eacute;agir apr&egrave;s coup</span></h3>
+    <ul>
+      <li><span class="lang-en">Report the incident to the student's teacher, and ask them to address it with the class if appropriate</span><span class="lang-fr">Signalez l'incident &agrave; l'enseignant de l'&eacute;l&egrave;ve, et demandez-lui de l'aborder avec la classe si appropri&eacute;</span></li>
+      <li><span class="lang-en">Write down the details (date, place, names) in case it becomes a pattern</span><span class="lang-fr">Notez les d&eacute;tails (date, lieu, noms) au cas o&ugrave; cela deviendrait r&eacute;current</span></li>
+      <li><span class="lang-en">Speak to your school director or p&eacute;dagogique advisor for support</span><span class="lang-fr">Parlez &agrave; votre directeur d'&eacute;cole ou conseiller p&eacute;dagogique pour du soutien</span></li>
+      <li><span class="lang-en">Where it fits, work with colleagues to address the underlying issue through a lesson &mdash; for
+        example, a lesson exploring your own cultural background alongside a broader discussion on not assuming
+        someone's heritage from their appearance</span>
+        <span class="lang-fr">Si cela convient, travaillez avec des coll&egrave;gues pour aborder le probl&egrave;me de fond via
+        une le&ccedil;on &mdash; par exemple, une le&ccedil;on explorant votre propre origine culturelle avec une discussion
+        plus large sur le fait de ne pas pr&eacute;sumer de l'origine de quelqu'un d'apr&egrave;s son apparence</span></li>
+      <li><span class="lang-en">Feedback can also be sent to FEI directly through the anonymous end-of-year survey, or via your program ambassador</span><span class="lang-fr">Des retours peuvent aussi &ecirc;tre envoy&eacute;s directement &agrave; la FEI via le sondage anonyme de fin d'ann&eacute;e, ou via votre ambassadeur de programme</span></li>
+    </ul>
+
+    <h3 class="sub-title"><span class="lang-en">Further Resources</span><span class="lang-fr">Ressources compl&eacute;mentaires</span></h3>
+    <ul>
+      <li><span class="lang-en">France Culture's podcast </span><span class="lang-fr">Le podcast de France Culture </span><i>L'&eacute;cole face aux racismes</i>, <span class="lang-en">on confronting racism in schools</span><span class="lang-fr">sur la lutte contre le racisme &agrave; l'&eacute;cole</span></li>
+      <li><span class="lang-en">The French Ministry of Education's official pages on </span><span class="lang-fr">Les pages officielles du Minist&egrave;re de l'&Eacute;ducation Nationale sur </span><i>Agir contre le racisme, l'antis&eacute;mitisme et les discriminations li&eacute;es &agrave; l'origine</i>, <span class="lang-en">searchable on eduscol.education.fr</span><span class="lang-fr">consultable sur eduscol.education.fr</span></li>
+      <li><span class="lang-en">Local associations running anti-racism workshops for students and educators exist in many cities &mdash; worth asking your school or rectorat about what's available locally</span><span class="lang-fr">Des associations locales proposent des ateliers anti-racisme pour &eacute;l&egrave;ves et &eacute;ducateurs dans de nombreuses villes &mdash; renseignez-vous aupr&egrave;s de votre &eacute;cole ou rectorat sur ce qui existe localement</span></li>
+    </ul>
+
+    <p style="font-size:13.5px; color:var(--ink-soft);"><i><span class="lang-en">This section reflects one perspective on a difficult, nuanced topic &mdash; every situation is different, and additional support from mental health professionals or your rectorat is always worth seeking alongside this guidance.</span><span class="lang-fr">Cette section refl&egrave;te un point de vue sur un sujet difficile et nuanc&eacute; &mdash; chaque situation est diff&eacute;rente, et un soutien suppl&eacute;mentaire de professionnels de sant&eacute; mentale ou de votre rectorat vaut toujours la peine d'&ecirc;tre recherch&eacute; en plus de ces conseils.</span></i></p>
+
+    <h2 class="section-title"><span class="lang-en">Practical Everyday Tips</span><span class="lang-fr">Conseils pratiques du quotidien</span></h2>
+
+    <h3 class="sub-title"><span class="lang-en">Personal Safety</span><span class="lang-fr">S&eacute;curit&eacute; personnelle</span></h3>
+    <p><span class="lang-en">Like any city or region, some neighbourhoods are safer to walk through alone at night than others. It's
+      worth asking your Prof R&eacute;f&eacute;rent or local colleagues which areas locals tend to avoid,
+      especially if you'll be walking home alone regularly. Pepper spray is legal to buy in France and can be
+      purchased at an "armurerie" (hunting/gun store) for around &euro;18, if you'd like to carry some.</span>
+      <span class="lang-fr">Comme dans toute ville ou r&eacute;gion, certains quartiers sont plus s&ucirc;rs que d'autres la
+      nuit. Il vaut la peine de demander &agrave; votre Prof R&eacute;f&eacute;rent ou &agrave; des coll&egrave;gues locaux quels
+      quartiers les habitants ont tendance &agrave; &eacute;viter, surtout si vous rentrez seul(e) &agrave; pied r&eacute;guli&egrave;rement.
+      La bombe lacrymog&egrave;ne est l&eacute;gale &agrave; l'achat en France et peut &ecirc;tre trouv&eacute;e dans une "armurerie" pour
+      environ 18&euro;, si vous souhaitez en avoir une.</span></p>
+
+    <h3 class="sub-title"><span class="lang-en">Choosing a Region</span><span class="lang-fr">Choisir une r&eacute;gion</span></h3>
+    <p><span class="lang-en">If you say you're open to a small town, be prepared for what that can actually mean &mdash; some French
+      villages have only a few hundred residents. That's not necessarily a problem (it can suit introverts well),
+      but public transport in small towns is often limited (sometimes just a few buses a day, none on weekends),
+      so factor weekend trips out of town into your budget if you think you'll want a change of scenery regularly
+      &mdash; not just occasional holidays, but ordinary free weekends too.</span>
+      <span class="lang-fr">Si vous dites &ecirc;tre ouvert(e) &agrave; une petite ville, pr&eacute;parez-vous &agrave; ce que cela peut
+      vraiment signifier &mdash; certains villages fran&ccedil;ais n'ont que quelques centaines d'habitants. Ce n'est
+      pas forc&eacute;ment un probl&egrave;me (cela peut bien convenir aux introvertis), mais les transports en commun y sont
+      souvent limit&eacute;s (parfois quelques bus par jour, aucun le week-end), donc pr&eacute;voyez des sorties de
+      week-end dans votre budget si vous pensez vouloir changer d'air r&eacute;guli&egrave;rement &mdash; pas seulement pour
+      les vacances, mais aussi les week-ends ordinaires.</span></p>
+
+    <h3 class="sub-title"><span class="lang-en">Everyday Money-Savers</span><span class="lang-fr">Astuces pour &eacute;conomiser au quotidien</span></h3>
+    <ul>
+      <li><span class="lang-en">Lidl is a popular budget-friendly supermarket chain across France</span><span class="lang-fr">Lidl est une cha&icirc;ne de supermarch&eacute;s &eacute;conomique populaire partout en France</span></li>
+      <li><span class="lang-en">Most museums, monuments, and many other things are free or discounted for under-26s &mdash; a passport
+        or ID card is worth carrying for identity checks when claiming these discounts</span>
+        <span class="lang-fr">La plupart des mus&eacute;es, monuments et bien d'autres choses sont gratuits ou r&eacute;duits
+        pour les moins de 26 ans &mdash; gardez un passeport ou une pi&egrave;ce d'identit&eacute; sur vous pour justifier ces
+        r&eacute;ductions</span></li>
+    </ul>
+
+    <h3 class="sub-title">VPN</h3>
+    <p><span class="lang-en">A VPN (Virtual Private Network) is a paid service that routes your internet connection through a server in
+      another country &mdash; useful for accessing content only available in certain countries (like some
+      streaming platforms), or for extra privacy on public wifi. Several reputable providers exist at a range of
+      price points; it's worth comparing a couple before choosing one, since pricing and features change often.
+      One practical note some assistants have run into: if your VPN provider's website is set to French and
+      isn't working as expected, try switching the site language to English before troubleshooting further.</span>
+      <span class="lang-fr">Un VPN (r&eacute;seau priv&eacute; virtuel) est un service payant qui fait passer votre connexion
+      internet par un serveur dans un autre pays &mdash; utile pour acc&eacute;der &agrave; du contenu disponible seulement
+      dans certains pays (comme certaines plateformes de streaming), ou pour plus de confidentialit&eacute; sur le
+      wifi public. Plusieurs fournisseurs fiables existent &agrave; diff&eacute;rents prix&nbsp;; comparez-en quelques-uns
+      avant de choisir, les prix et fonctionnalit&eacute;s changeant souvent. Une remarque pratique de certains
+      assistants&nbsp;: si le site de votre fournisseur VPN est en fran&ccedil;ais et ne fonctionne pas comme pr&eacute;vu,
+      essayez de passer le site en anglais avant de chercher plus loin.</span></p>
+
+    <h3 class="sub-title"><span class="lang-en">A Few More Small Things</span><span class="lang-fr">Quelques autres petites choses</span></h3>
+    <ul>
+      <li><span class="lang-en">Scan or photograph your important documents with your phone as a backup, in case a physical copy is
+        ever lost</span><span class="lang-fr">Scannez ou photographiez vos documents importants avec votre t&eacute;l&eacute;phone en secours, au cas o&ugrave; une copie physique serait perdue</span></li>
+      <li><span class="lang-en">Keep a physical binder or folder for paperwork &mdash; almost everything administrative in France is
+        still done on paper, and you'll likely need to reference old documents later</span>
+        <span class="lang-fr">Gardez un classeur physique pour vos papiers &mdash; presque toutes les d&eacute;marches
+        administratives en France se font encore sur papier, et vous devrez probablement consulter d'anciens
+        documents plus tard</span></li>
+      <li><span class="lang-en">If you're vegetarian or vegan, it's worth paying attention to your iron intake, as some assistants
+        report feeling noticeably low-energy without adjusting for this &mdash; this is general awareness, not
+        medical advice, so check with a doctor if you're concerned</span>
+        <span class="lang-fr">Si vous &ecirc;tes v&eacute;g&eacute;tarien(ne) ou v&eacute;gan(e), surveillez votre apport en fer, certains
+        assistants rapportant un manque d'&eacute;nergie notable sans y faire attention &mdash; ceci est une information
+        g&eacute;n&eacute;rale, pas un conseil m&eacute;dical, consultez un m&eacute;decin si vous &ecirc;tes inquiet(&egrave;te)</span></li>
+      <li><span class="lang-en">Many colleges use "ProNote" to communicate with staff and students &mdash; ask for your access code</span>
+        when you arrive so you're not missing communications</li>
+    </ul>
+  </div>
+
+  
+{% endblock %}

@@ -1,0 +1,743 @@
+---
+permalink: life-in-france.html
+title: "Life in France | Assistant Uganda"
+description: "Arrivée, visa, téléphone, transports, sécurité sociale et vie quotidienne en France. Arrival, transport and settling in."
+ogTitle: "Vivre en France | Assistant Uganda"
+ogDescription: "Arrivée, visa, téléphone, transports, sécurité sociale et vie quotidienne en France. Arrival, transport and settling in."
+canon: "/life-in-france.html"
+afterLang: ""
+langExtra: ""
+pageLocked: false
+---
+{% extends "base.njk" %}
+{% block css %}
+  :root {
+    --blue: #1B3A6B; --red: #B23A2E; --gold: #D9A441;
+    --cream: #F7F4EC; --ink: #232220; --ink-soft: #5A5850;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Source Serif 4', Georgia, serif; background: var(--cream); color: var(--ink); line-height: 1.65; user-select: none; -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; animation: fadeIn 0.5s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; color: var(--blue); font-weight: 600; letter-spacing: -0.3px; }
+  a { color: var(--blue); text-decoration: underline; }
+  nav a { text-decoration: none; }
+
+  .ribbon { height: 6px; display: flex; }
+  .ribbon div { flex: 1; }
+  .ribbon .b1 { background: var(--blue); } .ribbon .b2 { background: var(--gold); } .ribbon .b3 { background: var(--red); }
+
+  nav { background: var(--blue); padding: 14px 40px; display: flex; flex-wrap: wrap; gap: 24px; font-family: 'Inter', sans-serif; }
+  nav a { color: var(--cream); font-size: 13.5px; opacity: 0.85; letter-spacing: 0.2px; transition: opacity 0.15s ease; }
+  nav a:hover { opacity: 1; text-decoration: underline; }
+
+  .content-wrap { max-width: 800px; margin: 0 auto; padding: 50px 40px 70px; }
+  .eyebrow { color: var(--red); font-size: 12.5px; letter-spacing: 2px; text-transform: uppercase; font-weight: 600; margin-bottom: 10px; font-family: 'Inter', sans-serif; }
+  h1.page-title { font-size: 32px; margin-bottom: 10px; }
+  p.lead { font-size: 15.5px; color: var(--ink-soft); margin-bottom: 20px; }
+  h2.section-title { font-size: 21px; margin-top: 38px; margin-bottom: 12px; border-bottom: 2px solid var(--gold); padding-bottom: 6px; }
+  h3.sub-title { font-size: 16.5px; margin-top: 20px; margin-bottom: 8px; color: var(--red); }
+  p { margin-bottom: 14px; font-size: 15.5px; }
+  ul, ol { margin: 0 0 14px 20px; font-size: 15px; }
+  li { margin-bottom: 6px; }
+
+  .note-box { background: white; border-left: 4px solid var(--red); padding: 14px 18px; margin: 18px 0; font-size: 14.5px; border-radius: 4px; }
+  .step-box { background: white; border: 1px solid #e7e2d3; border-radius: 8px; padding: 18px 20px; margin: 14px 0; }
+  .deadline-tag {
+    display: inline-block; background: var(--red); color: white; font-size: 12.5px;
+    font-weight: 700; padding: 4px 12px; border-radius: 20px; margin-bottom: 10px;
+  }
+
+  .provider-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 14px 0 20px; }
+  .provider-card { background: white; border: 1px solid #e7e2d3; border-radius: 8px; padding: 16px 18px; }
+  .provider-card h3 { font-size: 16px; margin-bottom: 6px; color: var(--blue); }
+  .provider-card ul { margin: 6px 0 0 16px; font-size: 13.5px; }
+
+  .vocab-list { margin: 10px 0 20px; font-size: 14.5px; }
+  .vocab-list li { list-style: none; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid #e7e2d3; }
+  .vocab-list .term { font-weight: 700; color: var(--blue); }
+
+  .region-list { margin: 10px 0 20px; }
+  .region-item { background: white; border: 1px solid #e7e2d3; border-radius: 8px; padding: 14px 18px; margin-bottom: 10px; }
+  .region-item .rname { font-weight: 700; color: var(--blue); font-size: 15px; display: block; margin-bottom: 4px; }
+  .region-item p { font-size: 14px; margin-bottom: 4px; }
+
+  .option-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 14px 0 20px; }
+  .option-card { background: white; border: 1px solid #e7e2d3; border-radius: 8px; padding: 14px 16px; }
+  .option-card h3 { font-size: 15px; margin-bottom: 5px; color: var(--red); }
+  .option-card p { font-size: 13.5px; margin-bottom: 0; }
+
+  footer { background: var(--blue); color: var(--cream); text-align: center; padding: 24px 20px; font-size: 12.5px; opacity: 0.9; }
+
+  @media (max-width: 600px) {
+    nav { padding: 12px 20px; gap: 14px; }
+    .content-wrap { padding: 30px 20px 50px; }
+  }
+
+  .lang-toggle-btn {
+    background: transparent; border: 1.5px solid var(--cream); color: var(--cream);
+    padding: 5px 14px; border-radius: 20px; font-size: 12.5px; font-weight: 600; cursor: pointer; margin-left: auto;
+    font-family: 'Inter', sans-serif; transition: background 0.15s ease;
+  }
+  .lang-toggle-btn:hover { background: rgba(255,255,255,0.15); }
+  body.lang-fr .lang-en { display: none; }
+  body:not(.lang-fr) .lang-fr { display: none; }
+
+  /* ---------- SITE LOCK / "COMING SOON" OVERLAY ---------- */
+  body.site-locked > *:not(.site-lock-overlay) {
+    filter: blur(10px);
+    pointer-events: none;
+    user-select: none;
+  }
+  .site-lock-overlay {
+    position: fixed; inset: 0; z-index: 9999;
+    background: rgba(247,244,236,0.85);
+    display: flex; align-items: center; justify-content: center;
+    padding: 30px; text-align: center;
+  }
+  .site-lock-overlay .box {
+    max-width: 440px; background: white; border: 1px solid #e7e2d3; border-radius: 12px;
+    padding: 40px 32px; box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+  }
+  .site-lock-overlay h2 { margin-bottom: 10px; font-size: 22px; }
+  .site-lock-overlay p { color: var(--ink-soft); font-size: 14.5px; margin-bottom: 0; }
+{% endblock %}
+
+{% block content %}
+  <div class="content-wrap">
+    <p class="eyebrow">Post-Arrival</p>
+    <h1 class="page-title">Life in France</h1>
+    <p class="lead">Tasks to complete once you've arrived, and practical info that will help you settle in.</p>
+
+    <h2 class="section-title">Settling In Checklist</h2>
+    <div class="step-box">
+      <ul>
+        <li>At the airport: once you've collected your luggage, use the airport wifi to check your onward
+          transport before heading to the exit</li>
+        <li>Buy a public transport card at an official distribution machine or from a transport official &mdash;
+          <b>never buy one from a random person offering to sell you one</b>, this is a common scam</li>
+        <li>Get a French SIM (physical or eSIM) as soon as you can &mdash; ask whoever is picking you up, an
+          airport worker, or look for a "Tabac" shop</li>
+        <li>Register with the Embassy of Uganda in France once you're settled &mdash; this makes it easier for
+          them to reach or assist you if anything comes up during your stay</li>
+        <li>If your accommodation provides a mailbox, label it with your name so post is actually delivered
+          rather than returned or left unclaimed</li>
+        <li>Carry a little cash and coins, plus a card with money on it, for your first few days</li>
+        <li>For administrative steps, your school secretary and your referent teacher (or the inspector) are your
+          first point of contact; the local tourist office or <i>mairie</i> (town hall) is also useful for
+          practical local information</li>
+      </ul>
+    </div>
+
+    <h2 class="section-title">Visa Validation</h2>
+    <p>You must validate your visa online within your <b>first 3 months</b> in France. If you miss this window,
+      your visa becomes invalid and it becomes illegal for you to stay and work in France. You are also not
+      supposed to travel outside the Schengen Zone before validating your visa.</p>
+
+    <div class="note-box">
+      If you hold a <i>travailleur temporaire</i> visa (most assistants do), your visa validation code is
+      <b>R431-16 8</b>. Double-check this against your own documents, as codes can be updated.
+    </div>
+
+    <div class="step-box">
+      <ul>
+        <li>Validate your visa here: <a href="https://administration-etrangers-en-france.interieur.gouv.fr/particuliers/#/" target="_blank">administration-etrangers-en-france.interieur.gouv.fr</a></li>
+        <li>If the "timbre &eacute;lectronique" payment link doesn't work, use this alternative: <a href="https://www.service-public.fr/particuliers/vosdroits/F33071" target="_blank">service-public.fr</a></li>
+        <li>Validation codes reference (updated 2022): <a href="https://administration-etrangers-en-france.interieur.gouv.fr/particuliers/#/faq/ou-trouver-mon-numero-de-vlsts" target="_blank">interieur.gouv.fr FAQ</a></li>
+        <li>Issues with validation? Contact <a href="mailto:dgef-support@interieur.gouv.fr">dgef-support@interieur.gouv.fr</a> or call 0 806 001 62</li>
+      </ul>
+    </div>
+
+    <h2 class="section-title">Phone &amp; Internet (eSIM)</h2>
+    <p>An eSIM is a digital SIM card that lets you activate a phone plan without a physical SIM. If your phone
+      supports it, you can install a French plan while keeping your original number active on the same device
+      &mdash; useful for apps like WhatsApp, banking, or two-factor authentication, while using a French number for
+      calls, texts, and data.</p>
+    <p style="font-size:13.5px; color:var(--ink-soft);"><i>Note: the prices below are rough guides and change over time &mdash; check each provider's current pricing before signing up.</i></p>
+
+    <h3 class="sub-title">Benefits</h3>
+    <ul>
+      <li>Set it up before leaving, so your phone works immediately on arrival</li>
+      <li>Flexible start dates, so you don't waste paid days while still abroad</li>
+      <li>Keep both your home and French numbers active at once, no need for two phones</li>
+      <li>Everything is managed online &mdash; no need to visit a store right away</li>
+    </ul>
+
+    <div class="provider-grid">
+      <div class="provider-card">
+        <h3>Free Mobile</h3>
+        <ul>
+          <li>Generally the most affordable option</li>
+          <li>Popular plan around &euro;9.99/month for unlimited calls/texts in France plus data</li>
+          <li>Sign up and activate online via eSIM</li>
+          <li>No French bank account required &mdash; pay by cash or a foreign debit/credit card</li>
+        </ul>
+      </div>
+      <div class="provider-card">
+        <h3>Orange</h3>
+        <ul>
+          <li>More expensive, but reliable coverage, especially outside cities</li>
+          <li>Flexible prepaid and monthly eSIM options</li>
+          <li>Good choice for stronger rural coverage or English-language support</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="note-box">
+      Check that your phone supports eSIMs before ordering (most newer iPhones and Androids do). If you want to
+      keep your home number active, disable roaming data on that line and use your French eSIM for data instead.
+      Consider starting with a month-to-month plan until you know your needs.
+    </div>
+
+    <h2 class="section-title">Transport &amp; Travel</h2>
+    <div class="note-box">
+      <b>A note on prices:</b> every euro figure below (tickets, passes, plans) is a rough guide based on recent
+      information &mdash; transport and phone prices change fairly often. Always check the current price on the
+      provider's own site before budgeting or buying.
+    </div>
+
+    <h3 class="sub-title">Your Journey: Entebbe to Paris, Step by Step</h3>
+    <p>Most routes from Uganda to France involve at least one layover, since there's no direct flight. Here's
+      roughly what the journey looks like end to end.</p>
+    <div class="step-box">
+      <ul>
+        <li><b>At Entebbe International Airport (EBB):</b> check in and drop your bags, showing your passport,
+          long-stay visa, and your <i>arr&ecirc;t&eacute; de nomination</i> (nomination letter) if asked. Confirm your
+          bags are checked all the way through to your final French airport, and keep all physical boarding passes
+          together. You'll then pass through Ugandan immigration departure control and security (laptops out,
+          liquids under 100ml in a clear bag).</li>
+        <li><b>Your layover &mdash; where it is changes what happens next:</b>
+          <ul>
+            <li><i>Transiting through a non-EU hub</i> (e.g. Addis Ababa, Doha, Istanbul, Nairobi): you generally stay
+              inside the international transit area and don't pass immigration again until you land in France.</li>
+            <li><i>Transiting through an EU/Schengen country</i> (e.g. Amsterdam, Frankfurt, Brussels): this is where
+              you actually enter Europe. You'll show your passport and visa for an entry stamp here, not in France
+              &mdash; so keep your documents easily accessible for this stop. Your onward flight into Paris then acts
+              like a domestic hop, with no passport check on arrival.</li>
+          </ul>
+        </li>
+        <li><b>Arriving at Paris Charles de Gaulle (CDG):</b> follow overhead signs for baggage reclaim
+          (<i>"Livraison des bagages / Sortie"</i>), using the free CDGVAL shuttle train if you need to switch
+          terminal buildings. If you didn't already clear passport control at an EU layover, join the "Tous
+          passeports / All Passports" line and present your passport, visa, and nomination letter.</li>
+        <li><b>Baggage claim &amp; customs:</b> check the arrivals screens for your flight's carousel number, and
+          report to the airline's baggage desk <i>before</i> leaving the secure area if anything is missing or
+          damaged. Most arrivals can walk straight through the green "nothing to declare" channel; just avoid
+          carrying unsealed fresh meat, dairy, or plants, which aren't allowed in.</li>
+        <li><b>Meeting point &amp; onward transport:</b> once through to the public arrival hall, connect to the free
+          airport Wi-Fi to confirm your pickup or onward transport. Official taxis queue at a clearly marked stand
+          outside (flat rates apply); the RER B train and various public buses also run directly into central
+          Paris &mdash; see below for both.</li>
+      </ul>
+    </div>
+
+    <h3 class="sub-title">The Airport</h3>
+    <p>Flying into Paris, you'll most likely land at Orly (ORY) or Charles de Gaulle (CDG); the other option is
+      Beauvais (BVA), which is over an hour's bus ride from Paris.</p>
+    <ul>
+      <li><b>Orly:</b> the OrlyVal train (around &euro;12) connects to the RER B; the Orlybus is similarly priced. Metro
+        line 14 also now runs to Orly (around &euro;10), and Orly is included in the Navigo subscription if you've
+        added Zone 5. Tickets for OrlyVal/Orlybus are bought at the airport or Antony station.</li>
+      <li><b>CDG:</b> included with Navigo, or around &euro;12 for a single ticket via RER B. Leave plenty of time, as
+        delays are common. The RoissyBus is a useful alternative if the RER B is under maintenance. Most
+        international flights currently depart from Terminal 2.</li>
+      <li><b>Beauvais (BVA):</b> requires a bus (around &euro;17, over an hour). It's suited to budget flights, not
+        practical for arriving with all your luggage for a long stay.</li>
+      <li>On arrival, booking a taxi or rideshare (typically around &euro;50 from CDG or Orly) is often worth it,
+        especially with more than one suitcase.</li>
+    </ul>
+    <div class="note-box">
+      <b>Safety:</b> only use official, marked taxis or verified rideshare bookings. If using a rideshare app,
+      confirm the license plate matches what's shown, and ask the driver to confirm your name before getting in.
+      Don't accept rides from anyone approaching you at the arrival gates &mdash; go to the official taxi stand instead.
+    </div>
+
+    <h3 class="sub-title">Finding the RER B From Each CDG Terminal</h3>
+    <ul>
+      <li><b>Terminal 2 (2E, 2F, 2G, 2BD)</b> &mdash; where most major carriers land: follow "Train" signs toward the
+        central railway station between Terminals 2C/2D and 2E/2F, then go down to the lower level (<i>Niveau
+        -1</i>) to reach the RER B station. Buy your Navigo or ticket at the automated machines or the &Icirc;le-de-France
+        Mobilit&eacute;s/RATP counter before the turnstiles.</li>
+      <li><b>Terminal 3</b> &mdash; mostly budget carriers: a roughly 5-minute covered walkway leads to the
+        Roissypole hub, where the RER B station and ticket machines are right in the main concourse.</li>
+      <li><b>Terminal 1:</b> take the free automated CDGVAL shuttle to Terminal 3/Roissypole or Terminal 2 to reach
+        the RER B.</li>
+      <li><b>Public buses</b> are an alternative to the train: RoissyBus (line 352) runs direct to Paris Op&eacute;ra;
+        bus 350 goes to Gare de l'Est; bus 351 goes to Place de la Nation; and the Noctilien night bus (N140/N143)
+        also serves Gare de l'Est for late arrivals.</li>
+    </ul>
+
+    <h3 class="sub-title">Trains</h3>
+    <ul>
+      <li><b>Carte Jeune</b> (ages 17&ndash;26): bought via the SNCF website, no French bank account required.
+        Discounts on TER trains and the Eurostar to London &mdash; typically pays for itself quickly.</li>
+      <li><b>Carte Adulte</b> (26+): similar to Carte Jeune with slightly smaller discounts, still usually worth it
+        if you travel more than a few times.</li>
+      <li><b>TGV Max</b> (around &euro;80/month): unlimited TGV trains, but requires a French bank account.</li>
+      <li>Regional discount cards may also exist for your specific area (for example, a Hauts-de-France under-26
+        card) &mdash; worth checking what's available locally, as they can pay for themselves after one use.</li>
+      <li>Watch for occasional seasonal discount promotions on the Oui SNCF site.</li>
+      <li>If you're 27+ and commuting daily by train, check whether your region offers a "weekend pass" add-on to
+        your monthly subscription &mdash; in Occitanie, for example, an extra ~&euro;20/month gets unlimited TER
+        weekend travel within the region, which can pay for itself in just one or two trips.</li>
+    </ul>
+    <div class="note-box">
+      Your school will typically reimburse 50% of your monthly travel costs &mdash; keep all paper receipts and ask
+      your secretary for the reimbursement form. Submit it early in the month so it can be processed with your
+      next paycheck. This can usually apply to both a Navigo and a separate regional subscription, not just one.
+    </div>
+
+    <h3 class="sub-title">Strikes (Gr&egrave;ves)</h3>
+    <p>Strikes are common in France. Major strikes are usually announced ahead of time on the SNCF website, though
+      sometimes with only a day's notice.</p>
+    <ul>
+      <li>In Paris, Metro lines 1, 4, and 14 usually keep running during strikes, as they're automated</li>
+      <li>Your school will still pay you if you can't make it to work due to a strike &mdash; photo proof of
+        cancellations is rarely required, but can't hurt to have</li>
+      <li>Buses often replace metro routes during strikes, but buses can also be affected</li>
+      <li>If travelling, check for planned strikes affecting airport transport (RER B, Air France, etc.)</li>
+    </ul>
+
+    <h3 class="sub-title">Paris: The Navigo Pass</h3>
+    <p>The Navigo functions like a rechargeable transit card for the Paris Metro and RER, available as daily,
+      weekly, or monthly passes. The weekly pass runs Monday&ndash;Sunday, not 7 days from purchase, so it's best
+      to buy a new monthly pass just before the 1st of the month to avoid queues. A photo is required on your card.</p>
+    <ul>
+      <li><b>Navigo D&eacute;couverte:</b> available to anyone, obtainable at metro ticket booths</li>
+      <li><b>Resident Navigo:</b> requires proof of housing in Ile de France; replacing a lost card doesn't require
+        paying the setup fee again</li>
+      <li><b>Navigo Easy:</b> a plastic top-up card that replaced paper booklets; doesn't require a photo</li>
+      <li>Getting to the airport with a regular ticket instead of an all-zones Navigo can result in a &euro;60 fine
+        &mdash; make sure your pass covers the right zones first</li>
+    </ul>
+    <div class="note-box">
+      If you live in Paris but commute to a school outside the city, ask about the "pass pass" &mdash; a &euro;5
+      card that lets you add a monthly regional subscription (abonnement mensuel) covering your specific commute,
+      often working out far cheaper than paying per trip. Ask at your local station, or a larger nearby one, if
+      yours doesn't offer it.
+    </div>
+
+    <h3 class="sub-title">Using the Metro &amp; RER: A First-Timer's Walkthrough</h3>
+    <div class="step-box">
+      <ul>
+        <li><b>1. Get your ticket or card.</b> At the automated machines, switch the screen to English. The simplest
+          option is a Navigo Easy card (around &euro;2 for the card itself), which you then load with single rides or
+          packs of tickets, or you can add a Navigo to Apple/Google Wallet on your phone. <b>Warning:</b> if your
+          journey leaves central Paris (for instance, to or from CDG), a regular metro ticket may not be valid
+          &mdash; buy a point-to-point ticket or make sure your pass covers the right zones.</li>
+        <li><b>2. Pass through the gates.</b> Tap your Navigo card or phone on the purple reader, or insert a paper
+          ticket into the slot, and walk through when the light turns green. <b>Keep your ticket or phone accessible
+          until you're fully outside the station</b> &mdash; inspectors (<i>contr&ocirc;leurs</i>) run frequent random
+          checks, including inside corridors and on platforms, and fines for not having a valid ticket are steep.</li>
+        <li><b>3. Find your line and platform.</b> Lines are identified by a number or letter and colour, plus the
+          name of the <i>final station</i> in that direction (the terminus). Pick the direction whose terminus is
+          further along your route, then follow the overhead signs to the right <i>quai</i> (platform). Electronic
+          screens on the platform show how many minutes until the next train.</li>
+        <li><b>4. Board and ride.</b> Stand to the side so passengers can get off first. On many older trains the
+          doors don't open automatically &mdash; press the green button or lift the silver lever yourself. Keep your
+          phone and bag close to you, especially near the doors, as pickpocketing is more common around busy stops.</li>
+        <li><b>5. Transfer or exit.</b> To change lines, follow blue <i>Correspondance</i> signs matching your next
+          line number &mdash; you don't need to tap out and back in between metro lines. To leave, follow blue
+          <i>Sortie</i> signs, and check the street map near the platform to pick the exit closest to where you're
+          going.</li>
+      </ul>
+    </div>
+    <div class="note-box">
+      Before you leave the airport or your accommodation, download an offline map (Google Maps or Citymapper both
+      work) and screenshot the key details of your trip, such as your destination address and any ticket QR codes,
+      so you're not relying on a phone signal underground.
+    </div>
+
+    <h3 class="sub-title">Travel-Day Habits That Save You Trouble</h3>
+    <p>Most of the stress on travel day comes from a handful of avoidable mistakes. A few worth planning around:</p>
+    <ul>
+      <li><b>Luggage limits and tight connections.</b> International weight limits are strict and overweight fees add
+        up quickly. If you have a short layover in Europe, a checked bag can occasionally miss a connection even if
+        you make it. Pack your passport and documents, medication, a change of clothes, and basic toiletries in your
+        carry-on. If your bag doesn't arrive, report it at the airline's baggage desk (<i>Service Bagages</i>) and
+        file a report <i>before</i> leaving the arrivals hall.</li>
+      <li><b>Tell your bank you're travelling.</b> Foreign debit and credit cards can be blocked at French ticket
+        machines, supermarkets, or train terminals if your bank flags the transaction as unusual. Let your bank
+        know your travel dates beforehand, and carry a small amount of cash in small notes (roughly &euro;100&ndash;&euro;150) to cover
+        immediate airport and transport costs until your French bank account is open.</li>
+      <li><b>Don't depend on a single connection.</b> Airport Wi-Fi and roaming can both fail. Save key addresses,
+        your host's contact, and any train or bus tickets as offline screenshots or PDFs before you leave Uganda,
+        and consider buying a French SIM or setting up an eSIM as soon as you land.</li>
+      <li><b>Leave generous time at Schengen transfer airports.</b> If your layover is in an EU country such as
+        Amsterdam or Frankfurt, immigration happens there rather than in Paris, and passport queues plus a possible
+        second security check can eat time. Aim for a layover of at least two hours where you can.</li>
+      <li><b>Build a buffer before onward trains.</b> Flight delays and long passport queues at CDG can cause you to
+        miss a pre-booked train to your region. Avoid booking an onward train for at least 3&ndash;4 hours after your
+        scheduled arrival. If you do miss one, show your flight details at the SNCF service desk &mdash; staff are
+        often accommodating to international arrivals.</li>
+    </ul>
+
+    <div class="note-box">
+      <b>General airport conduct:</b> keep your passport, medication and critical documents in your carry-on rather
+      than checked luggage; never leave your bag unattended or agree to watch a stranger's; don't joke about weapons
+      or threats, which leads to questioning and delays; don't film security or immigration areas, which is
+      prohibited and may result in your phone being confiscated; only use official taxi queues; and check your gate
+      early, since gate changes are common.
+    </div>
+
+    <h3 class="sub-title">Train &amp; Transit Vocabulary</h3>
+    <ul class="vocab-list">
+      <li><span class="term">SNCF</span> &mdash; Syst&egrave;me National de Chemins de Fer, the French national rail network</li>
+      <li><span class="term">TGV</span> &mdash; Train &agrave; Grande Vitesse, high-speed trains</li>
+      <li><span class="term">Intercit&eacute;s</span> &mdash; non-high-speed trains that mostly stop in bigger cities</li>
+      <li><span class="term">TER</span> &mdash; Train Express R&eacute;gional, regional trains</li>
+      <li><span class="term">Carte Avantage Jeune</span> &mdash; youth discount card for SNCF trains</li>
+      <li><span class="term">M&eacute;tro</span> &mdash; the subway</li>
+      <li><span class="term">RER</span> &mdash; R&eacute;seau Express R&eacute;gional, regional rail crossing Paris and out to the suburbs</li>
+      <li><span class="term">Transilien</span> &mdash; regional rail that terminates at major stations</li>
+      <li><span class="term">Navigo</span> &mdash; the payment card used for M&eacute;tro and RER</li>
+      <li><span class="term">RATP</span> &mdash; R&eacute;gie Autonome des Transports Parisiens, the Paris transit authority</li>
+    </ul>
+    <p>Buy Paris bus tickets online here: <a href="https://www.ratp.fr/le-titre-a-bord-sms" target="_blank">ratp.fr</a></p>
+
+    <h3 class="sub-title">Transport Reimbursement</h3>
+    <p>Your school refunds 50% of transport <b>subscriptions</b> for your commute &mdash; keep your receipts and
+      fill out the reimbursement form. Individual single-use tickets are <b>not</b> reimbursed, only subscriptions.
+      Reference: <a href="https://www.service-public.fr/particuliers/actualites/A16734" target="_blank">service-public.fr</a>.</p>
+
+    <div class="note-box">
+      <b>Navigo reimbursement tip:</b> there's a difference between a <i>tourist</i> Navigo and a <i>personal</i>
+      Navigo. Anything bought on the app or at a ticket counter without providing ID counts as tourist, not
+      personal. If your school secretary accepts printed or emailed tourist receipts, that's fine. If they don't,
+      you'll need a personal Navigo instead, which lets you download a formal attestation with your name and
+      address on it. You can get one either in person at a registration point (bring your ID and proof of address),
+      or online via the IDF Mobilit&eacute; website under "mon espace" &rarr; "mon navigo" &rarr; "souscrire un
+      nouveau titre", where you only need to state your address rather than prove it.
+    </div>
+
+    <h3 class="sub-title">Other Transport Options</h3>
+    <div class="option-grid">
+      <div class="option-card">
+        <h3>BlaBlaCar</h3>
+        <p>A carpooling platform &mdash; people driving somewhere already offer seats along their route. Often
+          very cost-effective for longer trips; also runs its own affordable long-distance buses.</p>
+      </div>
+      <div class="option-card">
+        <h3>G7 Taxi</h3>
+        <p>An official Paris taxi service that can use taxi and bus lanes, which can be faster than a rideshare
+          during busy times.</p>
+      </div>
+      <div class="option-card">
+        <h3>Flixbus</h3>
+        <p>Affordable long-distance buses across Europe &mdash; a budget-friendly way to reach other countries or
+          cities if you don't mind a longer journey.</p>
+      </div>
+    </div>
+
+    <h3 class="sub-title">Regional Transport Notes</h3>
+    <p>Local transport varies a lot by region. A few examples shared by assistants in different academies, to give
+      you a sense of what to expect &mdash; always confirm the current details for your own city:</p>
+    <div class="region-list">
+      <div class="region-item"><span class="rname">Ch&acirc;teau-Thierry (Aisne)</span><p>Local Fablio bus network; a separate reservation-only Fablio service covers trips outside town. Paris is reachable directly with a Navigo via the TER Ligne P.</p></div>
+      <div class="region-item"><span class="rname">Bourgogne-Franche-Comt&eacute;</span><p>Several small towns are served by the Mobigo bus network &mdash; details at viamobigo.fr.</p></div>
+      <div class="region-item"><span class="rname">Occitanie (Montpellier &amp; Toulouse academies)</span><p>A youth discount programme called "+=0" gives under-26s free TER trips for the rest of the month after 5 paid rides.</p></div>
+      <div class="region-item"><span class="rname">Blois</span><p>Local Azalys buses (lettered lines) and regional Remi buses (numbered lines). A discounted "abonnement solidaire" is available via your CAF Quotient Familial.</p></div>
+      <div class="region-item"><span class="rname">Ille-et-Vilaine (Bretagne)</span><p>Regional network via BreizhGo &mdash; useful for inter-town travel, though it doesn't always appear on Google Maps.</p></div>
+      <div class="region-item"><span class="rname">Bordeaux</span><p>Tram network connects the airport and train station (may require a transfer) &mdash; check the current line map, as routes are periodically updated.</p></div>
+      <div class="region-item"><span class="rname">Toulouse</span><p>The Pastel card covers most local transport and also includes a discounted annual bike-share membership.</p></div>
+      <div class="region-item"><span class="rname">Nancy</span><p>Free weekend buses; an affordable regional TER discount card called Carte Fluo for under-26s. Flying via Luxembourg can be cheaper and simpler than via Paris.</p></div>
+      <div class="region-item"><span class="rname">Noyon &amp; Compi&egrave;gne (Amiens academy)</span><p>Free local bus systems, though schedules can run early or late in smaller towns like Noyon.</p></div>
+      <div class="region-item"><span class="rname">Tours</span><p>Local transit card called JV Malin; under-26s can get a free Remi pass attestation via yeps.fr.</p></div>
+    </div>
+
+    <h2 class="section-title">Travelling</h2>
+    <p>You must validate your visa and pay the associated fee before travelling outside the EU/Schengen area
+      &mdash; see the Visa Validation section above. Some useful planning tools:</p>
+    <ul>
+      <li>Multi-modal trip comparison (flights, buses, trains): Omio</li>
+      <li>Flight comparison: Skyscanner or Google Flights &mdash; always book directly through the airline once
+        you've found the best option, rather than through a third-party reseller, so you're better protected if
+        there's a cancellation or issue</li>
+      <li>Hostel comparison: Hostelworld &mdash; again, book directly with the hostel where possible</li>
+    </ul>
+
+    <h2 class="section-title">Vacances (School Holidays)</h2>
+    <p>Assistants get several holiday periods across the year, typically around October, December, February, and
+      April &mdash; but the exact dates vary by academy, so be careful when planning trips with friends posted
+      elsewhere.</p>
+    <div class="note-box">
+      Taking time off <b>outside</b> the standard vacances (for emergencies or other reasons) isn't guaranteed to
+      be approved, and schools aren't required to grant it except for genuine emergencies. An unapproved absence
+      can be treated as abandoning your post, risking your contract and visa. If approved, you'll sign a form with
+      your head of establishment confirming the dates, and agree on whether/how you'll make up the hours.
+    </div>
+    <p>Official vacation calendar: <a href="https://www.service-public.fr/particuliers/vosdroits/F31952?lang=en" target="_blank">service-public.fr</a></p>
+
+    <div class="note-box">
+      France splits its regions into three "vacation zones" (Zone A, B, and C) so school holidays don't all fall
+      on the same dates nationwide &mdash; which academy you're in determines your zone, and therefore your exact
+      break dates. This is worth knowing when planning trips with assistants from other academies, since your
+      holidays may not line up even in the same general week.
+    </div>
+
+    <h2 class="section-title">ETIAS &amp; Entry Requirements</h2>
+    <p>ETIAS (a new EU travel authorisation for visa-exempt travellers) has been delayed multiple times. As of
+      mid-2026, it is <b>still not in effect</b> &mdash; the EU had targeted late 2026 but recently removed that
+      date from its official pages, with a 2027 launch now considered more likely. The separate Entry/Exit System
+      (EES), which records biometric data at the border, has been live since April 2026.</p>
+    <div class="note-box">
+      As a language assistant, you'll already hold a visa, so ETIAS won't apply to you during your contract. It
+      would only become relevant if you wanted to stay in the Schengen Zone after your contract ends (as a
+      visa-exempt tourist), and only if your nationality qualifies for that 90-day visa waiver in the first place.
+      Since this is a fast-moving area, check <a href="https://travel-europe.europa.eu/etias_en" target="_blank">the official ETIAS site</a>
+      for the current status before relying on any date you read elsewhere, including here.
+    </div>
+
+    <div class="warn-box">
+      <b>If you plan to stay in Europe as a tourist after your contract ends</b>, the widely-understood approach
+      (for nationalities eligible for the 90-day visa waiver) is: leave the Schengen Zone <b>before</b> your visa
+      expires, then re-enter <b>at least 24 hours after</b> your visa's expiration date, to get the correct
+      passport stamps starting a fresh 90-day window. Not every nationality qualifies for this waiver &mdash;
+      confirm with your embassy. Overstaying is genuinely risky: reported fines for even a day or two over have
+      run into the hundreds of euros, on top of the disruption to any future EU applications &mdash; it isn't
+      worth testing.
+    </div>
+
+    <h3 class="sub-title">Travelling With a Pet</h3>
+    <p>If you're considering bringing a pet to France, official requirements (vaccinations, microchipping,
+      paperwork) apply and vary by starting country:</p>
+    <ul>
+      <li><a href="https://www.aphis.usda.gov/aphis/pet-travel/by-country/eu/pettravel-france" target="_blank">USDA APHIS &mdash; pet travel to France</a></li>
+      <li><a href="https://www.douane.gouv.fr/fiche/travel-coming-france-your-pet" target="_blank">French Customs &mdash; travelling with your pet</a></li>
+    </ul>
+
+    <h2 class="section-title">Housing Assistance (CAF / APL)</h2>
+    <div class="warn-box" style="background:#FBEDEA; border:1px solid var(--red); padding:14px 18px; margin:18px 0; font-size:14px; border-radius:6px;">
+      This section is unofficial, community-sourced guidance &mdash; CAF assistance is <b>never guaranteed</b>.
+      Plenty of assistants go through the whole process without receiving it. Always confirm your own situation
+      with an in-person appointment at your local CAF office.
+    </div>
+    <p>CAF (Caisse d'Allocations Familiales) can provide housing assistance (APL), but treat it as a bonus, not
+      something to financially depend on &mdash; it can take months to arrive, and some assistants never receive it.</p>
+    <ul>
+      <li>Apply <b>immediately</b> after signing your lease &mdash; CAF payments are retroactive, but only from
+        the date you submit your application, not the start of your lease</li>
+      <li>Your first month of rent is never covered by CAF, no matter when you apply</li>
+      <li>You don't need a Secu number to apply &mdash; you can start with just your phone number, and CAF will
+        assign you a temporary identifier</li>
+      <li>Once you do receive your Secu number, create a <b>new</b> CAF account using it &mdash; this won't
+        interfere with your existing application under the temporary number</li>
+      <li>Every January, log into your CAF account and file an income declaration to keep receiving payments into
+        the next calendar year</li>
+      <li>When your contract ends (or leaves France), update your address on your CAF account to your home
+        country address to stop payments &mdash; if CAF keeps paying you by mistake, they will ask for that money
+        back</li>
+      <li>Renewing assistants should inform CAF of any gap between contract periods</li>
+    </ul>
+
+    <div class="step-box">
+      <p style="margin-bottom:6px;"><b>Documents typically needed:</b></p>
+      <ul style="margin-bottom:0;">
+        <li>Copy of your passport and visa</li>
+        <li>Attestation de domicile</li>
+        <li>Arr&ecirc;t&eacute; de nomination</li>
+        <li>Your RIB</li>
+      </ul>
+    </div>
+
+    <p>Not every apartment qualifies for CAF, and there's no fixed public list of why &mdash; your landlord may
+      know, but if they don't, it's worth applying anyway to see if you're accepted. There's also a loose
+      guideline that you live in the housing for 8 months, though enforcement varies by office and by what your
+      lease actually says.</p>
+
+    <div class="note-box">
+      <b>If your landlord wants to receive the CAF payment directly</b> (rather than you), they'll need to fill
+      out a form called <i>attestation de loyer</i>. On this form, "vous" refers to the landlord, not you &mdash;
+      if you want the payment yourself, the answer to the question starting "Dans les autres cas..." should be
+      "non." If your landlord receives it instead, you'd typically deduct the CAF amount from what you pay them in
+      rent. Many assistants find it simpler to receive the payment directly themselves and pay full rent to their
+      landlord, but both setups are used.
+    </div>
+
+    <p>Official CAF private-market housing guide: <a href="https://www.caf.fr/sites/default/files/cnaf/Documents/DCom/Accueil/Actu/ALE-2019/Private%20market_English.pdf" target="_blank">caf.fr</a></p>
+
+    <h2 class="section-title">Social Security Number (S&eacute;cu)</h2>
+    <p>Your S&eacute;cu number is used for things like your Carte Vitale (health insurance). The exact process can
+      vary depending on your school level and whether your school has a secretary to help. Commonly, you'll
+      provide your secretary with your passport, visa, birth certificate (in English or French), RIB, and
+      arr&ecirc;te &mdash; they submit these on your behalf, and you'll eventually receive a letter with a
+      temporary S&eacute;cu number. Your visa generally needs to be validated first.</p>
+
+    <div class="warn-box" style="background:#FBEDEA; border:1px solid var(--red); padding:14px 18px; margin:18px 0; font-size:14px; border-radius:6px;">
+      This process has historically taken up to 6 months for the temporary number, and sometimes over a year for
+      the permanent one and Carte Vitale paperwork, due to backlogs. If you have any pre-existing medical
+      conditions, arrange some form of insurance rather than counting on a fast S&eacute;cu.
+    </div>
+
+    <p>Ameli (S&eacute;cu / Carte Vitale) English-language phone line: +33 9 74 75 36 46</p>
+
+    <div class="step-box">
+      <p style="margin-bottom:6px;"><b>To apply yourself</b> (rather than through your secretary), mail the
+        following to <i>Assurance Maladie de Paris, 75948 Paris Cedex 19</i>:</p>
+      <ul style="margin-bottom:0;">
+        <li>Copy of your birth certificate, passport, and visa (plus your visa validation confirmation)</li>
+        <li>Your RIB</li>
+        <li>Form S1106: <a href="https://www.ameli.fr/sites/default/files/formulaires/168/s1106_puma_demande_od_remp.pdf" target="_blank">ameli.fr</a></li>
+        <li>A general practitioner (m&eacute;decin traitant) declaration form: <a href="https://www.ameli.fr/fileadmin/user_upload/formulaires/S3704.pdf" target="_blank">ameli.fr</a> &mdash; choose a "secteur 1" doctor near you</li>
+        <li>Your lease and proof of rent payment, and your arr&ecirc;t&eacute; de nomination</li>
+      </ul>
+    </div>
+
+    <div class="note-box">
+      <b>If your birth certificate name doesn't exactly match your passport</b> (even a small spelling or order
+      difference), this can delay your S&eacute;cu application. The usual fix is an <i>Attestation de
+      Concordance</i> from your home country's embassy in France, confirming both documents belong to the same
+      person. The process varies by embassy: research their specific requirements, gather your original documents
+      (especially your birth certificate), contact them to confirm the steps (appointment, mail, or email
+      depending on the embassy), and once received, submit the original attestation to your school secretary to
+      forward to the S&eacute;cu system. Some embassies may charge a small fee for this.
+    </div>
+
+    <h3 class="sub-title">Birth Certificate Rules (Worth Getting Right First)</h3>
+    <ul>
+      <li>The birth certificate you submit should generally have been issued <b>less than a year ago</b>. A short
+        list of countries is exempt from this rule, so check whether yours is on it before ordering a fresh copy.</li>
+      <li>Foreign civil-status documents from many non-European countries must be either <b>legalised or
+        apostilled</b>. The French foreign ministry (diplomatie.gouv.fr) publishes a reference table showing which
+        applies to each country, so look up Uganda there rather than assuming.</li>
+      <li>A <b>multilingual birth extract</b> removes the need for legalisation or apostille. Documents issued by an
+        embassy or consulate are also exempt, but they must state which register they were drawn from (a register
+        number, volume or page reference).</li>
+      <li>A document that was legalised or apostilled less than a year ago is still accepted even if the original is
+        older than a year.</li>
+      <li>If your passport comes from a different country than the one that issued your birth certificate (for
+        example after naturalisation), expect to be asked for a naturalisation certificate too.</li>
+    </ul>
+
+    <div class="step-box">
+      <p style="margin-bottom:6px;"><b>What happens after you apply</b></p>
+      <ul style="margin-bottom:0;">
+        <li>Your complete file goes to the person at your main school who handles this, who checks it and passes it
+          on electronically to the health insurance office</li>
+        <li>You'll first receive a <i>certificate of rights</i> (attestation de droits), and later a "photo" form
+          to complete so that your Carte Vitale can be produced</li>
+        <li>Once you have your permanent number, you can create your personal account on ameli.fr to see
+          reimbursements, download your attestation and forms, and ask questions</li>
+        <li>Ameli's phone line is open Monday to Friday, roughly 8:30 to 17:00. English line: 09 74 75 36 46; in
+          French: 36 46 (say you're in department 75 if you're in Paris)</li>
+      </ul>
+    </div>
+
+    <div class="step-box">
+      <p style="margin-bottom:6px;"><b>How your school registers you (worth knowing, so you can follow up)</b></p>
+      <ul style="margin-bottom:0;">
+        <li>For the official programme, the health insurance office treats your school as your employer and your
+          address as the school's for the duration of your stay. <b>Your school</b>, not you, enters the
+          registration request on a dedicated online portal, so don't try to use that portal yourself</li>
+        <li>If you <i>already</i> have a French social security number, the portal request will be refused and a
+          paper request is needed instead</li>
+        <li>To avoid rejection, the file should have: clear, uncropped scans with no flash glare; your
+          <b>arr&ecirc;t&eacute; de nomination</b> (not the installation PV); your birth certificate in its
+          <b>original language</b> even if a translation is also needed; and a fresh file for each new request
+          rather than reusing an old one. Uploads should not overwrite earlier documents</li>
+        <li>Your school can see a status for your file: <b>in progress</b>; <b>waiting number</b> (a temporary
+          number awaiting certification); <b>certified</b> (your number is confirmed and a Carte Vitale can be
+          issued); <b>awaiting documents</b> (they need more from you); <b>closed without follow-up</b> (no reply to
+          a document request within about 2 months); <b>rejected</b> (usually a duplicate or existing number)</li>
+        <li>Once it shows <b>certified</b>, ask your school to tell you, then create your ameli account and download
+          your registration certificate</li>
+      </ul>
+    </div>
+
+    <div class="note-box">
+      <b>When you leave France for good:</b> send the health insurance office form <b>S1105</b> (declaration of
+      transfer of residence outside France), completed and signed, stating your departure date, and return your
+      Carte Vitale. Don't skip this &mdash; it closes your file properly.
+    </div>
+
+    <h2 class="section-title">Pass d'Éducation</h2>
+    <p>As an assistant, you're entitled to a 2-year education pass giving free or discounted entry to museums and
+      cultural sites. Your school secretary can usually help you apply &mdash; you'll likely need an ID photo,
+      which you can get from photo booths at metro stations.</p>
+
+    <h2 class="section-title">Exchanging a Driver's Licence</h2>
+    <p>Exchanging your home-country licence for a French one must be started within your <b>first year</b> of
+      residency (18 months for EU nationals). Some prefectures only count continuous residency under your very
+      first visa; others are more flexible if you've had consecutive visas. Confirm the rule with your specific
+      prefecture, since practice varies.</p>
+
+    <div class="warn-box" style="background:#FBEDEA; border:1px solid var(--red); padding:14px 18px; margin:18px 0; font-size:14px; border-radius:6px;">
+      Only certain countries (and specific US states) are eligible for this exchange &mdash; check the official
+      list before starting: <a href="https://www.diplomatie.gouv.fr/IMG/pdf/--_liste_permis_de_conduire_valables_a_l_echange_09.12.2021---_cle8735a7.pdf" target="_blank">official eligibility list (PDF)</a>.
+      The process is free if you're eligible.
+    </div>
+
+    <div class="step-box">
+      <p style="margin-bottom:6px;"><b>Documents typically needed:</b></p>
+      <ul style="margin-bottom:0;">
+        <li>Your official driving record, with a French translation</li>
+        <li>An official French translation of your licence</li>
+        <li>Your original physical licence</li>
+        <li>A scanned colour image of both sides of your licence</li>
+        <li>An identity document (e.g. passport) and proof of legal residence (visa)</li>
+        <li>Proof of residence (e.g. lease)</li>
+        <li>Birth certificate (translated, if not already in an official EU language)</li>
+        <li>A digital photo</li>
+      </ul>
+    </div>
+
+    <p>Upload everything via the <a href="https://permisdeconduire.ants.gouv.fr/demarches-en-ligne/echanger-un-permis-etranger" target="_blank">ANTS website</a>. After processing (a few weeks to months), you'll be told where to mail your original licence &mdash; use tracked shipping. Your French licence typically arrives by mail a few weeks later.</p>
+
+    <div class="note-box">
+      If you're not eligible, or miss the window, your only route to a French licence is taking the French
+      driving test &mdash; a long and expensive process. Also note that exchanging surrenders your original
+      licence: you can't hold both at once, though the exchange can sometimes be reversed later (e.g. exchanging
+      back if you move home).
+    </div>
+
+    <p>For a lighter-weight alternative to a full exchange, some assistants look into an International Driving
+      Permit instead &mdash; this is a less-documented option, so research current requirements carefully:
+      <a href="https://www.americaineinfrance.com/2022/10/11/international-driving-permit-for-french-drivers-license/" target="_blank">more info here</a>.</p>
+
+    <h2 class="section-title">ENIC-NARIC (For Future Master's Applications)</h2>
+    <p>If you're considering applying to a Master's program in France (during or after your assistantship), most
+      programs require an ENIC-NARIC attestation. The process can take 3&ndash;6 months, so if there's any chance
+      you'll need it, it's worth starting as early as possible. More info:
+      <a href="https://www.france-education-international.fr/article/comment-demander-une-attestation" target="_blank">france-education-international.fr</a></p>
+
+    <h2 class="section-title">Attestation sur l'Honneur</h2>
+    <p>This is a signed personal declaration used in France as legal proof for something you're attesting to be
+      true. If you're ever asked for a document you don't have and can't obtain, you can usually provide an
+      attestation sur l'honneur stating so instead. Official simulator/template:
+      <a href="https://www.service-public.fr/simulateur/calcul/AttestationHonneur" target="_blank">service-public.fr</a></p>
+
+    <h2 class="section-title">Contract Extension</h2>
+    <p>Most academies don't allow contract extensions. Of those that do, most only allow you to extend up to your
+      visa's expiration date. If your academy is willing to extend you further, you'd also need to extend your
+      visa itself &mdash; this means a new contract from the academy with extended dates, plus a visa extension
+      appointment at your local prefecture.</p>
+
+    <div class="warn-box" style="background:#FBEDEA; border:1px solid var(--red); padding:14px 18px; margin:18px 0; font-size:14px; border-radius:6px;">
+      <b>The lists below are historical patterns only, not guarantees</b> &mdash; academy policy on extensions
+      changes from year to year and depends on budget. Always contact your own school and rectorat directly,
+      ideally early in the year (around January), rather than relying on this list.
+    </div>
+
+    <div class="option-grid">
+      <div class="option-card">
+        <h3>Historically Have Not Allowed Extensions</h3>
+        <p>Versailles, Clermont-Ferrand, Orl&eacute;ans-Tours, Rennes, Toulouse, Cr&eacute;teil, Strasbourg,
+          Grenoble, Bordeaux, Nice</p>
+      </div>
+      <div class="option-card">
+        <h3>Historically Have Allowed Extensions</h3>
+        <p>Grenoble, Lyon, Amiens, Reims, Lille, Paris, Nantes, Nancy-Metz, Aix-Marseille, Poitiers, Cr&eacute;teil</p>
+      </div>
+    </div>
+    <p style="font-size:13px; color:var(--ink-soft);"><i>Note a few academies (like Grenoble and Cr&eacute;teil) appear on both lists &mdash; this reflects different assistants' different experiences in different years, underscoring how much this can vary.</i></p>
+
+    <div class="note-box">
+      If you're hoping for an extension: reach out to your school and the person responsible for assistants at
+      your rectorat directly, as early in the year as possible. You may be asked for a supporting letter from your
+      Prof R&eacute;f&eacute;rent explaining why the school wants to keep you. Some assistants have found that
+      replying quickly to any extension offer matters, since budget constraints can mean later requests get
+      turned down even when earlier ones for the same academy were approved.
+    </div>
+  </div>
+
+  
+{% endblock %}

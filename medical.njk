@@ -1,0 +1,335 @@
+---
+permalink: medical.html
+title: "Medical | Assistant Uganda"
+description: "Carte Vitale, mutuelle, visite OFII, numéros d'urgence et conseils santé. Health care and emergency numbers."
+ogTitle: "Santé | Assistant Uganda"
+ogDescription: "Carte Vitale, mutuelle, visite OFII, numéros d'urgence et conseils santé. Health care and emergency numbers."
+canon: "/medical.html"
+afterLang: ""
+langExtra: ""
+pageLocked: false
+---
+{% extends "base.njk" %}
+{% block css %}
+  :root {
+    --blue: #1B3A6B; --red: #B23A2E; --gold: #D9A441;
+    --cream: #F7F4EC; --ink: #232220; --ink-soft: #5A5850;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    background: var(--cream); color: var(--ink); line-height: 1.65;
+    animation: fadeIn 0.5s ease;
+    user-select: none; -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none;
+  }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; color: var(--blue); font-weight: 600; letter-spacing: -0.3px; }
+  a { color: var(--blue); text-decoration: underline; }
+  nav a { text-decoration: none; }
+
+  .ribbon { height: 6px; display: flex; }
+  .ribbon div { flex: 1; }
+  .ribbon .b1 { background: var(--blue); } .ribbon .b2 { background: var(--gold); } .ribbon .b3 { background: var(--red); }
+
+  nav { background: var(--blue); padding: 14px 40px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; font-family: 'Inter', sans-serif; }
+  nav a { color: var(--cream); font-size: 13.5px; opacity: 0.85; letter-spacing: 0.2px; transition: opacity 0.15s ease; }
+  nav a:hover { opacity: 1; text-decoration: underline; }
+
+  .content-wrap { max-width: 800px; margin: 0 auto; padding: 50px 40px 70px; }
+  .eyebrow { color: var(--red); font-size: 12.5px; letter-spacing: 2px; text-transform: uppercase; font-weight: 600; margin-bottom: 10px; font-family: 'Inter', sans-serif; }
+  h1.page-title { font-size: 32px; margin-bottom: 10px; }
+  p.lead { font-size: 15.5px; color: var(--ink-soft); margin-bottom: 20px; }
+  h2.section-title { font-size: 21px; margin-top: 38px; margin-bottom: 12px; border-bottom: 2px solid var(--gold); padding-bottom: 6px; }
+  h3.sub-title { font-size: 16.5px; margin-top: 20px; margin-bottom: 8px; color: var(--red); }
+  p { margin-bottom: 14px; font-size: 15.5px; }
+  ul, ol { margin: 0 0 14px 20px; font-size: 15px; }
+  li { margin-bottom: 6px; }
+
+  .note-box { background: white; border-left: 4px solid var(--red); padding: 14px 18px; margin: 18px 0; font-size: 14.5px; border-radius: 4px; }
+  .warn-box { background: #FBEDEA; border: 1px solid var(--red); padding: 14px 18px; margin: 18px 0; font-size: 14px; border-radius: 6px; }
+  .step-box { background: white; border: 1px solid #e7e2d3; border-radius: 8px; padding: 18px 20px; margin: 14px 0; }
+  .scam-box { background: #B23A2E; color: white; padding: 16px 20px; margin: 18px 0; border-radius: 8px; font-size: 14.5px; }
+  .scam-box b { color: var(--gold); }
+
+  footer { background: var(--blue); color: var(--cream); text-align: center; padding: 24px 20px; font-size: 12.5px; opacity: 0.9; }
+
+  .lang-toggle-btn {
+    background: transparent; border: 1.5px solid var(--cream); color: var(--cream);
+    padding: 5px 14px; border-radius: 20px; font-size: 12.5px; font-weight: 600; cursor: pointer; margin-left: auto;
+    font-family: 'Inter', sans-serif; transition: background 0.15s ease;
+  }
+  .lang-toggle-btn:hover { background: rgba(255,255,255,0.15); }
+  body.lang-fr .lang-en { display: none; }
+  body:not(.lang-fr) .lang-fr { display: none; }
+
+  @media (max-width: 600px) {
+    nav { padding: 12px 20px; gap: 14px; }
+    .content-wrap { padding: 30px 20px 50px; }
+  }
+
+  /* ---------- SITE LOCK / "COMING SOON" OVERLAY ---------- */
+  body.site-locked > *:not(.site-lock-overlay) {
+    filter: blur(10px);
+    pointer-events: none;
+    user-select: none;
+  }
+  .site-lock-overlay {
+    position: fixed; inset: 0; z-index: 9999;
+    background: rgba(247,244,236,0.85);
+    display: flex; align-items: center; justify-content: center;
+    padding: 30px; text-align: center;
+  }
+  .site-lock-overlay .box {
+    max-width: 440px; background: white; border: 1px solid #e7e2d3; border-radius: 12px;
+    padding: 40px 32px; box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+  }
+  .site-lock-overlay h2 { margin-bottom: 10px; font-size: 22px; }
+  .site-lock-overlay p { color: var(--ink-soft); font-size: 14.5px; margin-bottom: 0; }
+{% endblock %}
+
+{% block content %}
+  <div class="content-wrap">
+    <p class="eyebrow">Practical Life</p>
+    <h1 class="page-title"><span class="lang-en">Medical &amp; Healthcare</span><span class="lang-fr">M&eacute;dical et sant&eacute;</span></h1>
+    <p class="lead"><span class="lang-en">General guidance based on common assistant experience &mdash; not medical or legal advice. For
+      anything specific to your health or situation, consult a doctor or the Ameli helpline directly.</span>
+      <span class="lang-fr">Conseils g&eacute;n&eacute;raux bas&eacute;s sur l'exp&eacute;rience courante des assistants &mdash; pas un avis
+      m&eacute;dical ou juridique. Pour tout ce qui concerne votre sant&eacute; ou situation, consultez un m&eacute;decin ou la ligne
+      d'assistance Ameli directement.</span></p>
+
+    <h2 class="section-title">Carte Vitale &amp; S&eacute;cu, <span class="lang-en">Recap</span><span class="lang-fr">R&eacute;capitulatif</span></h2>
+    <p><span class="lang-en">Your S&eacute;cu number is your social security number, and it's what allows you to be reimbursed for a
+      portion of your medical costs. The Carte Vitale is the physical card you present at appointments so you
+      don't have to pay the full cost upfront and wait for reimbursement separately. Note: <b>all assistants are
+      registered under La Caisse Primaire d'Assurance Maladie (CPAM) de Paris</b>, regardless of where you actually
+      live or work.</span>
+      <span class="lang-fr">Votre num&eacute;ro de S&eacute;cu est votre num&eacute;ro de s&eacute;curit&eacute; sociale, il permet d'&ecirc;tre rembours&eacute;
+      d'une partie de vos frais m&eacute;dicaux. La Carte Vitale est la carte physique que vous pr&eacute;sentez lors des
+      rendez-vous pour &eacute;viter de payer le montant complet et attendre un remboursement s&eacute;par&eacute;. &Agrave; noter&nbsp;:
+      <b>tous les assistants sont affili&eacute;s &agrave; la Caisse Primaire d'Assurance Maladie (CPAM) de Paris</b>, peu
+      importe o&ugrave; vous vivez ou travaillez r&eacute;ellement.</span></p>
+    <p><span class="lang-en">Ameli English-language helpline: </span><span class="lang-fr">Ligne Ameli en anglais&nbsp;: </span><b>+33 9 74 75 36 46</b></p>
+    <div class="note-box">
+      <span class="lang-en">When calling Ameli, it can help to proceed as though you live in Paris when prompted by the automated
+      system (since all assistants are registered there regardless of location) &mdash; if you accidentally select
+      another region, just ask to be redirected to Paris. Have your address, phone number, and Secu number ready;
+      they may also ask for your IBAN or its last few digits.</span>
+      <span class="lang-fr">Lorsque vous appelez Ameli, il peut &ecirc;tre utile de proc&eacute;der comme si vous viviez &agrave; Paris
+      quand le syst&egrave;me automatique vous le demande (puisque tous les assistants y sont affili&eacute;s, peu importe leur
+      lieu de vie) &mdash; si vous s&eacute;lectionnez une autre r&eacute;gion par erreur, demandez simplement &agrave; &ecirc;tre
+      redirig&eacute;(e) vers Paris. Ayez votre adresse, num&eacute;ro de t&eacute;l&eacute;phone et num&eacute;ro de S&eacute;cu &agrave; port&eacute;e de main&nbsp;; on
+      pourra aussi vous demander votre IBAN ou ses derniers chiffres.</span>
+    </div>
+    <p><span class="lang-en">Applying for your Carte Vitale itself happens either online via your Ameli account, or via paperwork mailed
+      to you alongside your permanent Secu number. This can take up to 6 months (sometimes longer, especially for
+      the Paris region) after receiving your <i>temporary</i> number. Many assistants never receive a Carte Vitale
+      during their contract &mdash; that's normal, and doesn't stop you from being reimbursed, just means doing it
+      via paper reimbursement forms (Feuille de Soins) instead.</span>
+      <span class="lang-fr">La demande de Carte Vitale se fait soit en ligne via votre compte Ameli, soit par courrier
+      envoy&eacute; avec votre num&eacute;ro de S&eacute;cu permanent. Cela peut prendre jusqu'&agrave; 6 mois (parfois plus, surtout en
+      r&eacute;gion parisienne) apr&egrave;s r&eacute;ception de votre num&eacute;ro <i>temporaire</i>. Beaucoup d'assistants ne re&ccedil;oivent
+      jamais de Carte Vitale pendant leur contrat &mdash; c'est normal, et cela n'emp&ecirc;che pas d'&ecirc;tre rembours&eacute;, cela
+      signifie juste passer par des feuilles de soins papier &agrave; la place.</span></p>
+
+    <div class="scam-box">
+      <b><span class="lang-en">Scam warning:</span><span class="lang-fr">Attention aux arnaques&nbsp;:</span></b>
+      <span class="lang-en">a text message claiming to be from Ameli, or saying your Carte Vitale is ready, with a
+      link to click, is <b>always a scam</b>. Ameli will never contact you by text &mdash; your real paperwork
+      arrives by physical mail only.</span>
+      <span class="lang-fr">un SMS pr&eacute;tendant venir d'Ameli, ou disant que votre Carte Vitale est pr&ecirc;te, avec un
+      lien &agrave; cliquer, est <b>toujours une arnaque</b>. Ameli ne vous contactera jamais par SMS &mdash; vos
+      vrais documents arrivent uniquement par courrier postal.</span>
+    </div>
+
+    <h2 class="section-title">Feuille de Soins (<span class="lang-en">Reimbursement Paperwork</span><span class="lang-fr">Formulaire de remboursement</span>)</h2>
+    <p><span class="lang-en">Before you have a Carte Vitale, any medical visit or pharmacy purchase should come with a <i>Feuille de
+      Soins</i> &mdash; a paper form your doctor or pharmacist fills out, which you send off to be reimbursed. You
+      don't need to wait until you have a Carte Vitale to do this &mdash; as soon as you have a Secu number and a
+      French bank account, you can start sending these to your local Assurance Maladie office.</span>
+      <span class="lang-fr">Avant d'avoir une Carte Vitale, toute visite m&eacute;dicale ou achat en pharmacie doit
+      s'accompagner d'une <i>Feuille de Soins</i> &mdash; un formulaire papier rempli par votre m&eacute;decin ou
+      pharmacien, que vous envoyez pour &ecirc;tre rembours&eacute;(e). Pas besoin d'attendre la Carte Vitale pour cela
+      &mdash; d&egrave;s que vous avez un num&eacute;ro de S&eacute;cu et un compte bancaire fran&ccedil;ais, vous pouvez commencer &agrave;
+      les envoyer &agrave; votre caisse d'assurance maladie locale.</span></p>
+    <div class="step-box">
+      <p style="margin-bottom:6px;"><span class="lang-en">On the form, you'll need to fill in your Secu number, date of birth, address,
+        name, and signature &mdash; the rest is completed by your doctor. If it's for medication, keep your
+        prescription to send along with it. Mail to (all assistants, regardless of where you live):</span>
+        <span class="lang-fr">Sur le formulaire, remplissez votre num&eacute;ro de S&eacute;cu, date de naissance, adresse, nom, et
+        signature &mdash; le reste est rempli par votre m&eacute;decin. S'il s'agit de m&eacute;dicaments, gardez votre
+        ordonnance &agrave; envoyer avec. Envoyez &agrave; (tous les assistants, peu importe o&ugrave; vous vivez)&nbsp;:</span></p>
+      <p style="margin-bottom:0;"><i>Assurance Maladie de Paris<br>75948 Paris Cedex 19</i></p>
+    </div>
+    <p><span class="lang-en">Make sure you've declared a <b>m&eacute;decin traitant</b> (your chosen general doctor) as early as
+      possible &mdash; this is a simple form your GP fills out at your first visit, and without it, you won't get
+      the full reimbursement rate on future visits. Form: </span>
+      <span class="lang-fr">Assurez-vous d'avoir d&eacute;clar&eacute; un <b>m&eacute;decin traitant</b> (votre m&eacute;decin g&eacute;n&eacute;raliste
+      choisi) le plus t&ocirc;t possible &mdash; c'est un formulaire simple que votre m&eacute;decin remplit lors de votre
+      premi&egrave;re visite, et sans lui vous n'aurez pas le taux de remboursement complet lors des visites futures.
+      Formulaire&nbsp;: </span><a href="https://www.ameli.fr/fileadmin/user_upload/formulaires/S3704.pdf" target="_blank">ameli.fr</a></p>
+
+    <div class="note-box">
+      <span class="lang-en">As a rough example of how reimbursement works: a standard "secteur 1" doctor visit costs around &euro;25.
+      The S&eacute;cu typically reimburses about 70% of that, minus a small fixed deduction (currently &euro;1) &mdash;
+      so you'd be reimbursed around &euro;16.50, leaving roughly &euro;8.50 out of pocket if you don't have
+      additional mutuelle coverage. Exact amounts can change, so treat this as illustrative rather than exact.</span>
+      <span class="lang-fr">Exemple approximatif de fonctionnement du remboursement&nbsp;: une consultation "secteur 1"
+      co&ucirc;te environ 25&euro;. La S&eacute;cu rembourse g&eacute;n&eacute;ralement environ 70% de ce montant, moins une franchise fixe
+      (actuellement 1&euro;) &mdash; vous seriez donc rembours&eacute;(e) d'environ 16,50&euro;, laissant environ 8,50&euro; &agrave; votre
+      charge sans mutuelle compl&eacute;mentaire. Les montants exacts peuvent changer, consid&eacute;rez ceci comme indicatif.</span>
+    </div>
+
+    <h3 class="sub-title">Mutuelle (<span class="lang-en">Extra Health Insurance</span><span class="lang-fr">Assurance sant&eacute; compl&eacute;mentaire</span>)</h3>
+    <p><span class="lang-en">A mutuelle adds coverage on top of what the S&eacute;cu already reimburses. For a short-term stay, many
+      assistants find it's only worth the cost if you have a pre-existing condition requiring regular specialist
+      visits or ongoing medication &mdash; otherwise the monthly cost may not be worth it for a single contract
+      year. This becomes more worthwhile if you end up living in France longer term, since routine things like
+      annual dental and vision visits aren't well covered by the S&eacute;cu alone.</span>
+      <span class="lang-fr">Une mutuelle ajoute une couverture en plus de ce que la S&eacute;cu rembourse d&eacute;j&agrave;. Pour un
+      s&eacute;jour court, beaucoup d'assistants trouvent que cela ne vaut le co&ucirc;t que si vous avez une condition
+      pr&eacute;existante n&eacute;cessitant des visites r&eacute;guli&egrave;res chez un sp&eacute;cialiste ou un traitement continu &mdash; sinon
+      le co&ucirc;t mensuel peut ne pas valoir le coup pour une seule ann&eacute;e de contrat. Cela devient plus int&eacute;ressant
+      si vous finissez par vivre en France plus longtemps, car les visites dentaires et optiques annuelles ne sont
+      pas bien couvertes par la S&eacute;cu seule.</span></p>
+
+    <div class="warn-box">
+      <b><span class="lang-en">Recent policy change:</span><span class="lang-fr">Changement r&eacute;cent de politique&nbsp;:</span></b>
+      <span class="lang-en">as of May 1, 2026, all Education Nationale employees are expected to be
+      enrolled in the MGEN mutuelle unless exempt. Language assistants are generally understood to be exempt,
+      since assistants aren't "titulaires" (permanent civil servants) &mdash; but you may still be automatically
+      enrolled by mistake. If you don't want this (paid) coverage, you can request an exemption ("demander une
+      dispense"). Since this is a new rule, confirm directly with MGEN (09 72 72 16 17) and your rectorat rather
+      than relying on this page, as the details may still be settling.</span>
+      <span class="lang-fr">depuis le 1er mai 2026, tous les employ&eacute;s de l'Education Nationale doivent en principe
+      &ecirc;tre inscrits &agrave; la mutuelle MGEN, sauf exemption. Les assistants de langue sont g&eacute;n&eacute;ralement consid&eacute;r&eacute;s
+      exempt&eacute;s, n'&eacute;tant pas "titulaires" &mdash; mais vous pourriez tout de m&ecirc;me &ecirc;tre inscrit(e) automatiquement par
+      erreur. Si vous ne voulez pas de cette couverture (payante), vous pouvez demander une dispense. Cette r&egrave;gle
+      &eacute;tant r&eacute;cente, confirmez directement aupr&egrave;s de la MGEN (09 72 72 16 17) et de votre rectorat plut&ocirc;t que
+      de vous fier &agrave; cette page, les d&eacute;tails pouvant encore &eacute;voluer.</span>
+    </div>
+
+    <h2 class="section-title">OFII (<span class="lang-en">Medical Appointment</span><span class="lang-fr">Rendez-vous m&eacute;dical</span>)</h2>
+    <p><span class="lang-en">After validating your visa, you may be summoned for a medical appointment with OFII (the French immigration
+      office) &mdash; though many assistants are never called in for one at all, which is completely normal and
+      nothing to worry about.</span>
+      <span class="lang-fr">Apr&egrave;s validation de votre visa, vous pourriez &ecirc;tre convoqu&eacute;(e) &agrave; un rendez-vous
+      m&eacute;dical avec l'OFII (l'office fran&ccedil;ais de l'immigration) &mdash; bien que beaucoup d'assistants ne soient
+      jamais convoqu&eacute;s, ce qui est tout &agrave; fait normal et ne doit pas inqui&eacute;ter.</span></p>
+    <div class="step-box">
+      <p style="margin-bottom:6px;"><span class="lang-en">If you are summoned, the general process typically includes:</span><span class="lang-fr">Si vous &ecirc;tes convoqu&eacute;(e), le processus g&eacute;n&eacute;ral comprend g&eacute;n&eacute;ralement&nbsp;:</span></p>
+      <ul style="margin-bottom:0;">
+        <li><span class="lang-en">Checking in with your passport and summons at the security desk</span><span class="lang-fr">Enregistrement avec votre passeport et convocation &agrave; l'accueil s&eacute;curit&eacute;</span></li>
+        <li><span class="lang-en">A basic vision check, height and weight measurement (you can ask staff not to state your weight aloud
+          if you'd prefer not to hear it)</span>
+          <span class="lang-fr">Un test de vue basique, mesure de taille et poids (vous pouvez demander au personnel
+          de ne pas annoncer votre poids &agrave; voix haute si vous pr&eacute;f&eacute;rez ne pas l'entendre)</span></li>
+        <li><span class="lang-en">A chest X-ray in a private area (wear something easy to remove for this)</span><span class="lang-fr">Une radio pulmonaire dans un espace priv&eacute; (portez quelque chose de facile &agrave; retirer)</span></li>
+        <li><span class="lang-en">A short consultation with a doctor, who reviews your vaccination records and may discuss general
+          health topics like blood pressure &mdash; you can ask to skip topics you're not comfortable discussing,
+          for example by mentioning you're already following up with a doctor at home</span>
+          <span class="lang-fr">Une courte consultation avec un m&eacute;decin, qui v&eacute;rifie vos vaccins et peut aborder des
+          sujets de sant&eacute; g&eacute;n&eacute;raux comme la tension art&eacute;rielle &mdash; vous pouvez demander &agrave; passer sur des
+          sujets qui vous mettent mal &agrave; l'aise, par exemple en mentionnant que vous suivez d&eacute;j&agrave; un m&eacute;decin
+          chez vous</span></li>
+        <li><span class="lang-en">You'll leave with two copies of a document confirming your appointment &mdash; make sure both are
+          stamped before you go, one is for the prefecture and one is for your own records</span>
+          <span class="lang-fr">Vous repartirez avec deux copies d'un document confirmant votre rendez-vous &mdash;
+          assurez-vous qu'elles soient tamponn&eacute;es avant de partir, une pour la pr&eacute;fecture et une pour vos
+          propres archives</span></li>
+      </ul>
+    </div>
+    <p><span class="lang-en">You may receive an email from OFII requesting documents and scheduling this appointment &mdash; it can look
+      suspicious, but is generally legitimate. If in doubt, check the sender's email address carefully, or contact
+      OFII directly to confirm: </span>
+      <span class="lang-fr">Vous pourriez recevoir un e-mail de l'OFII demandant des documents et fixant ce
+      rendez-vous &mdash; il peut sembler suspect, mais est g&eacute;n&eacute;ralement l&eacute;gitime. En cas de doute, v&eacute;rifiez
+      soigneusement l'adresse de l'exp&eacute;diteur, ou contactez directement l'OFII pour confirmer&nbsp;: </span>
+      <a href="mailto:paris@ofii.fr">paris@ofii.fr</a>, <span class="lang-en">helpline</span><span class="lang-fr">ligne d'assistance</span> 01 85 56 15 55.</p>
+
+    <h2 class="section-title"><span class="lang-en">Chronic Conditions (ALD)</span><span class="lang-fr">Affections de longue dur&eacute;e (ALD)</span></h2>
+    <p><span class="lang-en">Certain long-term/chronic conditions ("affection de longue dur&eacute;e," or ALD) qualify for 100%
+      reimbursement from the S&eacute;cu. To access this, you'll need your Secu number, then declare a
+      m&eacute;decin traitant who can apply for ALD benefits on your behalf (this is faster when done online by
+      your doctor rather than by mailed paper form). Approval isn't automatic &mdash; Assurance Maladie reviews
+      each request. If approved, download your "attestation des droits" from your Ameli account, print it, and
+      present it at appointments until your Carte Vitale arrives; you may need to remind staff you're covered at
+      100% for this condition. Once you do get your Carte Vitale, keep it updated regularly at a pharmacy or
+      medical office, or your ALD coverage may stop showing up correctly.</span>
+      <span class="lang-fr">Certaines conditions de longue dur&eacute;e (ALD) donnent droit &agrave; un remboursement &agrave; 100% par
+      la S&eacute;cu. Pour y acc&eacute;der, il vous faut votre num&eacute;ro de S&eacute;cu, puis d&eacute;clarer un m&eacute;decin traitant qui pourra
+      demander les droits ALD en votre nom (plus rapide en ligne par votre m&eacute;decin que par formulaire papier).
+      L'approbation n'est pas automatique &mdash; l'Assurance Maladie examine chaque demande. Si accept&eacute;e,
+      t&eacute;l&eacute;chargez votre "attestation des droits" depuis votre compte Ameli, imprimez-la, et pr&eacute;sentez-la aux
+      rendez-vous jusqu'&agrave; r&eacute;ception de votre Carte Vitale&nbsp;; vous devrez peut-&ecirc;tre rappeler au personnel que
+      vous &ecirc;tes couvert(e) &agrave; 100% pour cette condition. Une fois votre Carte Vitale re&ccedil;ue, mettez-la r&eacute;guli&egrave;rement
+      &agrave; jour en pharmacie ou cabinet m&eacute;dical, sinon vos droits ALD risquent de ne plus appara&icirc;tre
+      correctement.</span></p>
+    <p><span class="lang-en">List of qualifying conditions: </span><span class="lang-fr">Liste des conditions concern&eacute;es&nbsp;: </span><a href="https://www.service-public.fr/particuliers/vosdroits/F34068" target="_blank">service-public.fr</a></p>
+
+    <h2 class="section-title"><span class="lang-en">General Medical Tips</span><span class="lang-fr">Conseils m&eacute;dicaux g&eacute;n&eacute;raux</span></h2>
+    <ul>
+      <li><b>Doctolib</b> <span class="lang-en">is the main appointment-booking site/app used for everything from routine checkups to
+        specialist visits &mdash; you'll need a French phone number to create an account, so it's worth setting
+        up soon after you get one</span>
+        <span class="lang-fr">est le site/appli principal de prise de rendez-vous, utilis&eacute; pour tout, des
+        contr&ocirc;les de routine aux visites de sp&eacute;cialistes &mdash; il vous faut un num&eacute;ro fran&ccedil;ais pour cr&eacute;er un
+        compte, donc mieux vaut le faire d&egrave;s que vous en avez un</span></li>
+      <li><span class="lang-en">Unlike some countries, cancelling a Doctolib appointment last-minute doesn't come with a penalty fee</span><span class="lang-fr">Contrairement &agrave; certains pays, annuler un rendez-vous Doctolib &agrave; la derni&egrave;re minute n'entra&icirc;ne pas de p&eacute;nalit&eacute;</span></li>
+      <li><span class="lang-en">If you have an existing prescription from home, bring it with you (plus a letter from your doctor if
+        possible) &mdash; a French doctor can then issue an equivalent prescription, though the exact medication
+        available may differ from what you're used to</span>
+        <span class="lang-fr">Si vous avez une ordonnance de chez vous, apportez-la (avec une lettre de votre
+        m&eacute;decin si possible) &mdash; un m&eacute;decin fran&ccedil;ais pourra alors &eacute;mettre une ordonnance &eacute;quivalente, bien
+        que le m&eacute;dicament exact disponible puisse diff&eacute;rer de celui que vous connaissez</span></li>
+      <li><span class="lang-en">Specialist appointments can take a few weeks to book, so don't leave anything urgent until the last
+        minute</span>
+        <span class="lang-fr">Les rendez-vous chez les sp&eacute;cialistes peuvent prendre quelques semaines &agrave; obtenir, ne
+        laissez donc rien d'urgent &agrave; la derni&egrave;re minute</span></li>
+      <li><span class="lang-en">Dress in layers and invest in a warm jacket, gloves, socks, and suitable shoes for colder months
+        &mdash; and remember to stay hydrated even when it's cold, since it's easy to forget</span>
+        <span class="lang-fr">Habillez-vous en couches et investissez dans une veste chaude, des gants, des
+        chaussettes et des chaussures adapt&eacute;es pour les mois froids &mdash; et pensez &agrave; rester hydrat&eacute;(e)
+        m&ecirc;me par temps froid, c'est facile &agrave; oublier</span></li>
+      <li><span class="lang-en">Tap water is generally safe to drink in France, including bathroom taps, unless a sign indicates
+        otherwise &mdash; bottled water is also cheap and widely available if you prefer it</span>
+        <span class="lang-fr">L'eau du robinet est g&eacute;n&eacute;ralement potable en France, y compris dans la
+        salle de bain, sauf indication contraire &mdash; l'eau en bouteille est aussi bon march&eacute; et largement
+        disponible si vous pr&eacute;f&eacute;rez</span></li>
+    </ul>
+
+    <div class="step-box">
+      <p style="margin-bottom:8px;"><b><span class="lang-en">Emergency Numbers (free, from any phone)</span><span class="lang-fr">Num&eacute;ros d'urgence (gratuits, depuis n'importe quel t&eacute;l&eacute;phone)</span></b></p>
+      <ul style="margin-bottom:0;">
+        <li><b>112</b> &mdash; <span class="lang-en">EU-wide general emergency number</span><span class="lang-fr">Num&eacute;ro d'urgence g&eacute;n&eacute;ral europ&eacute;en</span></li>
+        <li><b>15</b> &mdash; SAMU (<span class="lang-en">medical emergencies</span><span class="lang-fr">urgences m&eacute;dicales</span>)</li>
+        <li><b>17</b> &mdash; <span class="lang-en">Police</span><span class="lang-fr">Police</span></li>
+        <li><b>18</b> &mdash; <span class="lang-en">Fire brigade / rescue (Pompiers)</span><span class="lang-fr">Pompiers</span></li>
+        <li><b>114</b> &mdash; <span class="lang-en">Emergency SMS line for the deaf and hard of hearing</span><span class="lang-fr">Ligne SMS d'urgence pour les sourds et malentendants</span></li>
+      </ul>
+    </div>
+
+    <div class="note-box">
+      <b><span class="lang-en">Need medication outside normal pharmacy hours?</span><span class="lang-fr">Besoin de m&eacute;dicaments en dehors des heures d'ouverture normales&nbsp;?</span></b>
+      <span class="lang-en">France has an on-duty pharmacy system ("pharmacie de garde") &mdash; find the nearest one currently open via</span>
+      <span class="lang-fr">La France a un syst&egrave;me de pharmacie de garde &mdash; trouvez la plus proche actuellement ouverte via</span>
+      <a href="https://3237.fr" target="_blank">3237.fr</a> <span class="lang-en">or by calling </span><span class="lang-fr">ou en appelant le </span><b>3237</b>.
+    </div>
+
+    <div class="note-box">
+      <b><span class="lang-en">Reproductive &amp; sexual health:</span><span class="lang-fr">Sant&eacute; reproductive et sexuelle&nbsp;:</span></b>
+      <span class="lang-en">France provides accessible reproductive healthcare services,
+      including contraception and abortion care, through the standard healthcare system. If you need information
+      on accessing these services as a resident, your m&eacute;decin traitant or a local family planning centre
+      (centre de planification) is the right place to start, and Ameli's helpline can point you toward local
+      services as well.</span>
+      <span class="lang-fr">La France offre un acc&egrave;s aux soins reproductifs, y compris la contraception et
+      l'avortement, via le syst&egrave;me de sant&eacute; classique. Pour des informations sur l'acc&egrave;s &agrave; ces services en
+      tant que r&eacute;sident(e), votre m&eacute;decin traitant ou un centre de planification local est le bon point de
+      d&eacute;part, et la ligne d'assistance Ameli peut aussi vous orienter vers des services locaux.</span>
+    </div>
+
+    <p style="font-size:13.5px; color:var(--ink-soft);"><i><span class="lang-en">Healthcare procedures, reimbursement rates, and insurance rules can change &mdash; this page reflects common recent experience, not guaranteed current policy. Confirm specifics with Ameli or a healthcare professional.</span><span class="lang-fr">Les proc&eacute;dures de sant&eacute;, taux de remboursement et r&egrave;gles d'assurance peuvent changer &mdash; cette page refl&egrave;te l'exp&eacute;rience courante r&eacute;cente, pas une politique garantie actuelle. Confirmez les d&eacute;tails aupr&egrave;s d'Ameli ou d'un professionnel de sant&eacute;.</span></i></p>
+  </div>
+
+  
+{% endblock %}

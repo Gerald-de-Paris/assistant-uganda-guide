@@ -1,0 +1,291 @@
+---
+permalink: housing.html
+title: "Housing | Assistant Uganda"
+description: "Trouver un logement, constituer un dossier, éviter les arnaques et comprendre le bail. Finding housing in France."
+ogTitle: "Logement | Assistant Uganda"
+ogDescription: "Trouver un logement, constituer un dossier, éviter les arnaques et comprendre le bail. Finding housing in France."
+canon: "/housing.html"
+afterLang: ""
+langExtra: ""
+pageLocked: false
+---
+{% extends "base.njk" %}
+{% block css %}
+  :root {
+    --blue: #1B3A6B; --red: #B23A2E; --gold: #D9A441;
+    --cream: #F7F4EC; --ink: #232220; --ink-soft: #5A5850;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    background: var(--cream); color: var(--ink); line-height: 1.65;
+    animation: fadeIn 0.5s ease;
+    user-select: none; -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none;
+  }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; color: var(--blue); font-weight: 600; letter-spacing: -0.3px; }
+  a { color: var(--blue); text-decoration: underline; }
+  nav a { text-decoration: none; }
+
+  .ribbon { height: 6px; display: flex; }
+  .ribbon div { flex: 1; }
+  .ribbon .b1 { background: var(--blue); } .ribbon .b2 { background: var(--gold); } .ribbon .b3 { background: var(--red); }
+
+  nav { background: var(--blue); padding: 14px 40px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; font-family: 'Inter', sans-serif; }
+  nav a { color: var(--cream); font-size: 13.5px; opacity: 0.85; letter-spacing: 0.2px; transition: opacity 0.15s ease; }
+  nav a:hover { opacity: 1; text-decoration: underline; }
+
+  .content-wrap { max-width: 800px; margin: 0 auto; padding: 50px 40px 70px; }
+  .eyebrow { color: var(--red); font-size: 12.5px; letter-spacing: 2px; text-transform: uppercase; font-weight: 600; margin-bottom: 10px; font-family: 'Inter', sans-serif; }
+  h1.page-title { font-size: 32px; margin-bottom: 10px; }
+  p.lead { font-size: 15.5px; color: var(--ink-soft); margin-bottom: 20px; }
+  h2.section-title { font-size: 21px; margin-top: 38px; margin-bottom: 12px; border-bottom: 2px solid var(--gold); padding-bottom: 6px; }
+  h3.sub-title { font-size: 16.5px; margin-top: 20px; margin-bottom: 8px; color: var(--red); }
+  p { margin-bottom: 14px; font-size: 15.5px; }
+  ul, ol { margin: 0 0 14px 20px; font-size: 15px; }
+  li { margin-bottom: 6px; }
+
+  .note-box { background: white; border-left: 4px solid var(--red); padding: 14px 18px; margin: 18px 0; font-size: 14.5px; border-radius: 4px; }
+  .warn-box { background: #FBEDEA; border: 1px solid var(--red); padding: 14px 18px; margin: 18px 0; font-size: 14px; border-radius: 6px; }
+  .step-box { background: white; border: 1px solid #e7e2d3; border-radius: 8px; padding: 18px 20px; margin: 14px 0; }
+  .scam-box {
+    background: #B23A2E; color: white; padding: 18px 22px; margin: 20px 0; border-radius: 8px; font-size: 15px;
+  }
+  .scam-box b { color: var(--gold); }
+
+  .option-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 14px 0 20px; }
+  .option-card { background: white; border: 1px solid #e7e2d3; border-radius: 8px; padding: 16px 18px; }
+  .option-card h3 { font-size: 15.5px; margin-bottom: 6px; color: var(--blue); }
+  .option-card p { font-size: 13.5px; margin-bottom: 0; }
+
+  .site-list { columns: 2; column-gap: 24px; font-size: 13.5px; margin: 10px 0 20px; }
+  .site-list li { list-style: none; margin-bottom: 6px; break-inside: avoid; }
+
+  footer { background: var(--blue); color: var(--cream); text-align: center; padding: 24px 20px; font-size: 12.5px; opacity: 0.9; }
+
+  .lang-toggle-btn {
+    background: transparent; border: 1.5px solid var(--cream); color: var(--cream);
+    padding: 5px 14px; border-radius: 20px; font-size: 12.5px; font-weight: 600; cursor: pointer; margin-left: auto;
+    font-family: 'Inter', sans-serif; transition: background 0.15s ease;
+  }
+  .lang-toggle-btn:hover { background: rgba(255,255,255,0.15); }
+  body.lang-fr .lang-en { display: none; }
+  body:not(.lang-fr) .lang-fr { display: none; }
+
+  @media (max-width: 600px) {
+    nav { padding: 12px 20px; gap: 14px; }
+    .content-wrap { padding: 30px 20px 50px; }
+    .site-list { columns: 1; }
+  }
+
+  /* ---------- SITE LOCK / "COMING SOON" OVERLAY ---------- */
+  body.site-locked > *:not(.site-lock-overlay) {
+    filter: blur(10px);
+    pointer-events: none;
+    user-select: none;
+  }
+  .site-lock-overlay {
+    position: fixed; inset: 0; z-index: 9999;
+    background: rgba(247,244,236,0.85);
+    display: flex; align-items: center; justify-content: center;
+    padding: 30px; text-align: center;
+  }
+  .site-lock-overlay .box {
+    max-width: 440px; background: white; border: 1px solid #e7e2d3; border-radius: 12px;
+    padding: 40px 32px; box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+  }
+  .site-lock-overlay h2 { margin-bottom: 10px; font-size: 22px; }
+  .site-lock-overlay p { color: var(--ink-soft); font-size: 14.5px; margin-bottom: 0; }
+{% endblock %}
+
+{% block content %}
+  <div class="content-wrap">
+    <p class="eyebrow"><span class="lang-en">Practical Life</span><span class="lang-fr">Vie pratique</span></p>
+    <h1 class="page-title"><span class="lang-en">Finding Housing</span><span class="lang-fr">Trouver un logement</span></h1>
+    <p class="lead"><span class="lang-en">Housing searches vary a lot by region and luck &mdash; this is general guidance and community
+      experience, not a guarantee of how easy or hard yours will be.</span>
+      <span class="lang-fr">La recherche de logement varie beaucoup selon la r&eacute;gion et la chance &mdash; ceci est un guide
+      g&eacute;n&eacute;ral bas&eacute; sur l'exp&eacute;rience de la communaut&eacute;, pas une garantie de facilit&eacute; ou de difficult&eacute;.</span></p>
+
+    <h2 class="section-title"><span class="lang-en">Where People Search</span><span class="lang-fr">O&ugrave; chercher</span></h2>
+    <p><span class="lang-en">Common places assistants look for housing include Leboncoin, SeLoger, and Facebook (with caution &mdash;
+      see the scam warnings below). Useful Facebook groups often include local Erasmus groups (student housing
+      turns over often there), "Expats in [city]" groups, or city-specific groups for international residents.</span>
+      <span class="lang-fr">Les assistants cherchent souvent sur Leboncoin, SeLoger, et Facebook (avec prudence &mdash; voir
+      les avertissements sur les arnaques ci-dessous). Les groupes Facebook utiles incluent souvent les groupes
+      Erasmus locaux (le logement &eacute;tudiant y tourne souvent), les groupes "Expats &agrave; [ville]", ou des groupes
+      sp&eacute;cifiques &agrave; chaque ville pour les r&eacute;sidents internationaux.</span></p>
+
+    <h2 class="section-title"><span class="lang-en">Building Your Dossier</span><span class="lang-fr">Constituer votre dossier</span></h2>
+    <p><span class="lang-en">Have your rental dossier ready before visiting apartments &mdash; in bigger cities, good places can be
+      snapped up within hours. A typical dossier includes:</span>
+      <span class="lang-fr">Ayez votre dossier de location pr&ecirc;t avant de visiter des appartements &mdash; dans les grandes
+      villes, les bons logements partent en quelques heures. Un dossier typique comprend&nbsp;:</span></p>
+    <div class="step-box">
+      <ul style="margin-bottom:0;">
+        <li><span class="lang-en">A copy of your passport and visa</span><span class="lang-fr">Une copie de votre passeport et visa</span></li>
+        <li><span class="lang-en">A copy of your work contract</span><span class="lang-fr">Une copie de votre contrat de travail</span></li>
+        <li><span class="lang-en">Your RIB</span><span class="lang-fr">Votre RIB</span></li>
+        <li><span class="lang-en">If already in France: your last three payslips, a justificatif de domicile (electricity/internet
+          bill), and your last tax declaration</span>
+          <span class="lang-fr">Si vous &ecirc;tes d&eacute;j&agrave; en France&nbsp;: vos trois derni&egrave;res fiches de paie, un justificatif de
+          domicile (facture d'&eacute;lectricit&eacute;/internet), et votre derni&egrave;re d&eacute;claration d'imp&ocirc;ts</span></li>
+        <li><span class="lang-en">Guarantor information (see Visale below, or your guarantor's last tax declaration, ID copy, and work
+          contract if not using Visale)</span>
+          <span class="lang-fr">Informations sur votre garant (voir Visale ci-dessous, ou la derni&egrave;re d&eacute;claration
+          d'imp&ocirc;ts de votre garant, sa pi&egrave;ce d'identit&eacute;, et son contrat de travail si vous n'utilisez pas Visale)</span></li>
+      </ul>
+    </div>
+
+    <div class="scam-box">
+      <b><span class="lang-en">Never pay anything before signing a lease.</span><span class="lang-fr">Ne payez jamais rien avant de signer un bail.</span></b>
+      <span class="lang-en">It is illegal in France for a landlord to request payment
+      before the contract (bail) is signed. Anyone asking for money for any reason beforehand &mdash; including
+      "to reserve" the apartment &mdash; is running a scam. If a price seems too good to be true, or someone tells
+      you a story about why they can't show the apartment in person, treat it as a red flag and walk away.</span>
+      <span class="lang-fr">Il est illégal en France pour un propriétaire de demander un paiement avant la signature
+      du bail. Toute personne demandant de l'argent pour quelque raison que ce soit avant &mdash; y compris "pour
+      r&eacute;server" l'appartement &mdash; est en train de vous arnaquer. Si un prix semble trop beau pour &ecirc;tre vrai, ou si
+      quelqu'un vous raconte une histoire expliquant pourquoi il ne peut pas montrer l'appartement en personne,
+      consid&eacute;rez cela comme un signal d'alarme et partez.</span>
+    </div>
+
+    <h2 class="section-title"><span class="lang-en">Renters Insurance</span><span class="lang-fr">Assurance habitation</span></h2>
+    <p><span class="lang-en">Renters insurance (assurance habitation) is <b>legally required</b> in France, unlike in some countries
+      where it's optional. You'll typically need a signed lease already in place before you can take out a
+      policy, so this isn't something you can arrange ahead of time.</span>
+      <span class="lang-fr">L'assurance habitation est <b>obligatoire</b> en France, contrairement &agrave; d'autres pays o&ugrave;
+      elle est facultative. Vous aurez g&eacute;n&eacute;ralement besoin d'un bail sign&eacute; avant de pouvoir souscrire une
+      police, donc ce n'est pas quelque chose &agrave; organiser &agrave; l'avance.</span></p>
+    <div class="option-grid">
+      <div class="option-card">
+        <h3><span class="lang-en">Options assistants commonly use</span><span class="lang-fr">Options couramment utilis&eacute;es</span></h3>
+        <p><span class="lang-en">Some providers require a French bank account (RIB) to sign up; others accept a foreign card instead.
+          Compare a couple of options and check which requirement fits your situation before committing to one.</span>
+          <span class="lang-fr">Certains assureurs exigent un compte bancaire fran&ccedil;ais (RIB) pour s'inscrire&nbsp;; d'autres
+          acceptent une carte &eacute;trang&egrave;re. Comparez quelques options et v&eacute;rifiez laquelle correspond &agrave; votre
+          situation avant de vous engager.</span></p>
+      </div>
+      <div class="option-card">
+        <h3><span class="lang-en">What to check</span><span class="lang-fr">Points &agrave; v&eacute;rifier</span></h3>
+        <p><span class="lang-en">Confirm whether payment requires a French RIB, whether there's a mobile app for managing your policy,
+          and how straightforward claims have been for others &mdash; prices are typically in the &euro;8&ndash;12/month range but change over time.</span>
+          <span class="lang-fr">V&eacute;rifiez si le paiement n&eacute;cessite un RIB fran&ccedil;ais, s'il existe une application mobile
+          pour g&eacute;rer votre contrat, et la facilit&eacute; des d&eacute;marches en cas de sinistre pour d'autres &mdash; les prix sont
+          g&eacute;n&eacute;ralement entre 8 et 12&euro;/mois mais &eacute;voluent avec le temps.</span></p>
+      </div>
+    </div>
+
+    <h2 class="section-title"><span class="lang-en">Before You Move In</span><span class="lang-fr">Avant d'emm&eacute;nager</span></h2>
+    <ul>
+      <li><span class="lang-en">Confirm exactly what's included in the rent (water, electricity, gas) &mdash; don't assume</span><span class="lang-fr">V&eacute;rifiez pr&eacute;cis&eacute;ment ce qui est inclus dans le loyer (eau, &eacute;lectricit&eacute;, gaz) &mdash; ne pr&eacute;sumez de rien</span></li>
+      <li><span class="lang-en">Do a proper "&eacute;tat des lieux" (inventory) with your landlord, noting the condition of appliances,
+        windows, and fittings. Take photos of everything on move-in day and keep them somewhere safe &mdash; some
+        landlords won't provide an official inventory document, so having your own record protects you</span>
+        <span class="lang-fr">Faites un &eacute;tat des lieux complet avec votre propri&eacute;taire, en notant l'&eacute;tat des
+        appareils, fen&ecirc;tres et &eacute;quipements. Prenez des photos de tout le jour de votre emm&eacute;nagement et
+        conservez-les en lieu s&ucirc;r &mdash; certains propri&eacute;taires ne fourniront pas de document officiel, donc avoir
+        votre propre preuve vous prot&egrave;ge</span></li>
+      <li><span class="lang-en">Most landlords require a French bank account before signing a lease &mdash; prioritize opening one
+        early, ideally with your Prof R&eacute;f&eacute;rent or a French-speaking friend along to help</span>
+        <span class="lang-fr">La plupart des propri&eacute;taires exigent un compte bancaire fran&ccedil;ais avant de signer un bail
+        &mdash; priorisez son ouverture t&ocirc;t, id&eacute;alement accompagn&eacute;(e) de votre Prof R&eacute;f&eacute;rent ou d'un ami
+        francophone</span></li>
+    </ul>
+
+    <h2 class="section-title"><span class="lang-en">Breaking Your Lease</span><span class="lang-fr">R&eacute;silier votre bail</span></h2>
+    <p><span class="lang-en">If you need to end your lease early, you must give written notice (email is usually fine): <b>one month</b>
+      for a furnished apartment, or <b>three months</b> for unfurnished &mdash; though exact terms can vary by
+      city, so read your lease fully. A tool to help draft the required notice letter:</span>
+      <span class="lang-fr">Si vous devez r&eacute;silier votre bail t&ocirc;t, vous devez donner un pr&eacute;avis &eacute;crit (un e-mail suffit
+      g&eacute;n&eacute;ralement)&nbsp;: <b>un mois</b> pour un logement meubl&eacute;, ou <b>trois mois</b> pour un logement non meubl&eacute;
+      &mdash; bien que les termes exacts varient selon la ville, lisez donc bien votre bail. Un outil pour r&eacute;diger
+      la lettre de pr&eacute;avis&nbsp;:</span>
+      <a href="https://www.service-public.fr/simulateur/calcul/CongeLogement" target="_blank">service-public.fr</a></p>
+
+    <h2 class="section-title"><span class="lang-en">Guarantor (Visale)</span><span class="lang-fr">Garant (Visale)</span></h2>
+    <p><b>Visale</b> <span class="lang-en">is a free French government guarantor scheme &mdash; if you're unable to pay rent, the
+      government guarantees the landlord will still be paid (you'd still face eviction/legal consequences for
+      non-payment yourself; it protects the landlord, not you from your obligations). It's generally only
+      available to those <b>under 28</b>; other guarantor services exist for those over that age, usually at a
+      cost.</span>
+      <span class="lang-fr">est un dispositif de garantie locative gratuit du gouvernement fran&ccedil;ais &mdash; si vous ne
+      pouvez pas payer votre loyer, l'&Eacute;tat garantit que le propri&eacute;taire sera quand m&ecirc;me pay&eacute; (vous risquez
+      quand m&ecirc;me l'expulsion/des cons&eacute;quences juridiques en cas de non-paiement&nbsp;; cela prot&egrave;ge le propri&eacute;taire,
+      pas vous de vos obligations). G&eacute;n&eacute;ralement r&eacute;serv&eacute; aux <b>moins de 28 ans</b>&nbsp;; d'autres services de
+      garantie existent pour les plus &acirc;g&eacute;s, g&eacute;n&eacute;ralement payants.</span></p>
+    <div class="note-box">
+      <span class="lang-en">Doing the Visale paperwork on a computer with browser translation turned on can help if your French isn't
+      strong. Once approved, you'll get a document with a date &mdash; this is the deadline to <b>sign a lease</b>
+      for Visale to apply, not an expiry of the guarantee itself. Note that Visale usually only covers up to half
+      your income/rent, depending on your situation &mdash; confirm with your landlord whether that's acceptable
+      to them.</span>
+      <span class="lang-fr">Faire les d&eacute;marches Visale sur ordinateur avec la traduction du navigateur activ&eacute;e peut
+      aider si votre fran&ccedil;ais n'est pas solide. Une fois approuv&eacute;(e), vous recevrez un document avec une date
+      &mdash; c'est la date limite pour <b>signer un bail</b> pour que Visale s'applique, pas l'expiration de la
+      garantie elle-m&ecirc;me. Notez que Visale ne couvre g&eacute;n&eacute;ralement que jusqu'&agrave; la moiti&eacute; de vos
+      revenus/loyer, selon votre situation &mdash; confirmez avec votre propri&eacute;taire si cela lui convient.</span>
+    </div>
+    <p><span class="lang-en">Other guarantor platforms exist (sometimes at a cost for those over the Visale age limit) &mdash; compare
+      options if Visale doesn't fit your situation.</span>
+      <span class="lang-fr">D'autres plateformes de garantie existent (parfois payantes pour ceux au-dessus de l'&acirc;ge
+      limite de Visale) &mdash; comparez les options si Visale ne convient pas &agrave; votre situation.</span></p>
+
+    <h2 class="section-title"><span class="lang-en">Student &amp; Youth Housing Resources</span><span class="lang-fr">Ressources de logement &eacute;tudiant et jeunes</span></h2>
+    <p><span class="lang-en">Many of the following are aimed primarily at students, but are often still worth checking as an assistant.
+      None of these platforms vet listings for scams &mdash; that responsibility is always yours:</span>
+      <span class="lang-fr">Beaucoup des sites suivants s'adressent principalement aux &eacute;tudiants, mais restent souvent
+      utiles pour un assistant. Aucune de ces plateformes ne v&eacute;rifie les annonces contre les arnaques &mdash; cette
+      responsabilit&eacute; vous incombe toujours&nbsp;:</span></p>
+    <ul class="site-list">
+      <li>Leboncoin</li>
+      <li>SeLoger</li>
+      <li>La Carte des Colocs (<span class="lang-en">for roommate housing</span><span class="lang-fr">pour la colocation</span>)</li>
+      <li>CROUS (<span class="lang-en">student housing &mdash; worth checking if your school reserves rooms for assistants</span><span class="lang-fr">logement &eacute;tudiant &mdash; v&eacute;rifiez si votre &eacute;cole r&eacute;serve des chambres aux assistants</span>)</li>
+      <li>Lokaviz</li>
+      <li>Studapart</li>
+      <li>Immojeune</li>
+      <li>Appartager (<span class="lang-en">roommate listings</span><span class="lang-fr">annonces de colocation</span>)</li>
+      <li>PAP (<span class="lang-en">particulier &agrave; particulier, no agency fees</span><span class="lang-fr">particulier &agrave; particulier, sans frais d'agence</span>)</li>
+      <li>ANIL / <span class="lang-en">your local ADIL (for free, official housing-rights advice by region)</span><span class="lang-fr">votre ADIL local (conseils officiels gratuits sur le droit du logement, par r&eacute;gion)</span></li>
+    </ul>
+    <p><span class="lang-en">ANIL/ADIL in particular is worth knowing about: it's a free, official service that answers housing-law
+      questions by email or phone, citing the actual legal codes that apply to your situation.</span>
+      <span class="lang-fr">L'ANIL/ADIL m&eacute;rite particuli&egrave;rement d'&ecirc;tre connu&nbsp;: c'est un service officiel gratuit qui
+      r&eacute;pond aux questions de droit du logement par e-mail ou t&eacute;l&eacute;phone, en citant les textes de loi applicables
+      &agrave; votre situation.</span>
+      <a href="https://www.anil.org/lanil-et-les-adil/votre-adil/" target="_blank"><span class="lang-en">Find your local ADIL here</span><span class="lang-fr">Trouvez votre ADIL local ici</span></a>.</p>
+
+    <h2 class="section-title"><span class="lang-en">General Advice</span><span class="lang-fr">Conseils g&eacute;n&eacute;raux</span></h2>
+    <ul>
+      <li><span class="lang-en">It's normal not to have housing sorted before you arrive &mdash; many assistants book a short Airbnb or
+        hotel stay to give themselves time to search in person</span>
+        <span class="lang-fr">Il est normal de ne pas avoir de logement avant d'arriver &mdash; beaucoup d'assistants
+        r&eacute;servent un court s&eacute;jour Airbnb ou h&ocirc;tel pour avoir le temps de chercher sur place</span></li>
+      <li><span class="lang-en">Don't commit to an apartment before knowing your exact placement &mdash; some regions are large, and
+        your school may not be in the main city</span>
+        <span class="lang-fr">Ne vous engagez pas pour un appartement avant de conna&icirc;tre votre affectation exacte &mdash;
+        certaines r&eacute;gions sont vastes, et votre &eacute;cole peut ne pas &ecirc;tre dans la ville principale</span></li>
+      <li><span class="lang-en">Ask your school if they offer any housing option &mdash; you're not obliged to take it, but worth knowing about</span><span class="lang-fr">Demandez &agrave; votre &eacute;cole si elle propose une option de logement &mdash; vous n'&ecirc;tes pas oblig&eacute;(e) de l'accepter, mais c'est bon &agrave; savoir</span></li>
+      <li><span class="lang-en">"Particulier" means renting directly from an owner (no fees); "agence" means an agency is involved (fees apply)</span><span class="lang-fr">"Particulier" signifie louer directement aupr&egrave;s du propri&eacute;taire (sans frais)&nbsp;; "agence" signifie qu'une agence est impliqu&eacute;e (des frais s'appliquent)</span></li>
+      <li><span class="lang-en">Listings marked "CC" (charges comprises) rarely include everything &mdash; ask specifically what's covered</span><span class="lang-fr">Les annonces marqu&eacute;es "CC" (charges comprises) incluent rarement tout &mdash; demandez pr&eacute;cis&eacute;ment ce qui est couvert</span></li>
+      <li><span class="lang-en">Consider the cost of furnishing a place if it isn't listed as "meubl&eacute;" (furnished)</span><span class="lang-fr">Pensez au co&ucirc;t de l'ameublement si le logement n'est pas indiqu&eacute; "meubl&eacute;"</span></li>
+      <li><span class="lang-en">Be patient, but proactive &mdash; respond quickly to new listings, since good ones move fast</span><span class="lang-fr">Soyez patient(e), mais proactif(ve) &mdash; r&eacute;pondez vite aux nouvelles annonces, les bonnes partent vite</span></li>
+    </ul>
+
+    <div class="note-box">
+      <span class="lang-en">For every place you stay (including informal subleases), try to get an attestation d'h&eacute;bergement,
+      a copy of the host's ID, and a copy of their bail or a utility bill in their name &mdash; even if it feels
+      unnecessary at the time. Missing this documentation for a past address can cause real problems later,
+      particularly at tax time.</span>
+      <span class="lang-fr">Pour chaque logement o&ugrave; vous r&eacute;sidez (y compris les sous-locations informelles), essayez
+      d'obtenir une attestation d'h&eacute;bergement, une copie de la pi&egrave;ce d'identit&eacute; de votre h&ocirc;te, et une copie de
+      son bail ou une facture &agrave; son nom &mdash; m&ecirc;me si cela semble inutile sur le moment. L'absence de ces
+      documents pour une adresse pass&eacute;e peut causer de vrais probl&egrave;mes plus tard, notamment pour vos imp&ocirc;ts.</span>
+    </div>
+
+    <p style="font-size:13.5px; color:var(--ink-soft);"><i><span class="lang-en">Housing platforms, prices, and scam patterns change over time &mdash; treat this page as a starting point, and always verify a listing and landlord independently before sending any money or personal documents.</span><span class="lang-fr">Les plateformes de logement, les prix et les sch&eacute;mas d'arnaque &eacute;voluent avec le temps &mdash; consid&eacute;rez cette page comme un point de d&eacute;part, et v&eacute;rifiez toujours ind&eacute;pendamment une annonce et un propri&eacute;taire avant d'envoyer de l'argent ou des documents personnels.</span></i></p>
+  </div>
+
+  
+{% endblock %}

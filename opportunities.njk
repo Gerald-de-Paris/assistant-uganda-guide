@@ -1,0 +1,1378 @@
+---
+permalink: opportunities.html
+title: "Opportunities &amp; Scholarships | Assistant Uganda"
+description: "Bourses et programmes pour les Ougandais : Chevening, Gates Cambridge, Mandela Washington et plus, avec compte à rebours. Scholarships with live deadlines."
+ogTitle: "Opportunités et bourses | Assistant Uganda"
+ogDescription: "Bourses et programmes pour les Ougandais : Chevening, Gates Cambridge, Mandela Washington et plus, avec compte à rebours. Scholarships with live deadlines."
+canon: "/opportunities.html"
+afterLang: " if (window.updateOpportunityStatus) updateOpportunityStatus();"
+langExtra: " if(window.updateOpportunityStatus) updateOpportunityStatus();"
+pageLocked: false
+---
+{% extends "base.njk" %}
+{% block css %}
+  :root {
+    --blue: #1B3A6B; --red: #B23A2E; --gold: #D9A441;
+    --cream: #F7F4EC; --ink: #232220; --ink-soft: #5A5850;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    background: var(--cream); color: var(--ink); line-height: 1.65;
+    animation: fadeIn 0.5s ease;
+    user-select: none; -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none;
+  }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; color: var(--blue); font-weight: 600; letter-spacing: -0.3px; }
+  a { color: var(--blue); text-decoration: underline; }
+  nav a { text-decoration: none; }
+
+  .ribbon { height: 6px; display: flex; }
+  .ribbon div { flex: 1; }
+  .ribbon .b1 { background: var(--blue); } .ribbon .b2 { background: var(--gold); } .ribbon .b3 { background: var(--red); }
+
+  nav { background: var(--blue); padding: 14px 40px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; font-family: 'Inter', sans-serif; }
+  nav a { color: var(--cream); font-size: 13.5px; opacity: 0.85; letter-spacing: 0.2px; transition: opacity 0.15s ease; }
+  nav a:hover { opacity: 1; text-decoration: underline; }
+
+  .content-wrap { max-width: 860px; margin: 0 auto; padding: 50px 40px 70px; }
+  .eyebrow { color: var(--red); font-size: 12.5px; letter-spacing: 2px; text-transform: uppercase; font-weight: 600; margin-bottom: 10px; font-family: 'Inter', sans-serif; }
+  h1.page-title { font-size: 32px; margin-bottom: 10px; }
+  p.lead { font-size: 15.5px; color: var(--ink-soft); margin-bottom: 20px; }
+  h2.section-title { font-size: 21px; margin-top: 38px; margin-bottom: 12px; border-bottom: 2px solid var(--gold); padding-bottom: 6px; }
+  h3.sub-title { font-size: 16.5px; margin-top: 20px; margin-bottom: 8px; color: var(--red); }
+  p { margin-bottom: 14px; font-size: 15.5px; }
+  ul, ol { margin: 0 0 14px 20px; font-size: 15px; }
+  li { margin-bottom: 6px; }
+
+  .note-box { background: white; border-left: 4px solid var(--red); padding: 14px 18px; margin: 18px 0; font-size: 14.5px; border-radius: 4px; }
+  .warn-box { background: #FBEDEA; border: 1px solid var(--red); padding: 14px 18px; margin: 18px 0; font-size: 14px; border-radius: 6px; }
+  .step-box { background: white; border: 1px solid #e7e2d3; border-radius: 8px; padding: 18px 20px; margin: 14px 0; }
+  .check-list { margin: 10px 0 20px; }
+  .check-list li {
+    list-style: none; background: white; border: 1px solid #e7e2d3; border-radius: 6px;
+    padding: 10px 14px 10px 36px; margin-bottom: 8px; font-size: 14.5px; position: relative;
+  }
+  .check-list li::before { content: "☐"; position: absolute; left: 12px; color: var(--gold); font-size: 15px; }
+
+  /* ---------- OPPORTUNITY CARDS ---------- */
+  .opp-card {
+    background: white; border: 1px solid #e7e2d3; border-radius: 10px; padding: 22px;
+    margin-bottom: 20px; transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .opp-card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(27,58,107,0.10); }
+  .opp-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .opp-head h3 { margin: 0; font-size: 19px; color: var(--blue); }
+  .opp-status {
+    font-family: 'Inter', sans-serif; font-size: 11.5px; font-weight: 700; letter-spacing: 0.4px;
+    padding: 3px 11px; border-radius: 20px; text-transform: uppercase; color: white;
+  }
+  .status-open { background: #3F7D4F; }
+  .status-soon { background: var(--gold); color: #4a3400; }
+  .status-urgent { background: var(--red); }
+  .status-closed { background: #8a8580; }
+  .status-upcoming { background: var(--blue); }
+  .status-varies { background: #7d6a9c; }
+  .opp-countdown { font-family: 'Inter', sans-serif; font-size: 12.5px; color: var(--ink-soft); margin-bottom: 10px; }
+  .opp-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 6px 16px; font-size: 13.5px; margin: 12px 0; padding: 12px; background: var(--cream); border-radius: 6px; }
+  .opp-meta div b { display: block; font-family: 'Inter', sans-serif; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--red); margin-bottom: 2px; }
+  .opp-card details { margin-top: 10px; }
+  .opp-card summary { cursor: pointer; font-family: 'Inter', sans-serif; font-size: 13.5px; font-weight: 600; color: var(--blue); padding: 6px 0; }
+  .opp-card details[open] summary { margin-bottom: 6px; }
+  .opp-links { margin-top: 12px; display: flex; gap: 14px; flex-wrap: wrap; font-family: 'Inter', sans-serif; font-size: 13px; }
+  .opp-verified { font-size: 12px; color: var(--ink-soft); margin-top: 10px; font-style: italic; }
+
+  .region-tag-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 14px 0 20px; }
+  .region-tag-card { background: white; border: 1px solid #e7e2d3; border-radius: 8px; padding: 16px 18px; }
+  .region-tag-card h3 { font-size: 15.5px; margin-bottom: 6px; color: var(--blue); }
+  .region-tag-card p { font-size: 13.5px; margin-bottom: 0; color: var(--ink-soft); }
+
+  footer { background: var(--blue); color: var(--cream); text-align: center; padding: 24px 20px; font-size: 12.5px; opacity: 0.9; }
+
+  .lang-toggle-btn {
+    background: transparent; border: 1.5px solid var(--cream); color: var(--cream);
+    padding: 5px 14px; border-radius: 20px; font-size: 12.5px; font-weight: 600; cursor: pointer; margin-left: auto;
+    font-family: 'Inter', sans-serif; transition: background 0.15s ease;
+  }
+  .lang-toggle-btn:hover { background: rgba(255,255,255,0.15); }
+  body.lang-fr .lang-en { display: none; }
+  body:not(.lang-fr) .lang-fr { display: none; }
+
+  /* ---------- SITE LOCK / "COMING SOON" OVERLAY ---------- */
+  body.site-locked > *:not(.site-lock-overlay) {
+    filter: blur(10px);
+    pointer-events: none;
+    user-select: none;
+  }
+  .site-lock-overlay {
+    position: fixed; inset: 0; z-index: 9999;
+    background: rgba(247,244,236,0.85);
+    display: flex; align-items: center; justify-content: center;
+    padding: 30px; text-align: center;
+  }
+  .site-lock-overlay .box {
+    max-width: 440px; background: white; border: 1px solid #e7e2d3; border-radius: 12px;
+    padding: 40px 32px; box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+  }
+  .site-lock-overlay h2 { margin-bottom: 10px; font-size: 22px; }
+  .site-lock-overlay p { color: var(--ink-soft); font-size: 14.5px; margin-bottom: 0; }
+
+  @media (max-width: 600px) {
+    nav { padding: 12px 20px; gap: 14px; }
+    .content-wrap { padding: 30px 20px 50px; }
+  }
+{% endblock %}
+
+{% block content %}
+  <div class="content-wrap">
+    <p class="eyebrow"><span class="lang-en">Beyond the Assistantship</span><span class="lang-fr">Au-delà de l'assistanat</span></p>
+    <h1 class="page-title"><span class="lang-en">Opportunities &amp; Scholarships</span><span class="lang-fr">Opportunités et Bourses</span></h1>
+    <p class="lead">
+      <span class="lang-en">A starting point for scholarships, fellowships, and other opportunities open to Ugandans and other
+        applicants &mdash; whether you're planning what comes after your assistantship, or exploring options
+        alongside it.</span>
+      <span class="lang-fr">Un point de d&eacute;part pour les bourses, programmes de recherche et autres opportunit&eacute;s
+        ouvertes aux Ougandais et &agrave; d'autres candidats &mdash; que vous planifiiez l'apr&egrave;s-assistanat, ou
+        exploriez des options en parall&egrave;le.</span>
+    </p>
+
+    <div class="warn-box">
+      <span class="lang-en">We help you discover and understand opportunities &mdash; we don't guarantee admission, funding, or
+        visas, and we're not affiliated with any of the organisations listed here. Deadlines, eligibility, and
+        funding conditions can and do change. <b>Always confirm details on the official provider's website before
+        applying</b> &mdash; the link is included on every entry below, along with the date we last checked it.</span>
+      <span class="lang-fr">Nous vous aidons &agrave; d&eacute;couvrir et comprendre les opportunit&eacute;s &mdash; nous ne
+        garantissons ni admission, ni financement, ni visa, et nous ne sommes affili&eacute;s &agrave; aucune des
+        organisations list&eacute;es ici. Les &eacute;ch&eacute;ances, crit&egrave;res et conditions de financement peuvent changer.
+        <b>V&eacute;rifiez toujours les d&eacute;tails sur le site officiel du fournisseur avant de postuler</b> &mdash; le
+        lien est inclus pour chaque entr&eacute;e ci-dessous, avec la date de notre derni&egrave;re v&eacute;rification.</span>
+    </div>
+
+    <h2 class="section-title"><span class="lang-en">Featured Current Opportunities</span><span class="lang-fr">Opportunit&eacute;s actuelles &agrave; la une</span></h2>
+    <p style="font-size:13.5px; color:var(--ink-soft);">
+      <span class="lang-en">The status badge and countdown below update automatically based on today's date, so this stays
+        accurate without anyone needing to edit it &mdash; including flipping to "Closed" on its own once a
+        deadline passes.</span>
+      <span class="lang-fr">Le badge de statut et le compte &agrave; rebours ci-dessous se mettent &agrave; jour
+        automatiquement selon la date du jour, donc cela reste exact sans qu'il faille les modifier &mdash; y
+        compris le passage automatique &agrave; "Ferm&eacute;" une fois l'&eacute;ch&eacute;ance pass&eacute;e.</span>
+    </p>
+
+    <!-- CHEVENING -->
+    <div class="opp-card" data-opens="2026-08-04T11:00:00Z" data-deadline="2026-10-06T11:00:00Z">
+      <div class="opp-head">
+        <h3>🇬🇧 Chevening Scholarship</h3>
+        <span class="opp-status">&nbsp;</span>
+      </div>
+      <div class="opp-countdown"></div>
+      <p><span class="lang-en">A UK government scholarship funding a one-year Master's degree in the UK, aimed at applicants with
+        leadership potential who plan to return home afterward. Uganda has its own dedicated Chevening route.</span>
+        <span class="lang-fr">Une bourse du gouvernement britannique finan&ccedil;ant un master d'un an au Royaume-Uni,
+        destin&eacute;e aux candidats ayant un potentiel de leadership et pr&eacute;voyant de rentrer chez eux ensuite.
+        L'Ouganda dispose de sa propre voie Chevening.</span></p>
+      <div class="opp-meta">
+        <div><b><span class="lang-en">Level</span><span class="lang-fr">Niveau</span></b><span class="lang-en">Master's (1 year)</span><span class="lang-fr">Master (1 an)</span></div>
+        <div><b><span class="lang-en">Funding</span><span class="lang-fr">Financement</span></b><span class="lang-en">Fully funded</span><span class="lang-fr">Enti&egrave;rement financ&eacute;e</span></div>
+        <div><b><span class="lang-en">Location</span><span class="lang-fr">Lieu</span></b><span class="lang-en">United Kingdom</span><span class="lang-fr">Royaume-Uni</span></div>
+        <div><b><span class="lang-en">Deadline</span><span class="lang-fr">&Eacute;ch&eacute;ance</span></b>6 Oct 2026, 11:00 UTC</div>
+      </div>
+      <details>
+        <summary><span class="lang-en">Eligibility &amp; requirements</span><span class="lang-fr">&Eacute;ligibilit&eacute; et exigences</span></summary>
+        <ul>
+          <li><span class="lang-en">Citizenship from a Chevening-eligible country/territory (Uganda is eligible)</span><span class="lang-fr">Citoyennet&eacute; d'un pays/territoire &eacute;ligible Chevening (l'Ouganda est &eacute;ligible)</span></li>
+          <li><span class="lang-en">Undergraduate degree completed at least 2 years before the deadline</span><span class="lang-fr">Licence obtenue au moins 2 ans avant l'&eacute;ch&eacute;ance</span></li>
+          <li><span class="lang-en">At least 2,800 hours of work experience after graduation (roughly 2 years full-time)</span><span class="lang-fr">Au moins 2 800 heures d'exp&eacute;rience professionnelle apr&egrave;s le dipl&ocirc;me (environ 2 ans &agrave; temps plein)</span></li>
+          <li><span class="lang-en">Select three different eligible UK Master's courses as part of your application</span><span class="lang-fr">S&eacute;lectionner trois formations de master britanniques &eacute;ligibles diff&eacute;rentes</span></li>
+          <li><span class="lang-en">Agree to return to your home country for at least two years after the scholarship</span><span class="lang-fr">Accepter de rentrer dans votre pays pendant au moins deux ans apr&egrave;s la bourse</span></li>
+          <li><span class="lang-en">IELTS/TOEFL isn't required by Chevening itself, though your chosen university may still ask for one</span><span class="lang-fr">L'IELTS/TOEFL n'est pas exig&eacute; par Chevening lui-m&ecirc;me, mais votre universit&eacute; choisie peut le demander</span></li>
+        </ul>
+      </details>
+      <div class="opp-links">
+        <a href="https://www.chevening.org/scholarship/uganda/" target="_blank">🔗 <span class="lang-en">Official Uganda page</span><span class="lang-fr">Page officielle Ouganda</span></a>
+        <a href="https://www.chevening.org/scholarships/application-timeline/" target="_blank">🔗 <span class="lang-en">Application timeline</span><span class="lang-fr">Calendrier de candidature</span></a>
+      </div>
+      <p class="opp-verified"><span class="lang-en">Last verified: September 2026, against chevening.org</span><span class="lang-fr">Derni&egrave;re v&eacute;rification&nbsp;: septembre 2026, sur chevening.org</span></p>
+    </div>
+
+    <!-- COMMONWEALTH MASTER'S -->
+    <div class="opp-card" data-opens="2026-09-08T00:00:00Z" data-deadline="2026-10-20T15:00:00Z">
+      <div class="opp-head">
+        <h3>🇬🇧 Commonwealth Master's Scholarship</h3>
+        <span class="opp-status">&nbsp;</span>
+      </div>
+      <div class="opp-countdown"></div>
+      <p><span class="lang-en">Funded by the UK's Foreign, Commonwealth &amp; Development Office and run by the Commonwealth
+        Scholarship Commission (CSC), for applicants from lower and middle-income Commonwealth countries who
+        couldn't otherwise afford a UK Master's.</span>
+        <span class="lang-fr">Financ&eacute;e par le minist&egrave;re britannique des Affaires &eacute;trang&egrave;res et g&eacute;r&eacute;e par la
+        Commonwealth Scholarship Commission (CSC), pour les candidats de pays du Commonwealth &agrave; revenu
+        faible ou interm&eacute;diaire qui ne pourraient pas autrement financer un master au Royaume-Uni.</span></p>
+      <div class="opp-meta">
+        <div><b><span class="lang-en">Level</span><span class="lang-fr">Niveau</span></b><span class="lang-en">Master's</span><span class="lang-fr">Master</span></div>
+        <div><b><span class="lang-en">Funding</span><span class="lang-fr">Financement</span></b><span class="lang-en">Fully funded</span><span class="lang-fr">Enti&egrave;rement financ&eacute;e</span></div>
+        <div><b><span class="lang-en">Location</span><span class="lang-fr">Lieu</span></b><span class="lang-en">United Kingdom</span><span class="lang-fr">Royaume-Uni</span></div>
+        <div><b><span class="lang-en">Deadline</span><span class="lang-fr">&Eacute;ch&eacute;ance</span></b>20 Oct 2026, 16:00 BST</div>
+      </div>
+      <details>
+        <summary><span class="lang-en">Eligibility &amp; requirements</span><span class="lang-fr">&Eacute;ligibilit&eacute; et exigences</span></summary>
+        <ul>
+          <li><span class="lang-en">Citizen of, or granted refugee status by, an eligible Commonwealth country (Uganda is eligible)</span><span class="lang-fr">Citoyen(ne) d'un pays du Commonwealth &eacute;ligible, ou statut de r&eacute;fugi&eacute; (l'Ouganda est &eacute;ligible)</span></li>
+          <li><span class="lang-en">A first degree of at least UK 2:1 standard (or a lower second plus a relevant postgraduate qualification)</span><span class="lang-fr">Une licence &eacute;quivalente au moins au 2:1 britannique (ou un niveau inf&eacute;rieur plus un dipl&ocirc;me de troisi&egrave;me cycle pertinent)</span></li>
+          <li><span class="lang-en">Genuinely unable to afford UK study without the scholarship &mdash; this is an actual eligibility condition, not just a preference</span><span class="lang-fr">Incapacit&eacute; r&eacute;elle &agrave; financer des &eacute;tudes au Royaume-Uni sans la bourse &mdash; c'est une v&eacute;ritable condition d'&eacute;ligibilit&eacute;</span></li>
+          <li><b><span class="lang-en">Important:</span><span class="lang-fr">Important&nbsp;:</span></b> <span class="lang-en">you must apply through an approved nominating agency (not directly to CSC) &mdash; your nominator's own deadline is often earlier than the CSC deadline above</span><span class="lang-fr">vous devez postuler via un organisme nominateur agr&eacute;&eacute; (pas directement aupr&egrave;s de la CSC) &mdash; l'&eacute;ch&eacute;ance de votre nominateur est souvent plus t&ocirc;t que celle de la CSC ci-dessus</span></li>
+        </ul>
+      </details>
+      <div class="opp-links">
+        <a href="https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/" target="_blank">🔗 <span class="lang-en">Official CSC page</span><span class="lang-fr">Page officielle CSC</span></a>
+      </div>
+      <p class="opp-verified"><span class="lang-en">Last verified: September 2026, against cscuk.fcdo.gov.uk</span><span class="lang-fr">Derni&egrave;re v&eacute;rification&nbsp;: septembre 2026, sur cscuk.fcdo.gov.uk</span></p>
+    </div>
+
+    <!-- RHODES EAST AFRICA -->
+    <div class="opp-card" data-opens="2026-06-01T00:00:00Z" data-deadline="2026-08-27T20:59:00Z">
+      <div class="opp-head">
+        <h3>🇬🇧 Rhodes Scholarship &mdash; East Africa</h3>
+        <span class="opp-status">&nbsp;</span>
+      </div>
+      <div class="opp-countdown"></div>
+      <p><span class="lang-en">A fully funded, highly prestigious postgraduate scholarship at the University of Oxford. The East
+        Africa constituency, which includes Uganda, runs its own dedicated annual cycle.</span>
+        <span class="lang-fr">Une bourse de troisi&egrave;me cycle enti&egrave;rement financ&eacute;e et tr&egrave;s prestigieuse &agrave;
+        l'Universit&eacute; d'Oxford. La circonscription Afrique de l'Est, qui inclut l'Ouganda, a son propre cycle
+        annuel d&eacute;di&eacute;.</span></p>
+      <div class="opp-meta">
+        <div><b><span class="lang-en">Level</span><span class="lang-fr">Niveau</span></b><span class="lang-en">Postgraduate (any subject)</span><span class="lang-fr">Troisi&egrave;me cycle (toute discipline)</span></div>
+        <div><b><span class="lang-en">Funding</span><span class="lang-fr">Financement</span></b><span class="lang-en">Fully funded</span><span class="lang-fr">Enti&egrave;rement financ&eacute;e</span></div>
+        <div><b><span class="lang-en">Location</span><span class="lang-fr">Lieu</span></b><span class="lang-en">Oxford, United Kingdom</span><span class="lang-fr">Oxford, Royaume-Uni</span></div>
+        <div><b><span class="lang-en">2027 cycle deadline</span><span class="lang-fr">&Eacute;ch&eacute;ance cycle 2027</span></b>27 Aug 2026</div>
+      </div>
+      <details>
+        <summary><span class="lang-en">Eligibility &amp; requirements</span><span class="lang-fr">&Eacute;ligibilit&eacute; et exigences</span></summary>
+        <ul>
+          <li><span class="lang-en">Citizenship of Uganda, Tanzania, Rwanda, South Sudan, or Burundi (Kenyan citizens apply via the
+            separate Kenya constituency instead)</span>
+            <span class="lang-fr">Citoyennet&eacute; de l'Ouganda, de la Tanzanie, du Rwanda, du Soudan du Sud ou du
+            Burundi (les citoyens kenyans postulent via la circonscription Kenya distincte)</span></li>
+          <li><span class="lang-en">Aged 18&ndash;24 as of 1 October in the relevant year (exact cut-off confirmed each cycle)</span><span class="lang-fr">&Acirc;g&eacute;(e) de 18 &agrave; 24 ans au 1er octobre de l'ann&eacute;e concern&eacute;e (date exacte confirm&eacute;e chaque cycle)</span></li>
+          <li><span class="lang-en">Resident in an eligible East Africa country (or Kenya) for at least 5 of the last 10 years</span><span class="lang-fr">R&eacute;sident dans un pays &eacute;ligible d'Afrique de l'Est (ou au Kenya) pendant au moins 5 des 10 derni&egrave;res ann&eacute;es</span></li>
+          <li><span class="lang-en">No application fee</span><span class="lang-fr">Aucun frais de candidature</span></li>
+        </ul>
+      </details>
+      <div class="opp-links">
+        <a href="https://www.rhodeshouse.ox.ac.uk/scholarships/applications/east-africa/" target="_blank">🔗 <span class="lang-en">Official East Africa page</span><span class="lang-fr">Page officielle Afrique de l'Est</span></a>
+      </div>
+      <p class="opp-verified"><span class="lang-en">Last verified: September 2026, against rhodeshouse.ox.ac.uk. Watch this page for the 2028 cycle to open, typically around June the year before.</span><span class="lang-fr">Derni&egrave;re v&eacute;rification&nbsp;: septembre 2026, sur rhodeshouse.ox.ac.uk. Surveillez cette page pour l'ouverture du cycle 2028, g&eacute;n&eacute;ralement vers juin de l'ann&eacute;e pr&eacute;c&eacute;dente.</span></p>
+    </div>
+
+    <!-- SCHWARZMAN -->
+    <div class="opp-card" data-deadline="2026-09-09T19:00:00Z">
+      <div class="opp-head">
+        <h3>🇨🇳 Schwarzman Scholars</h3>
+        <span class="opp-status">&nbsp;</span>
+      </div>
+      <div class="opp-countdown"></div>
+      <p><span class="lang-en">A fully funded, one-year Master's in Global Affairs at Tsinghua University in Beijing, focused on
+        leadership and understanding China's role in the world.</span>
+        <span class="lang-fr">Un master d'un an enti&egrave;rement financ&eacute; en affaires mondiales &agrave; l'Universit&eacute;
+        Tsinghua &agrave; P&eacute;kin, ax&eacute; sur le leadership et la compr&eacute;hension du r&ocirc;le de la Chine dans le
+        monde.</span></p>
+      <div class="opp-meta">
+        <div><b><span class="lang-en">Level</span><span class="lang-fr">Niveau</span></b><span class="lang-en">Master's (1 year)</span><span class="lang-fr">Master (1 an)</span></div>
+        <div><b><span class="lang-en">Funding</span><span class="lang-fr">Financement</span></b><span class="lang-en">Fully funded</span><span class="lang-fr">Enti&egrave;rement financ&eacute;e</span></div>
+        <div><b><span class="lang-en">Location</span><span class="lang-fr">Lieu</span></b><span class="lang-en">Beijing, China</span><span class="lang-fr">P&eacute;kin, Chine</span></div>
+        <div><b><span class="lang-en">Next U.S./Global cycle</span><span class="lang-fr">Prochain cycle US/Mondial</span></b><span class="lang-en">Expected Apr&ndash;Sep 2027</span><span class="lang-fr">Attendu avr.&ndash;sept. 2027</span></div>
+      </div>
+      <details>
+        <summary><span class="lang-en">Eligibility &amp; requirements</span><span class="lang-fr">&Eacute;ligibilit&eacute; et exigences</span></summary>
+        <ul>
+          <li><span class="lang-en">Aged 18&ndash;29 as of August 1 of your enrolment year</span><span class="lang-fr">&Acirc;g&eacute;(e) de 18 &agrave; 29 ans au 1er ao&ucirc;t de l'ann&eacute;e d'inscription</span></li>
+          <li><span class="lang-en">Undergraduate degree completed, or on track to complete, before the programme starts</span><span class="lang-fr">Licence obtenue, ou en voie de l'&ecirc;tre, avant le d&eacute;but du programme</span></li>
+          <li><span class="lang-en">Open to applicants worldwide, non-Chinese passport holders apply through the "U.S./Global" cycle</span><span class="lang-fr">Ouvert aux candidats du monde entier, les non-titulaires d'un passeport chinois postulent via le cycle "US/Mondial"</span></li>
+          <li><span class="lang-en">No application fee</span><span class="lang-fr">Aucun frais de candidature</span></li>
+        </ul>
+      </details>
+      <div class="opp-links">
+        <a href="https://www.schwarzmanscholars.org/admissions/" target="_blank">🔗 <span class="lang-en">Official admissions page</span><span class="lang-fr">Page officielle des admissions</span></a>
+      </div>
+      <p class="opp-verified"><span class="lang-en">Last verified: September 2026, against schwarzmanscholars.org &mdash; the 2027/28 window closed
+        just before this was written, so we're watching for the 2028/29 window to open.</span>
+        <span class="lang-fr">Derni&egrave;re v&eacute;rification&nbsp;: septembre 2026, sur schwarzmanscholars.org &mdash; le
+        cycle 2027/28 vient de se fermer, nous surveillons l'ouverture du cycle 2028/29.</span></p>
+    </div>
+
+    <!-- DAAD EPOS -->
+    <div class="opp-card">
+      <div class="opp-head">
+        <h3>🇩🇪 DAAD EPOS Postgraduate Scholarships</h3>
+        <span class="opp-status status-varies"><span class="lang-en">Varies by Programme</span><span class="lang-fr">Variable selon le programme</span></span>
+      </div>
+      <p><span class="lang-en">EPOS is not a single scholarship &mdash; it's a scholarship route attached to specific
+        development-related Master's programmes at German universities (development economics, urban management,
+        renewable energy management, and others). Each programme sets its own deadline and process.</span>
+        <span class="lang-fr">EPOS n'est pas une bourse unique &mdash; c'est un dispositif de bourses li&eacute; &agrave;
+        des programmes de master ax&eacute;s sur le d&eacute;veloppement dans des universit&eacute;s allemandes (&eacute;conomie du
+        d&eacute;veloppement, gestion urbaine, gestion des &eacute;nergies renouvelables, entre autres). Chaque programme fixe
+        sa propre &eacute;ch&eacute;ance et sa propre proc&eacute;dure.</span></p>
+      <div class="opp-meta">
+        <div><b><span class="lang-en">Level</span><span class="lang-fr">Niveau</span></b><span class="lang-en">Master's / postgraduate</span><span class="lang-fr">Master / troisi&egrave;me cycle</span></div>
+        <div><b><span class="lang-en">Funding</span><span class="lang-fr">Financement</span></b><span class="lang-en">Fully funded</span><span class="lang-fr">Enti&egrave;rement financ&eacute;e</span></div>
+        <div><b><span class="lang-en">Location</span><span class="lang-fr">Lieu</span></b><span class="lang-en">Germany</span><span class="lang-fr">Allemagne</span></div>
+      </div>
+      <div class="warn-box" style="margin:10px 0;">
+        <span class="lang-en">Since deadlines vary by programme, search the official DAAD database for the specific course you're
+          interested in rather than assuming one universal date.</span>
+        <span class="lang-fr">Les &eacute;ch&eacute;ances variant selon le programme, recherchez le cours pr&eacute;cis qui vous
+          int&eacute;resse dans la base officielle du DAAD plut&ocirc;t que de supposer une date unique.</span>
+      </div>
+      <div class="opp-links">
+        <a href="https://www.daad.de/en/information-services-for-higher-education-institutions/further-information-on-daad-programmes/epos/" target="_blank">🔗 <span class="lang-en">Official EPOS overview</span><span class="lang-fr">Aper&ccedil;u officiel EPOS</span></a>
+      </div>
+      <p class="opp-verified"><span class="lang-en">Last verified: September 2026, against daad.de</span><span class="lang-fr">Derni&egrave;re v&eacute;rification&nbsp;: septembre 2026, sur daad.de</span></p>
+    </div>
+
+    <!-- ERASMUS MUNDUS -->
+    <div class="opp-card">
+      <div class="opp-head">
+        <h3>🇪🇺 Erasmus Mundus Joint Masters</h3>
+        <span class="opp-status status-varies"><span class="lang-en">Varies by Programme</span><span class="lang-fr">Variable selon le programme</span></span>
+      </div>
+      <p><span class="lang-en">Joint Master's degrees taught across two or more European universities, some with competitive
+        scholarships covering tuition and living costs. Like EPOS, there's no single application deadline &mdash;
+        each joint programme runs its own process.</span>
+        <span class="lang-fr">Des masters conjoints enseign&eacute;s dans deux universit&eacute;s europ&eacute;ennes ou plus,
+        certains avec des bourses comp&eacute;titives couvrant les frais de scolarit&eacute; et de vie. Comme pour EPOS, il
+        n'y a pas d'&eacute;ch&eacute;ance unique &mdash; chaque programme conjoint suit son propre processus.</span></p>
+      <div class="opp-meta">
+        <div><b><span class="lang-en">Level</span><span class="lang-fr">Niveau</span></b><span class="lang-en">Master's</span><span class="lang-fr">Master</span></div>
+        <div><b><span class="lang-en">Funding</span><span class="lang-fr">Financement</span></b><span class="lang-en">Selected programmes, fully funded</span><span class="lang-fr">Certains programmes, enti&egrave;rement financ&eacute;s</span></div>
+        <div><b><span class="lang-en">Location</span><span class="lang-fr">Lieu</span></b><span class="lang-en">Multiple EU countries</span><span class="lang-fr">Plusieurs pays de l'UE</span></div>
+      </div>
+      <div class="opp-links">
+        <a href="https://erasmus-plus.ec.europa.eu/" target="_blank">🔗 <span class="lang-en">Official Erasmus+ site &amp; catalogue</span><span class="lang-fr">Site officiel Erasmus+ et catalogue</span></a>
+      </div>
+      <p class="opp-verified"><span class="lang-en">Last verified: September 2026, against erasmus-plus.ec.europa.eu</span><span class="lang-fr">Derni&egrave;re v&eacute;rification&nbsp;: septembre 2026, sur erasmus-plus.ec.europa.eu</span></p>
+    </div>
+
+    <!-- EIFFEL EXCELLENCE -->
+    <div class="opp-card">
+      <div class="opp-head">
+        <h3>🇫🇷 Eiffel Excellence Scholarship</h3>
+        <span class="opp-status status-varies"><span class="lang-en">Varies by Institution</span><span class="lang-fr">Variable selon l'&eacute;tablissement</span></span>
+      </div>
+      <p><span class="lang-en">A French government scholarship for Master's and PhD study in France, worth mentioning here since
+        it funds the same kind of move TAPIF assistants often consider afterward. Unusually, you don't apply to Eiffel
+        directly &mdash; you first apply for admission to a participating French Master's or PhD programme, and if
+        accepted, your host institution nominates you for the scholarship. Each institution sets its own internal
+        deadline for nominations, generally in the first weeks of January for a programme starting that autumn.</span>
+        <span class="lang-fr">Une bourse du gouvernement fran&ccedil;ais pour des &eacute;tudes de master ou de doctorat
+        en France, pertinente ici puisqu'elle finance le m&ecirc;me type de projet que beaucoup d'assistants TAPIF
+        envisagent ensuite. Particularit&eacute;&nbsp;: vous ne postulez pas directement &agrave; Eiffel &mdash; vous
+        candidatez d'abord &agrave; l'admission dans un programme de master ou de doctorat fran&ccedil;ais participant,
+        et si vous &ecirc;tes admis(e), votre &eacute;tablissement d'accueil vous nomine pour la bourse. Chaque
+        &eacute;tablissement fixe sa propre &eacute;ch&eacute;ance interne de nomination, g&eacute;n&eacute;ralement
+        d&eacute;but janvier pour une rentr&eacute;e &agrave; l'automne.</span></p>
+      <div class="opp-meta">
+        <div><b><span class="lang-en">Level</span><span class="lang-fr">Niveau</span></b><span class="lang-en">Master's &amp; PhD</span><span class="lang-fr">Master et doctorat</span></div>
+        <div><b><span class="lang-en">Funding</span><span class="lang-fr">Financement</span></b><span class="lang-en">Monthly stipend + travel + insurance</span><span class="lang-fr">Allocation mensuelle + voyage + assurance</span></div>
+        <div><b><span class="lang-en">Location</span><span class="lang-fr">Lieu</span></b><span class="lang-en">France</span><span class="lang-fr">France</span></div>
+      </div>
+      <details>
+        <summary><span class="lang-en">Eligibility &amp; requirements</span><span class="lang-fr">&Eacute;ligibilit&eacute; et exigences</span></summary>
+        <ul>
+          <li><span class="lang-en">Open to non-French nationals; priority is generally given to applicants under about 30 (Master's) or 35 (PhD), though exact age guidance is set each cycle</span><span class="lang-fr">Ouverte aux non-Fran&ccedil;ais&nbsp;; la priorit&eacute; va g&eacute;n&eacute;ralement aux candidats de moins de 30 ans (master) ou 35 ans (doctorat), les bar&egrave;mes exacts &eacute;tant fix&eacute;s chaque ann&eacute;e</span></li>
+          <li><span class="lang-en">You must already hold (or be close to receiving) an offer of admission from a participating French institution before nomination is possible</span><span class="lang-fr">Vous devez d&eacute;j&agrave; avoir (ou &ecirc;tre proche d'obtenir) une admission dans un &eacute;tablissement fran&ccedil;ais participant avant qu'une nomination soit possible</span></li>
+          <li><span class="lang-en">Priority fields include engineering, economics/management, law/political science, and a few others that rotate by cycle</span><span class="lang-fr">Les fili&egrave;res prioritaires incluent l'ing&eacute;nierie, &eacute;conomie/gestion, droit/sciences politiques, parmi d'autres qui varient selon le cycle</span></li>
+        </ul>
+      </details>
+      <div class="opp-links">
+        <a href="https://www.campusfrance.org/en/eiffel-scholarship-program-of-excellence" target="_blank">🔗 <span class="lang-en">Official Campus France overview</span><span class="lang-fr">Aper&ccedil;u officiel Campus France</span></a>
+      </div>
+      <p class="opp-verified"><span class="lang-en">Last verified: October 2026, against campusfrance.org. Confirm the nomination deadline with your specific
+        French institution, not a generic date.</span>
+        <span class="lang-fr">Derni&egrave;re v&eacute;rification&nbsp;: octobre 2026, sur campusfrance.org. Confirmez
+        l'&eacute;ch&eacute;ance de nomination aupr&egrave;s de votre &eacute;tablissement fran&ccedil;ais pr&eacute;cis, et non
+        d'une date g&eacute;n&eacute;rique.</span></p>
+    </div>
+
+    <!-- MANDELA WASHINGTON FELLOWSHIP -->
+    <div class="opp-card" data-deadline="2026-10-13T23:59:00Z">
+      <div class="opp-head">
+        <h3>🇺🇸 Mandela Washington Fellowship (YALI)</h3>
+        <span class="opp-status">&nbsp;</span>
+      </div>
+      <div class="opp-countdown"></div>
+      <p><span class="lang-en">The flagship Young African Leaders Initiative (YALI) fellowship: a fully funded six-week
+        leadership institute at a U.S. university, open to young leaders from across Africa, including Uganda.</span>
+        <span class="lang-fr">Le programme phare de la Young African Leaders Initiative (YALI)&nbsp;: un institut de
+        leadership de six semaines, enti&egrave;rement financ&eacute;, dans une universit&eacute; am&eacute;ricaine, ouvert
+        aux jeunes leaders de toute l'Afrique, y compris de l'Ouganda.</span></p>
+      <div class="opp-meta">
+        <div><b><span class="lang-en">Level</span><span class="lang-fr">Niveau</span></b><span class="lang-en">Leadership institute (non-degree, 6 weeks)</span><span class="lang-fr">Institut de leadership (sans dipl&ocirc;me, 6 semaines)</span></div>
+        <div><b><span class="lang-en">Funding</span><span class="lang-fr">Financement</span></b><span class="lang-en">Fully funded</span><span class="lang-fr">Enti&egrave;rement financ&eacute;e</span></div>
+        <div><b><span class="lang-en">Location</span><span class="lang-fr">Lieu</span></b><span class="lang-en">United States</span><span class="lang-fr">&Eacute;tats-Unis</span></div>
+        <div><b><span class="lang-en">Deadline</span><span class="lang-fr">&Eacute;ch&eacute;ance</span></b>13 Oct 2026</div>
+      </div>
+      <details>
+        <summary><span class="lang-en">Eligibility &amp; requirements</span><span class="lang-fr">&Eacute;ligibilit&eacute; et exigences</span></summary>
+        <ul>
+          <li><span class="lang-en">Aged 25&ndash;35 (exceptional candidates aged 21&ndash;24 may still be considered)</span><span class="lang-fr">&Acirc;g&eacute;(e) de 25 &agrave; 35 ans (les candidats exceptionnels de 21 &agrave; 24 ans restent &eacute;ligibles)</span></li>
+          <li><span class="lang-en">Citizen/resident of an eligible African country and eligible for a U.S. J-1 visa</span><span class="lang-fr">Citoyen(ne)/r&eacute;sident(e) d'un pays africain &eacute;ligible et &eacute;ligible pour un visa J-1 am&eacute;ricain</span></li>
+          <li><span class="lang-en">Cannot bring dependents along, and must be able to commit to the full program in the U.S.</span><span class="lang-fr">Ne peut pas &ecirc;tre accompagn&eacute;(e) de personnes &agrave; charge et doit pouvoir s'engager sur l'int&eacute;gralit&eacute; du programme aux &Eacute;tats-Unis</span></li>
+          <li><span class="lang-en">Semi-finalist interviews are held in-person at the U.S. embassy, so apply early enough to plan around that</span><span class="lang-fr">Les entretiens des demi-finalistes se d&eacute;roulent en personne &agrave; l'ambassade am&eacute;ricaine &mdash; pr&eacute;voyez votre candidature en cons&eacute;quence</span></li>
+        </ul>
+      </details>
+      <div class="opp-links">
+        <a href="https://yali.state.gov/mwf/" target="_blank">🔗 <span class="lang-en">Official YALI fellowship page</span><span class="lang-fr">Page officielle de la bourse YALI</span></a>
+      </div>
+      <p class="opp-verified"><span class="lang-en">Last verified: October 2026. The exact cut-off time on deadline day varies by cycle &mdash; if you're
+        applying on the final day, submit as early as possible rather than relying on a specific hour.</span>
+        <span class="lang-fr">Derni&egrave;re v&eacute;rification&nbsp;: octobre 2026. L'heure limite exacte le jour de
+        l'&eacute;ch&eacute;ance varie selon le cycle &mdash; si vous postulez le dernier jour, soumettez le plus t&ocirc;t
+        possible plut&ocirc;t que de compter sur une heure pr&eacute;cise.</span></p>
+    </div>
+
+    <!-- GATES CAMBRIDGE -->
+    <div class="opp-card" data-deadline="2027-01-06T23:59:00Z">
+      <div class="opp-head">
+        <h3>🇬🇧 Gates Cambridge Scholarship</h3>
+        <span class="opp-status">&nbsp;</span>
+      </div>
+      <div class="opp-countdown"></div>
+      <p><span class="lang-en">A highly prestigious, fully funded scholarship for postgraduate study at the University of
+        Cambridge, open to outstanding applicants from any country outside the UK.</span>
+        <span class="lang-fr">Une bourse tr&egrave;s prestigieuse et enti&egrave;rement financ&eacute;e pour des &eacute;tudes
+        de troisi&egrave;me cycle &agrave; l'Universit&eacute; de Cambridge, ouverte aux excellents candidats de tout pays
+        hors du Royaume-Uni.</span></p>
+      <div class="opp-meta">
+        <div><b><span class="lang-en">Level</span><span class="lang-fr">Niveau</span></b><span class="lang-en">PhD, MLitt, or select one-year Master's</span><span class="lang-fr">Doctorat, MLitt, ou certains masters d'un an</span></div>
+        <div><b><span class="lang-en">Funding</span><span class="lang-fr">Financement</span></b><span class="lang-en">Full cost of study + stipend</span><span class="lang-fr">Co&ucirc;t total des &eacute;tudes + allocation</span></div>
+        <div><b><span class="lang-en">Location</span><span class="lang-fr">Lieu</span></b><span class="lang-en">Cambridge, United Kingdom</span><span class="lang-fr">Cambridge, Royaume-Uni</span></div>
+        <div><b><span class="lang-en">Deadline (varies by course)</span><span class="lang-fr">&Eacute;ch&eacute;ance (selon la formation)</span></b><span class="lang-en">8 Dec 2026 or 6 Jan 2027</span><span class="lang-fr">8 d&eacute;c. 2026 ou 6 janv. 2027</span></div>
+      </div>
+      <details>
+        <summary><span class="lang-en">Eligibility &amp; requirements</span><span class="lang-fr">&Eacute;ligibilit&eacute; et exigences</span></summary>
+        <ul>
+          <li><span class="lang-en">Open to citizens of any country outside the UK, including Uganda</span><span class="lang-fr">Ouverte aux citoyens de tout pays hors du Royaume-Uni, y compris l'Ouganda</span></li>
+          <li><span class="lang-en">You must apply for, and be admitted to, a Cambridge postgraduate course first &mdash; the Gates application sits alongside that admission application</span><span class="lang-fr">Vous devez d'abord postuler &agrave; un programme de troisi&egrave;me cycle &agrave; Cambridge et y &ecirc;tre admis(e) &mdash; la candidature Gates s'ajoute &agrave; cette admission</span></li>
+          <li><span class="lang-en">Because of this, Gates applicants face an earlier internal deadline than ordinary Cambridge applicants</span><span class="lang-fr">De ce fait, les candidats Gates doivent respecter une &eacute;ch&eacute;ance interne plus pr&eacute;coce que les candidats ordinaires de Cambridge</span></li>
+        </ul>
+      </details>
+      <div class="opp-links">
+        <a href="https://www.gatescambridge.org/apply/" target="_blank">🔗 <span class="lang-en">Official application page</span><span class="lang-fr">Page officielle de candidature</span></a>
+      </div>
+      <p class="opp-verified"><span class="lang-en">Last verified: October 2026, against gatescambridge.org</span><span class="lang-fr">Derni&egrave;re v&eacute;rification&nbsp;: octobre 2026, sur gatescambridge.org</span></p>
+    </div>
+
+    <!-- KNIGHT-HENNESSY -->
+    <div class="opp-card" data-deadline="2026-10-06T20:00:00Z">
+      <div class="opp-head">
+        <h3>🇺🇸 Knight-Hennessy Scholars</h3>
+        <span class="opp-status">&nbsp;</span>
+      </div>
+      <div class="opp-countdown"></div>
+      <p><span class="lang-en">A fully funded graduate scholarship at Stanford University, open globally and covering any
+        eligible graduate programme at Stanford, not just one field.</span>
+        <span class="lang-fr">Une bourse de troisi&egrave;me cycle enti&egrave;rement financ&eacute;e &agrave; l'Universit&eacute;
+        Stanford, ouverte au monde entier et couvrant tout programme de troisi&egrave;me cycle &eacute;ligible &agrave;
+        Stanford, pas une seule fili&egrave;re.</span></p>
+      <div class="opp-meta">
+        <div><b><span class="lang-en">Level</span><span class="lang-fr">Niveau</span></b><span class="lang-en">Any graduate degree at Stanford</span><span class="lang-fr">Tout dipl&ocirc;me de troisi&egrave;me cycle &agrave; Stanford</span></div>
+        <div><b><span class="lang-en">Funding</span><span class="lang-fr">Financement</span></b><span class="lang-en">Full tuition + stipend, up to 3 years</span><span class="lang-fr">Scolarit&eacute; compl&egrave;te + allocation, jusqu'&agrave; 3 ans</span></div>
+        <div><b><span class="lang-en">Location</span><span class="lang-fr">Lieu</span></b><span class="lang-en">Stanford, United States</span><span class="lang-fr">Stanford, &Eacute;tats-Unis</span></div>
+        <div><b><span class="lang-en">2027 cycle deadline</span><span class="lang-fr">&Eacute;ch&eacute;ance cycle 2027</span></b><span class="lang-en">Has passed &mdash; watch for the 2028 cycle</span><span class="lang-fr">D&eacute;pass&eacute;e &mdash; surveillez le cycle 2028</span></div>
+      </div>
+      <details>
+        <summary><span class="lang-en">Eligibility &amp; requirements</span><span class="lang-fr">&Eacute;ligibilit&eacute; et exigences</span></summary>
+        <ul>
+          <li><span class="lang-en">Open to applicants from any country, including Uganda</span><span class="lang-fr">Ouverte aux candidats de tout pays, y compris l'Ouganda</span></li>
+          <li><span class="lang-en">Requires a separate, full Stanford graduate-programme application submitted alongside the Knight-Hennessy application</span><span class="lang-fr">N&eacute;cessite une candidature compl&egrave;te et distincte &agrave; un programme de troisi&egrave;me cycle Stanford, soumise en parall&egrave;le de la candidature Knight-Hennessy</span></li>
+          <li><span class="lang-en">Looks for demonstrated leadership and a commitment to serving others, not just academic results</span><span class="lang-fr">Recherche un leadership d&eacute;montr&eacute; et un engagement au service des autres, pas seulement des r&eacute;sultats acad&eacute;miques</span></li>
+        </ul>
+      </details>
+      <div class="opp-links">
+        <a href="https://knight-hennessy.stanford.edu/" target="_blank">🔗 <span class="lang-en">Official Knight-Hennessy site</span><span class="lang-fr">Site officiel Knight-Hennessy</span></a>
+      </div>
+      <p class="opp-verified"><span class="lang-en">Last verified: October 2026, against knight-hennessy.stanford.edu &mdash; the 2027 cycle deadline
+        (6 October 2026) has already passed as this page was written, so this card is a preview of the next cycle you should watch for.</span>
+        <span class="lang-fr">Derni&egrave;re v&eacute;rification&nbsp;: octobre 2026, sur knight-hennessy.stanford.edu &mdash;
+        l'&eacute;ch&eacute;ance du cycle 2027 (6 octobre 2026) est d&eacute;j&agrave; pass&eacute;e au moment de la r&eacute;daction
+        de cette page, cette fiche sert donc d'aper&ccedil;u du prochain cycle &agrave; surveiller.</span></p>
+    </div>
+
+    <!-- YENCHING ACADEMY -->
+    <div class="opp-card" data-deadline="2026-11-30T23:59:00Z">
+      <div class="opp-head">
+        <h3>🇨🇳 Yenching Academy Scholarship</h3>
+        <span class="opp-status">&nbsp;</span>
+      </div>
+      <div class="opp-countdown"></div>
+      <p><span class="lang-en">A fully funded, one-year interdisciplinary Master's in China Studies at Peking University,
+        with the large majority of each cohort coming from outside China.</span>
+        <span class="lang-fr">Un master interdisciplinaire d'un an, enti&egrave;rement financ&eacute;, en &eacute;tudes
+        chinoises &agrave; l'Universit&eacute; de P&eacute;kin, dont la grande majorit&eacute; de chaque promotion vient de
+        l'ext&eacute;rieur de la Chine.</span></p>
+      <div class="opp-meta">
+        <div><b><span class="lang-en">Level</span><span class="lang-fr">Niveau</span></b><span class="lang-en">Master's (1 year)</span><span class="lang-fr">Master (1 an)</span></div>
+        <div><b><span class="lang-en">Funding</span><span class="lang-fr">Financement</span></b><span class="lang-en">Fully funded (tuition, housing, stipend, travel)</span><span class="lang-fr">Enti&egrave;rement financ&eacute; (scolarit&eacute;, logement, allocation, voyage)</span></div>
+        <div><b><span class="lang-en">Location</span><span class="lang-fr">Lieu</span></b><span class="lang-en">Beijing, China</span><span class="lang-fr">P&eacute;kin, Chine</span></div>
+        <div><b><span class="lang-en">Deadline</span><span class="lang-fr">&Eacute;ch&eacute;ance</span></b>30 Nov 2026</div>
+      </div>
+      <details>
+        <summary><span class="lang-en">Eligibility &amp; requirements</span><span class="lang-fr">&Eacute;ligibilit&eacute; et exigences</span></summary>
+        <ul>
+          <li><span class="lang-en">Bachelor's degree completed, or expected by the following August</span><span class="lang-fr">Licence obtenue, ou attendue d'ici le mois d'ao&ucirc;t suivant</span></li>
+          <li><span class="lang-en">English proficiency required (IELTS 7.0 / TOEFL 100 or equivalent) &mdash; Chinese is not required to apply</span><span class="lang-fr">Ma&icirc;trise de l'anglais requise (IELTS 7.0 / TOEFL 100 ou &eacute;quivalent) &mdash; le chinois n'est pas requis pour postuler</span></li>
+          <li><span class="lang-en">Strong academic record plus demonstrated leadership or community engagement</span><span class="lang-fr">Solide dossier acad&eacute;mique et engagement communautaire ou leadership d&eacute;montr&eacute;</span></li>
+        </ul>
+      </details>
+      <div class="opp-links">
+        <a href="https://yenchingacademy.pku.edu.cn/" target="_blank">🔗 <span class="lang-en">Official Yenching Academy site</span><span class="lang-fr">Site officiel de l'Acad&eacute;mie Yenching</span></a>
+      </div>
+      <p class="opp-verified"><span class="lang-en">Last verified: October 2026, against yenchingacademy.pku.edu.cn</span><span class="lang-fr">Derni&egrave;re v&eacute;rification&nbsp;: octobre 2026, sur yenchingacademy.pku.edu.cn</span></p>
+    </div>
+
+    <!-- AFOX / MASTERCARD FOUNDATION -->
+    <div class="opp-card" data-deadline="2027-01-06T23:59:00Z">
+      <div class="opp-head">
+        <h3>🇬🇧 AfOx Scholarship (Mastercard Foundation at Oxford)</h3>
+        <span class="opp-status">&nbsp;</span>
+      </div>
+      <div class="opp-countdown"></div>
+      <p><span class="lang-en">A partnership between the Africa Oxford Initiative, the Mastercard Foundation, and Oxford's
+        Sa&iuml;d Business School, funding a small number of African students each year for the Oxford MBA.</span>
+        <span class="lang-fr">Un partenariat entre l'Africa Oxford Initiative, la Mastercard Foundation et la Sa&iuml;d
+        Business School d'Oxford, finan&ccedil;ant chaque ann&eacute;e un petit nombre d'&eacute;tudiants africains pour le
+        MBA d'Oxford.</span></p>
+      <div class="opp-meta">
+        <div><b><span class="lang-en">Level</span><span class="lang-fr">Niveau</span></b><span class="lang-en">MBA</span><span class="lang-fr">MBA</span></div>
+        <div><b><span class="lang-en">Funding</span><span class="lang-fr">Financement</span></b><span class="lang-en">Full tuition + living costs</span><span class="lang-fr">Scolarit&eacute; compl&egrave;te + frais de subsistance</span></div>
+        <div><b><span class="lang-en">Location</span><span class="lang-fr">Lieu</span></b><span class="lang-en">Oxford, United Kingdom</span><span class="lang-fr">Oxford, Royaume-Uni</span></div>
+        <div><b><span class="lang-en">Deadline</span><span class="lang-fr">&Eacute;ch&eacute;ance</span></b>6 Jan 2027</div>
+      </div>
+      <details>
+        <summary><span class="lang-en">Eligibility &amp; requirements</span><span class="lang-fr">&Eacute;ligibilit&eacute; et exigences</span></summary>
+        <ul>
+          <li><span class="lang-en">African citizen, ordinarily resident in Africa</span><span class="lang-fr">Citoyen(ne) africain(e), r&eacute;sidant habituellement en Afrique</span></li>
+          <li><span class="lang-en">Must not already hold a Master's degree</span><span class="lang-fr">Ne doit pas d&eacute;j&agrave; avoir un dipl&ocirc;me de master</span></li>
+          <li><span class="lang-en">There is no separate scholarship form &mdash; you apply to the Oxford MBA itself, and eligible applicants are automatically considered</span><span class="lang-fr">Il n'existe pas de formulaire de bourse distinct &mdash; vous postulez au MBA d'Oxford lui-m&ecirc;me, et les candidats &eacute;ligibles sont automatiquement consid&eacute;r&eacute;s</span></li>
+        </ul>
+      </details>
+      <div class="opp-links">
+        <a href="https://www.africaoxford.org/" target="_blank">🔗 <span class="lang-en">Africa Oxford Initiative site</span><span class="lang-fr">Site de l'Africa Oxford Initiative</span></a>
+      </div>
+      <p class="opp-verified"><span class="lang-en">Last verified: October 2026, against africaoxford.org and the official Sa&iuml;d Business School
+        AfOx page</span>
+        <span class="lang-fr">Derni&egrave;re v&eacute;rification&nbsp;: octobre 2026, sur africaoxford.org et la page
+        officielle AfOx de la Sa&iuml;d Business School</span></p>
+    </div>
+
+    <!-- EAC MASTERS SCHOLARSHIP -->
+    <div class="opp-card">
+      <div class="opp-head">
+        <h3>🌍 EAC Masters Scholarship Programme</h3>
+        <span class="opp-status status-varies"><span class="lang-en">Opens Annually</span><span class="lang-fr">Ouverture annuelle</span></span>
+      </div>
+      <p><span class="lang-en">A regional scholarship, funded through the Inter-University Council for East Africa with
+        German development bank KfW, supporting talented students from East African Community countries to study a
+        Master's in another EAC country. The most recent intake's deadline (10 September 2026) has already passed,
+        but the programme runs annually, so it's worth watching for the next call for applications.</span>
+        <span class="lang-fr">Une bourse r&eacute;gionale, financ&eacute;e via le Conseil Interuniversitaire pour l'Afrique
+        de l'Est avec la banque allemande de d&eacute;veloppement KfW, soutenant des &eacute;tudiants talentueux des pays
+        de la Communaut&eacute; d'Afrique de l'Est pour un master dans un autre pays de la CAE. L'&eacute;ch&eacute;ance du
+        dernier appel (10 septembre 2026) est d&eacute;j&agrave; pass&eacute;e, mais le programme revient chaque ann&eacute;e
+        &mdash; surveillez le prochain appel &agrave; candidatures.</span></p>
+      <div class="opp-meta">
+        <div><b><span class="lang-en">Level</span><span class="lang-fr">Niveau</span></b><span class="lang-en">Master's</span><span class="lang-fr">Master</span></div>
+        <div><b><span class="lang-en">Funding</span><span class="lang-fr">Financement</span></b><span class="lang-en">Fully funded</span><span class="lang-fr">Enti&egrave;rement financ&eacute;e</span></div>
+        <div><b><span class="lang-en">Location</span><span class="lang-fr">Lieu</span></b><span class="lang-en">Another EAC country (Kenya, Tanzania, Rwanda, Burundi, DR Congo, South Sudan, Somalia)</span><span class="lang-fr">Un autre pays de la CAE (Kenya, Tanzanie, Rwanda, Burundi, RD Congo, Soudan du Sud, Somalie)</span></div>
+      </div>
+      <details>
+        <summary><span class="lang-en">Eligibility &amp; requirements</span><span class="lang-fr">&Eacute;ligibilit&eacute; et exigences</span></summary>
+        <ul>
+          <li><span class="lang-en">Citizen of an EAC member state, including Uganda, under 35 years old</span><span class="lang-fr">Citoyen(ne) d'un &Eacute;tat membre de la CAE, dont l'Ouganda, &acirc;g&eacute;(e) de moins de 35 ans</span></li>
+          <li><span class="lang-en">Bachelor's degree with at least Second Class Upper Division (or equivalent)</span><span class="lang-fr">Licence avec au moins une mention Second Class Upper Division (ou &eacute;quivalent)</span></li>
+          <li><span class="lang-en">Must study in a priority field (e.g. mathematics, engineering, science, technology, business) at a participating university outside Uganda</span><span class="lang-fr">Doit &eacute;tudier dans une fili&egrave;re prioritaire (ex&nbsp;: math&eacute;matiques, ing&eacute;nierie, sciences, technologie, gestion) dans une universit&eacute; participante hors de l'Ouganda</span></li>
+          <li><span class="lang-en">You generally need admission to an eligible programme first, then apply for the scholarship itself</span><span class="lang-fr">Il faut g&eacute;n&eacute;ralement &ecirc;tre admis(e) dans un programme &eacute;ligible avant de postuler &agrave; la bourse elle-m&ecirc;me</span></li>
+        </ul>
+      </details>
+      <div class="opp-links">
+        <a href="https://www.iucea.org/" target="_blank">🔗 <span class="lang-en">Inter-University Council for East Africa</span><span class="lang-fr">Conseil interuniversitaire pour l'Afrique de l'Est</span></a>
+      </div>
+      <p class="opp-verified"><span class="lang-en">Last verified: October 2026, against iucea.org and official EAC Scholarship Programme call documents</span><span class="lang-fr">Derni&egrave;re v&eacute;rification&nbsp;: octobre 2026, sur iucea.org et les documents officiels d'appel du programme de bourses de la CAE</span></p>
+    </div>
+
+    <!-- MEXT -->
+    <div class="opp-card">
+      <div class="opp-head">
+        <h3>🇯🇵 MEXT Japanese Government Scholarship</h3>
+        <span class="opp-status status-varies"><span class="lang-en">Opens Annually</span><span class="lang-fr">Ouverture annuelle</span></span>
+      </div>
+      <p><span class="lang-en">Japan's Ministry of Education funds several scholarship tracks &mdash; Research Student,
+        College of Technology, Specialized Training College, and Teacher Training &mdash; administered through the
+        Japanese Embassy in Uganda rather than online. Applications typically open in April with a deadline around
+        mid-to-late May, though the Teacher Training track runs on its own earlier cycle (around January&ndash;February).</span>
+        <span class="lang-fr">Le minist&egrave;re japonais de l'&Eacute;ducation finance plusieurs fili&egrave;res de bourses
+        &mdash; &eacute;tudiant chercheur, &eacute;cole technique sup&eacute;rieure, &eacute;cole de formation
+        sp&eacute;cialis&eacute;e, et formation des enseignants &mdash; g&eacute;r&eacute;es via l'ambassade du Japon en
+        Ouganda plut&ocirc;t qu'en ligne. Les candidatures ouvrent g&eacute;n&eacute;ralement en avril, avec une
+        &eacute;ch&eacute;ance mi &agrave; fin mai, bien que la fili&egrave;re formation des enseignants suive son propre
+        cycle plus pr&eacute;coce (autour de janvier&ndash;f&eacute;vrier).</span></p>
+      <div class="opp-meta">
+        <div><b><span class="lang-en">Level</span><span class="lang-fr">Niveau</span></b><span class="lang-en">Varies by track (research, technical, teacher training)</span><span class="lang-fr">Variable selon la fili&egrave;re (recherche, technique, formation des enseignants)</span></div>
+        <div><b><span class="lang-en">Funding</span><span class="lang-fr">Financement</span></b><span class="lang-en">Fully funded</span><span class="lang-fr">Enti&egrave;rement financ&eacute;e</span></div>
+        <div><b><span class="lang-en">Location</span><span class="lang-fr">Lieu</span></b><span class="lang-en">Japan</span><span class="lang-fr">Japon</span></div>
+      </div>
+      <div class="warn-box" style="margin:10px 0;">
+        <span class="lang-en">Applications are submitted physically (original documents plus copies) at the embassy &mdash; emailed applications
+          are not accepted, and documents are not returned, so plan to make your own copies before submitting.</span>
+        <span class="lang-fr">Les candidatures se font physiquement (documents originaux et copies) &agrave; l'ambassade
+          &mdash; les candidatures par e-mail ne sont pas accept&eacute;es et les documents ne sont pas restitu&eacute;s,
+          pensez donc &agrave; conserver vos propres copies avant de soumettre.</span>
+      </div>
+      <div class="opp-links">
+        <a href="https://www.ug.emb-japan.go.jp/itpr_en/culture_study.html" target="_blank">🔗 <span class="lang-en">Japanese Embassy in Uganda &mdash; scholarships page</span><span class="lang-fr">Ambassade du Japon en Ouganda &mdash; page des bourses</span></a>
+      </div>
+      <p class="opp-verified"><span class="lang-en">Last verified: October 2026, against ug.emb-japan.go.jp. Always check this page directly each
+        year rather than relying on the previous year's dates.</span>
+        <span class="lang-fr">Derni&egrave;re v&eacute;rification&nbsp;: octobre 2026, sur ug.emb-japan.go.jp. V&eacute;rifiez
+        toujours cette page directement chaque ann&eacute;e plut&ocirc;t que de vous fier aux dates de l'ann&eacute;e
+        pr&eacute;c&eacute;dente.</span></p>
+    </div>
+
+    <!-- JIM LEECH FELLOWSHIP -->
+    <div class="opp-card" data-deadline="2026-12-01T17:59:00Z">
+      <div class="opp-head">
+        <h3>🇨🇦 Jim Leech Mastercard Foundation Fellowship on Entrepreneurship</h3>
+        <span class="opp-status">&nbsp;</span>
+      </div>
+      <div class="opp-countdown"></div>
+      <p><span class="lang-en">A fully online entrepreneurship programme run by Queen's University in Canada, for students and recent graduates
+        from African institutions. You build and pitch a business idea over about eight months; the strongest teams become
+        Fellows and receive a stipend, seed support and mentoring. It is not a degree, and you don't have to leave Uganda.</span>
+        <span class="lang-fr">Un programme d'entrepreneuriat enti&egrave;rement en ligne, men&eacute; par l'Universit&eacute; Queen's au Canada, pour des
+        &eacute;tudiants et jeunes dipl&ocirc;m&eacute;s d'&eacute;tablissements africains. Vous construisez et pr&eacute;sentez une id&eacute;e d'entreprise sur
+        environ huit mois&nbsp;; les meilleures &eacute;quipes deviennent Fellows et re&ccedil;oivent une allocation, un soutien de d&eacute;marrage et
+        un mentorat. Ce n'est pas un dipl&ocirc;me, et vous n'avez pas &agrave; quitter l'Ouganda.</span></p>
+      <div class="opp-meta">
+        <div><b><span class="lang-en">Level</span><span class="lang-fr">Niveau</span></b><span class="lang-en">Non-degree fellowship</span><span class="lang-fr">Bourse sans dipl&ocirc;me</span></div>
+        <div><b><span class="lang-en">Funding</span><span class="lang-fr">Financement</span></b><span class="lang-en">Stipend for selected Fellows (amount to confirm)</span><span class="lang-fr">Allocation pour les Fellows retenus (montant &agrave; confirmer)</span></div>
+        <div><b><span class="lang-en">Location</span><span class="lang-fr">Lieu</span></b><span class="lang-en">Fully online</span><span class="lang-fr">Enti&egrave;rement en ligne</span></div>
+        <div><b><span class="lang-en">Deadline</span><span class="lang-fr">&Eacute;ch&eacute;ance</span></b>1 Dec 2026</div>
+      </div>
+      <details>
+        <summary><span class="lang-en">Eligibility &amp; requirements</span><span class="lang-fr">&Eacute;ligibilit&eacute; et exigences</span></summary>
+        <ul>
+          <li><span class="lang-en">A student or recent graduate of a post-secondary institution in Africa, in any field</span><span class="lang-fr">&Eacute;tudiant(e) ou jeune dipl&ocirc;m&eacute;(e) d'un &eacute;tablissement post-secondaire africain, dans n'importe quelle discipline</span></li>
+          <li><span class="lang-en">Able to commit at least 10 hours a week and to meet assignment deadlines across the programme</span><span class="lang-fr">Capable de consacrer au moins 10 heures par semaine et de respecter les &eacute;ch&eacute;ances tout au long du programme</span></li>
+          <li><span class="lang-en">Reliable internet access and a device for online sessions</span><span class="lang-fr">Acc&egrave;s internet fiable et appareil pour les sessions en ligne</span></li>
+          <li><span class="lang-en">Timing matters if you're in France: the programme runs roughly January to August, so check it fits around your assistantship hours</span><span class="lang-fr">Le calendrier compte si vous &ecirc;tes en France&nbsp;: le programme court environ de janvier &agrave; ao&ucirc;t, v&eacute;rifiez donc qu'il s'accorde avec vos heures d'assistant</span></li>
+        </ul>
+      </details>
+      <div class="opp-links">
+        <a href="https://www.queensu.ca/innovationcentre/programs/jim-leech-mastercard-foundation-fellowship-entrepreneurship" target="_blank">🔗 <span class="lang-en">Official programme page</span><span class="lang-fr">Page officielle du programme</span></a>
+      </div>
+      <p class="opp-verified"><span class="lang-en">Last verified: October 2026, against queensu.ca. The page lists the stipend in two different currencies/amounts, so confirm it with the programme team before relying on it.</span><span class="lang-fr">Derni&egrave;re v&eacute;rification&nbsp;: octobre 2026, sur queensu.ca. La page indique l'allocation sous deux montants/devises diff&eacute;rents, confirmez-la avec l'&eacute;quipe du programme avant de vous y fier.</span></p>
+    </div>
+
+    <!-- UNIVERSITY OF LINCOLN AFRICA SCHOLARSHIP -->
+    <div class="opp-card">
+      <div class="opp-head">
+        <h3>🇬🇧 University of Lincoln Africa Scholarship</h3>
+        <span class="opp-status status-varies"><span class="lang-en">Automatic with admission</span><span class="lang-fr">Automatique avec l'admission</span></span>
+      </div>
+      <p><span class="lang-en">A tuition discount for African students taking a full-time Master's (postgraduate taught) course at the University of
+        Lincoln in the UK. There's no separate application: if you're eligible and hold an offer, it is applied for you.
+        Be clear on what it is: a partial reduction in first-year fees, not full funding, so it works best alongside other
+        sources of money.</span>
+        <span class="lang-fr">Une r&eacute;duction de frais de scolarit&eacute; pour les &eacute;tudiants africains suivant un master &agrave; temps plein &agrave; l'Universit&eacute; de
+        Lincoln, au Royaume-Uni. Il n'y a pas de candidature distincte&nbsp;: si vous &ecirc;tes &eacute;ligible et avez re&ccedil;u une offre, elle
+        est appliqu&eacute;e pour vous. Soyons clairs&nbsp;: c'est une r&eacute;duction partielle des frais de premi&egrave;re ann&eacute;e, pas un financement
+        complet, elle fonctionne donc mieux en compl&eacute;ment d'autres sources.</span></p>
+      <div class="opp-meta">
+        <div><b><span class="lang-en">Level</span><span class="lang-fr">Niveau</span></b><span class="lang-en">Master's (taught, full-time)</span><span class="lang-fr">Master (enseign&eacute;, temps plein)</span></div>
+        <div><b><span class="lang-en">Funding</span><span class="lang-fr">Financement</span></b><span class="lang-en">&pound;4,000&ndash;&pound;5,000 off year-one tuition</span><span class="lang-fr">4&nbsp;000&ndash;5&nbsp;000&nbsp;&pound; de r&eacute;duction sur la 1<sup>re</sup> ann&eacute;e</span></div>
+        <div><b><span class="lang-en">Location</span><span class="lang-fr">Lieu</span></b><span class="lang-en">Lincoln, United Kingdom</span><span class="lang-fr">Lincoln, Royaume-Uni</span></div>
+      </div>
+      <details>
+        <summary><span class="lang-en">Eligibility &amp; requirements</span><span class="lang-fr">&Eacute;ligibilit&eacute; et exigences</span></summary>
+        <ul>
+          <li><span class="lang-en">A national or permanent resident of an African country</span><span class="lang-fr">Ressortissant(e) ou r&eacute;sident(e) permanent(e) d'un pays africain</span></li>
+          <li><span class="lang-en">An offer (conditional or unconditional) for a full-time postgraduate taught course starting on an eligible intake</span><span class="lang-fr">Une offre (conditionnelle ou inconditionnelle) pour un master enseign&eacute; &agrave; temps plein d&eacute;butant &agrave; une rentr&eacute;e &eacute;ligible</span></li>
+          <li><span class="lang-en">&pound;5,000 for a first degree at about UK 2:1 level or higher; &pound;4,000 for about 2:2 level (the university publishes Ugandan grade equivalents on its country pages)</span><span class="lang-fr">5&nbsp;000&nbsp;&pound; pour une licence d'environ niveau 2:1 britannique ou plus&nbsp;; 4&nbsp;000&nbsp;&pound; pour un niveau d'environ 2:2 (l'universit&eacute; publie les &eacute;quivalences de notes ougandaises sur ses pages pays)</span></li>
+        </ul>
+      </details>
+      <div class="warn-box" style="margin:10px 0;">
+        <span class="lang-en">The official page doesn't state a deadline, so there isn't a fixed "scholarship date": what matters is your admission deadline for the intake you want. Check it with the university's International Office.</span>
+        <span class="lang-fr">La page officielle n'indique pas de date limite&nbsp;: il n'y a donc pas de date fixe pour la bourse, ce qui compte est la date limite d'admission pour la rentr&eacute;e visis&eacute;e. V&eacute;rifiez-la aupr&egrave;s du service international de l'universit&eacute;.</span>
+      </div>
+      <div class="opp-links">
+        <a href="https://www.lincoln.ac.uk/studywithus/scholarshipsandbursaries/africascholarship/" target="_blank">🔗 <span class="lang-en">Official University of Lincoln page</span><span class="lang-fr">Page officielle de l'Universit&eacute; de Lincoln</span></a>
+      </div>
+      <p class="opp-verified"><span class="lang-en">Last verified: October 2026, against lincoln.ac.uk. Amounts and intakes change, so recheck before applying.</span><span class="lang-fr">Derni&egrave;re v&eacute;rification&nbsp;: octobre 2026, sur lincoln.ac.uk. Les montants et rentr&eacute;es changent, rev&eacute;rifiez avant de postuler.</span></p>
+    </div>
+
+    <!-- AALTO EXCELLENCE SCHOLARSHIP -->
+    <div class="opp-card" data-opens="2026-12-07T07:00:00Z" data-deadline="2027-01-05T13:00:00Z">
+      <div class="opp-head">
+        <h3>🇫🇮 Aalto University Excellence Scholarship</h3>
+        <span class="opp-status">&nbsp;</span>
+      </div>
+      <div class="opp-countdown"></div>
+      <p><span class="lang-en">A competitive tuition-fee waiver at Aalto University in Finland, for applicants from outside the EU/EEA
+        who are admitted to an English-taught Master's programme. It covers tuition only, not living costs, so it works
+        best alongside other funding.</span>
+        <span class="lang-fr">Une exon&eacute;ration comp&eacute;titive des frais de scolarit&eacute; &agrave; l'Universit&eacute; Aalto en Finlande, pour les candidats hors UE/EEE
+        admis dans un master enseign&eacute; en anglais. Elle couvre uniquement les frais de scolarit&eacute;, pas les frais de vie, et
+        fonctionne donc mieux en compl&eacute;ment d'autres financements.</span></p>
+      <div class="opp-meta">
+        <div><b><span class="lang-en">Level</span><span class="lang-fr">Niveau</span></b><span class="lang-en">Master's (also bachelor's, on a different timeline)</span><span class="lang-fr">Master (aussi licence, avec un autre calendrier)</span></div>
+        <div><b><span class="lang-en">Funding</span><span class="lang-fr">Financement</span></b><span class="lang-en">Full tuition waiver, no living costs</span><span class="lang-fr">Exon&eacute;ration totale des frais de scolarit&eacute;, sans frais de vie</span></div>
+        <div><b><span class="lang-en">Location</span><span class="lang-fr">Lieu</span></b><span class="lang-en">Finland</span><span class="lang-fr">Finlande</span></div>
+        <div><b><span class="lang-en">Master's deadline (autumn 2027)</span><span class="lang-fr">&Eacute;ch&eacute;ance master (automne 2027)</span></b>5 Jan 2027, 15:00 Finland (16:00 Uganda)</div>
+      </div>
+      <details>
+        <summary><span class="lang-en">Eligibility &amp; requirements</span><span class="lang-fr">&Eacute;ligibilit&eacute; et exigences</span></summary>
+        <ul>
+          <li><span class="lang-en">Open to applicants who are not EU/EEA or Swiss citizens and would normally pay tuition fees (Ugandan citizens qualify on this point)</span><span class="lang-fr">Ouverte aux candidats non citoyens de l'UE/EEE ou de Suisse qui paieraient normalement des frais de scolarit&eacute; (les citoyens ougandais sont concern&eacute;s)</span></li>
+          <li><span class="lang-en">There is no separate scholarship form: you request it by answering "yes" to the scholarship question <i>inside</i> your Master's application, during the application period only. Once the window closes, it can't be added</span><span class="lang-fr">Il n'y a pas de formulaire distinct&nbsp;: vous la demandez en r&eacute;pondant &laquo;&nbsp;oui&nbsp;&raquo; &agrave; la question sur la bourse <i>dans</i> votre candidature au master, pendant la p&eacute;riode de candidature uniquement. Une fois la fen&ecirc;tre ferm&eacute;e, on ne peut plus l'ajouter</span></li>
+          <li><span class="lang-en">Your application form must be submitted by 5 Jan 2027, and all supporting documents uploaded by 12 Jan 2027, 15:00 Finland time, or the file is rejected as incomplete</span><span class="lang-fr">Votre formulaire doit &ecirc;tre soumis avant le 5 janv. 2027, et tous les justificatifs t&eacute;l&eacute;vers&eacute;s avant le 12 janv. 2027 &agrave; 15h00 (heure de Finlande), sinon le dossier est rejet&eacute; comme incomplet</span></li>
+          <li><span class="lang-en">Very few awards are given, and some programmes may award none. Selection is merit-based, and meeting the entry requirements doesn't guarantee it</span><span class="lang-fr">Tr&egrave;s peu de bourses sont attribu&eacute;es, et certains programmes peuvent n'en attribuer aucune. La s&eacute;lection est fond&eacute;e sur le m&eacute;rite, et remplir les conditions d'admission ne la garantit pas</span></li>
+          <li><span class="lang-en">Budget for living costs yourself: Aalto advises at least &euro;800 a month, and you'll also need to show funds for a Finnish residence permit</span><span class="lang-fr">Pr&eacute;voyez vous-m&ecirc;me vos frais de vie&nbsp;: Aalto conseille au moins 800&nbsp;&euro; par mois, et vous devrez aussi prouver des fonds pour un titre de s&eacute;jour finlandais</span></li>
+          <li><span class="lang-en">Check that your own degree is accepted by the specific programme before you apply, since each Master's sets its own entry requirements</span><span class="lang-fr">V&eacute;rifiez que votre dipl&ocirc;me est accept&eacute; par le programme pr&eacute;cis avant de postuler, car chaque master fixe ses propres conditions d'admission</span></li>
+        </ul>
+      </details>
+      <div class="opp-links">
+        <a href="https://www.aalto.fi/en/admission-services/apply-to-masters-programmes" target="_blank">🔗 <span class="lang-en">Aalto Master's admissions</span><span class="lang-fr">Admissions master d'Aalto</span></a>
+      </div>
+      <p class="opp-verified"><span class="lang-en">Last verified: October 2026, against aalto.fi. Applications open 7 Dec 2026 at 09:00 Finland time (10:00 Uganda). Dates are listed in Finland time, so double-check them on Aalto's page before you apply.</span><span class="lang-fr">Derni&egrave;re v&eacute;rification&nbsp;: octobre 2026, sur aalto.fi. Les candidatures ouvrent le 7 d&eacute;c. 2026 &agrave; 9h00 heure de Finlande (10h00 en Ouganda). Les dates sont donn&eacute;es en heure de Finlande, rev&eacute;rifiez-les sur la page d'Aalto avant de postuler.</span></p>
+    </div>
+
+    <div class="opp-card">
+      <div class="opp-head">
+        <h3>🇮🇪 Government of Ireland International Education Scholarships</h3>
+        <span class="opp-status status-varies"><span class="lang-en">Opens Annually</span><span class="lang-fr">Ouvre chaque ann&eacute;e</span></span>
+      </div>
+      <p><span class="lang-en">An Irish government award for one year of postgraduate study at an Irish higher education institution. You apply
+        through a national online portal once you hold an offer of admission, and your host institution then shortlists
+        candidates before an independent panel makes the final choice. Around 60 awards are made each year. The most recent
+        round closed in March 2026, so expect the next call to open early in the year, and watch the HEA page for dates.</span>
+        <span class="lang-fr">Une bourse du gouvernement irlandais pour une ann&eacute;e d'&eacute;tudes postgraduate dans un &eacute;tablissement
+        irlandais d'enseignement sup&eacute;rieur. Vous postulez via un portail national en ligne une fois votre admission
+        obtenue&nbsp;; votre &eacute;tablissement d'accueil pr&eacute;s&eacute;lectionne ensuite les candidats avant le choix final par un jury
+        ind&eacute;pendant. Environ 60 bourses sont attribu&eacute;es chaque ann&eacute;e. Le dernier tour s'est cl&ocirc;tur&eacute; en mars 2026&nbsp;;
+        attendez-vous &agrave; une prochaine session en d&eacute;but d'ann&eacute;e et surveillez la page du HEA.</span></p>
+      <div class="opp-meta">
+        <div><b><span class="lang-en">Level</span><span class="lang-fr">Niveau</span></b><span class="lang-en">Master's, postgraduate diploma or PhD</span><span class="lang-fr">Master, dipl&ocirc;me postgraduate ou doctorat</span></div>
+        <div><b><span class="lang-en">Funding</span><span class="lang-fr">Financement</span></b><span class="lang-en">&euro;10,000 stipend + full tuition waiver</span><span class="lang-fr">Allocation de 10&nbsp;000&nbsp;&euro; + exon&eacute;ration totale des frais</span></div>
+        <div><b><span class="lang-en">Location</span><span class="lang-fr">Lieu</span></b><span class="lang-en">Ireland</span><span class="lang-fr">Irlande</span></div>
+      </div>
+      <details>
+        <summary><span class="lang-en">Eligibility &amp; requirements</span><span class="lang-fr">&Eacute;ligibilit&eacute; et exigences</span></summary>
+        <ul>
+          <li><span class="lang-en">Open to citizens of countries outside the EU/EEA, Switzerland and the UK, which includes Uganda</span><span class="lang-fr">Ouverte aux ressortissants de pays hors UE/EEE, Suisse et Royaume-Uni, dont l'Ouganda</span></li>
+          <li><span class="lang-en">A conditional or final offer from an eligible Irish institution is needed when you apply</span><span class="lang-fr">Une offre d'admission conditionnelle ou d&eacute;finitive d'un &eacute;tablissement irlandais &eacute;ligible est requise au moment de postuler</span></li>
+          <li><span class="lang-en">Two references and proof of admission are uploaded through the portal; applications cannot be edited after submitting</span><span class="lang-fr">Deux r&eacute;f&eacute;rences et la preuve d'admission sont t&eacute;l&eacute;vers&eacute;es sur le portail&nbsp;; aucune modification apr&egrave;s envoi</span></li>
+          <li><span class="lang-en">Past recipients of this award cannot apply again; only one application per cycle</span><span class="lang-fr">Les anciens laur&eacute;ats ne peuvent pas repostuler&nbsp;; une seule candidature par cycle</span></li>
+        </ul>
+      </details>
+      <div class="opp-links">
+        <a href="https://hea.ie/policy/internationalisation/goi-ies" target="_blank">🔗 <span class="lang-en">Official HEA page</span><span class="lang-fr">Page officielle du HEA</span></a>
+      </div>
+      <p class="opp-verified"><span class="lang-en">Last verified: October 2026, against hea.ie. No date had been published for the next round; check the official page.</span><span class="lang-fr">Derni&egrave;re v&eacute;rification&nbsp;: octobre 2026, sur hea.ie. Aucune date n'&eacute;tait publi&eacute;e pour le prochain tour&nbsp;; consultez la page officielle.</span></p>
+    </div>
+
+    <div class="opp-card">
+      <div class="opp-head">
+        <h3>🇸🇪 Swedish Institute Scholarships for Global Professionals</h3>
+        <span class="opp-status status-varies"><span class="lang-en">Opens Annually</span><span class="lang-fr">Ouvre chaque ann&eacute;e</span></span>
+      </div>
+      <p><span class="lang-en">A Swedish government-backed scholarship for people with work and leadership experience who want a Master's in
+        Sweden. It works in two steps: you first apply for a Master's through Sweden's central admissions service, then
+        request the scholarship in a separate window shortly afterwards. In the last cycle, admissions ran mid-October to
+        mid-January and the scholarship portal opened in February, so plan to start preparing around now.</span>
+        <span class="lang-fr">Une bourse soutenue par le gouvernement su&eacute;dois pour les personnes ayant une exp&eacute;rience professionnelle et de
+        leadership qui souhaitent faire un master en Su&egrave;de. Deux &eacute;tapes&nbsp;: vous candidatez d'abord &agrave; un master via le
+        service central d'admission su&eacute;dois, puis demandez la bourse dans une fen&ecirc;tre distincte peu apr&egrave;s. Lors du dernier
+        cycle, les admissions allaient de mi-octobre &agrave; mi-janvier et le portail de la bourse a ouvert en f&eacute;vrier&nbsp;;
+        commencez donc &agrave; vous pr&eacute;parer d&egrave;s maintenant.</span></p>
+      <div class="opp-meta">
+        <div><b><span class="lang-en">Level</span><span class="lang-fr">Niveau</span></b><span class="lang-en">Master's (1&ndash;2 years)</span><span class="lang-fr">Master (1 &agrave; 2 ans)</span></div>
+        <div><b><span class="lang-en">Funding</span><span class="lang-fr">Financement</span></b><span class="lang-en">Tuition, monthly allowance (about SEK 12,000) + travel grant</span><span class="lang-fr">Frais de scolarit&eacute;, allocation mensuelle (env. 12&nbsp;000 SEK) + aide au voyage</span></div>
+        <div><b><span class="lang-en">Location</span><span class="lang-fr">Lieu</span></b><span class="lang-en">Sweden</span><span class="lang-fr">Su&egrave;de</span></div>
+      </div>
+      <details>
+        <summary><span class="lang-en">Eligibility &amp; requirements</span><span class="lang-fr">&Eacute;ligibilit&eacute; et exigences</span></summary>
+        <ul>
+          <li><span class="lang-en">Uganda is on the list of eligible countries</span><span class="lang-fr">L'Ouganda figure parmi les pays &eacute;ligibles</span></li>
+          <li><span class="lang-en">Proven work experience and leadership experience (paid, voluntary or civil-society) are required</span><span class="lang-fr">Une exp&eacute;rience professionnelle et de leadership av&eacute;r&eacute;e (r&eacute;mun&eacute;r&eacute;e, b&eacute;n&eacute;vole ou associative) est exig&eacute;e</span></li>
+          <li><span class="lang-en">You must be admitted to an eligible Master's programme in Sweden and be liable for tuition fees</span><span class="lang-fr">Vous devez &ecirc;tre admis(e) dans un master &eacute;ligible en Su&egrave;de et redevable de frais de scolarit&eacute;</span></li>
+          <li><span class="lang-en">The scholarship does not cover the admissions application fee</span><span class="lang-fr">La bourse ne couvre pas les frais de dossier d'admission</span></li>
+        </ul>
+      </details>
+      <div class="opp-links">
+        <a href="https://si.se/en/apply/scholarships/" target="_blank">🔗 <span class="lang-en">Swedish Institute scholarships</span><span class="lang-fr">Bourses de l'Institut su&eacute;dois</span></a>
+      </div>
+      <p class="opp-verified"><span class="lang-en">Last verified: October 2026, against a scholarship directory summarising the previous cycle. Dates and amounts were not confirmed on si.se, so check there first.</span><span class="lang-fr">Derni&egrave;re v&eacute;rification&nbsp;: octobre 2026, via un annuaire r&eacute;sumant le cycle pr&eacute;c&eacute;dent. Dates et montants non confirm&eacute;s sur si.se&nbsp;; v&eacute;rifiez-les d'abord l&agrave;-bas.</span></p>
+    </div>
+
+    <div class="opp-card" data-deadline="2027-02-28T22:59:00Z">
+      <div class="opp-head">
+        <h3>🇧🇪 VLIR-UOS ICP Connect Scholarships (Belgium)</h3>
+        <span class="opp-status">&nbsp;</span>
+      </div>
+      <div class="opp-countdown"></div>
+      <p><span class="lang-en">Fully funded scholarships from Flemish Belgium for English-taught Master's programmes in development-related fields. You apply for the scholarship and the programme you want through the VLIR-UOS call, then the university checks your admission. The 2027&ndash;2028 call is for studies starting in September 2027, and the University of Antwerp's Institute of Development Policy offers six scholarships on each of its three advanced Master's: Globalisation and Development, Governance and Development, and Development Evaluation and Management. Other Belgian universities offer programmes in fields such as food technology and transport.</span><span class="lang-fr">Des bourses int&eacute;gralement financ&eacute;es par la Flandre (Belgique) pour des masters enseign&eacute;s en anglais dans des domaines li&eacute;s au d&eacute;veloppement. Vous demandez la bourse et le programme choisi via l'appel VLIR-UOS, puis l'universit&eacute; examine votre admission. L'appel 2027&ndash;2028 concerne des &eacute;tudes d&eacute;butant en septembre 2027&nbsp;; l'Institut de politique du d&eacute;veloppement de l'Universit&eacute; d'Anvers offre six bourses pour chacun de ses trois masters avanc&eacute;s&nbsp;: Globalisation et d&eacute;veloppement, Gouvernance et d&eacute;veloppement, &Eacute;valuation et gestion du d&eacute;veloppement. D'autres universit&eacute;s belges proposent des programmes en technologie alimentaire, transport, etc.</span></p>
+      <div class="opp-meta">
+        <div><b><span class="lang-en">Level</span><span class="lang-fr">Niveau</span></b><span class="lang-en">Master's (12&ndash;36 months)</span><span class="lang-fr">Master (12 &agrave; 36 mois)</span></div>
+        <div><b><span class="lang-en">Funding</span><span class="lang-fr">Financement</span></b><span class="lang-en">Tuition and a monthly living allowance; insurance or housing costs may be deducted</span><span class="lang-fr">Frais de scolarit&eacute; et allocation mensuelle&nbsp;; assurance ou logement peuvent &ecirc;tre d&eacute;duits</span></div>
+        <div><b><span class="lang-en">Location</span><span class="lang-fr">Lieu</span></b><span class="lang-en">Flanders, Belgium</span><span class="lang-fr">Flandre, Belgique</span></div>
+      </div>
+      <details>
+        <summary><span class="lang-en">Eligibility &amp; requirements</span><span class="lang-fr">&Eacute;ligibilit&eacute; et exigences</span></summary>
+        <ul>
+          <li><span class="lang-en">Uganda is on the list of 25 eligible countries; you must be a national or resident of one</span><span class="lang-fr">L'Ouganda figure parmi les 25 pays &eacute;ligibles&nbsp;; il faut en &ecirc;tre ressortissant ou r&eacute;sident</span></li>
+          <li><span class="lang-en">Age limit counted on 1 January 2027: 45 for advanced Master's, and 35 for other Master's programmes</span><span class="lang-fr">Limite d'&acirc;ge au 1<sup>er</sup> janvier 2027&nbsp;: 45 ans pour les masters avanc&eacute;s, 35 ans pour les autres masters</span></li>
+          <li><span class="lang-en">Priority goes to people working in higher education, government or civil society; recent graduates and private-sector workers can still be considered with strong motivation</span><span class="lang-fr">Priorit&eacute; aux personnes travaillant dans l'enseignement sup&eacute;rieur, l'administration ou la soci&eacute;t&eacute; civile&nbsp;; jeunes dipl&ocirc;m&eacute;s et salari&eacute;s du priv&eacute; restent consid&eacute;r&eacute;s avec une forte motivation</span></li>
+          <li><span class="lang-en">No earlier Belgian government scholarship or earlier study in a Belgian higher-education institution; only one ICP Connect application per year</span><span class="lang-fr">Aucune bourse du gouvernement belge ni &eacute;tude pr&eacute;alable en Belgique&nbsp;; une seule candidature ICP Connect par an</span></li>
+          <li><span class="lang-en">Your degree must suit the programme's own admission rules, so read each programme's page; English test results, references and certified diplomas are usually needed</span><span class="lang-fr">Votre dipl&ocirc;me doit correspondre aux conditions d'admission du programme&nbsp;; test d'anglais, recommandations et dipl&ocirc;mes certifi&eacute;s sont g&eacute;n&eacute;ralement requis</span></li>
+        </ul>
+      </details>
+      <div class="opp-links">
+        <a href="https://uantwerpen.be/en/about-uantwerp/faculties/institute-of-development-policy/development-studies/master-development-studies/application/vlir-uos-scholarship" target="_blank">🔗 <span class="lang-en">University of Antwerp scholarship page</span><span class="lang-fr">Page des bourses de l'Universit&eacute; d'Anvers</span></a>
+      </div>
+      <p class="opp-verified"><span class="lang-en">Last verified: November 2026. Eligibility and programmes come from the University of Antwerp's page; the 28 February 2027 deadline comes from a scholarship news site, so confirm it on vliruos.be, which was not reachable here.</span><span class="lang-fr">Derni&egrave;re v&eacute;rification&nbsp;: novembre 2026. Crit&egrave;res et programmes tir&eacute;s de la page de l'Universit&eacute; d'Anvers&nbsp;; l'&eacute;ch&eacute;ance du 28 f&eacute;vrier 2027 vient d'un site d'actualit&eacute;s sur les bourses&nbsp;: confirmez-la sur vliruos.be, inaccessible ici.</span></p>
+    </div>
+
+    <div class="opp-card">
+      <div class="opp-head">
+        <h3>🇳🇱 NL Scholarship (Netherlands)</h3>
+        <span class="opp-status status-varies"><span class="lang-en">Varies by Institution</span><span class="lang-fr">Variable selon l'&eacute;tablissement</span></span>
+      </div>
+      <p><span class="lang-en">A &euro;5,000 one-off contribution from the Dutch government and the university, for new students from outside
+        the EU/EEA. It is not a full scholarship, so treat it as a top-up. You request it inside the university's own
+        application system, and each university sets its own deadline and number of awards. Radboud University, for
+        example, closes its 2027 round at the end of January, with the file complete by mid-February.</span>
+        <span class="lang-fr">Une aide ponctuelle de 5&nbsp;000&nbsp;&euro; du gouvernement n&eacute;erlandais et de l'universit&eacute;, pour les nouveaux
+        &eacute;tudiants hors UE/EEE. Ce n'est pas une bourse compl&egrave;te&nbsp;: consid&eacute;rez-la comme un compl&eacute;ment. Vous la demandez dans le
+        syst&egrave;me de candidature de l'universit&eacute;, et chaque universit&eacute; fixe sa propre &eacute;ch&eacute;ance et son nombre de bourses.
+        Radboud, par exemple, cl&ocirc;t son tour 2027 fin janvier, dossier complet mi-f&eacute;vrier.</span></p>
+      <div class="opp-meta">
+        <div><b><span class="lang-en">Level</span><span class="lang-fr">Niveau</span></b><span class="lang-en">Bachelor's or Master's, depending on university</span><span class="lang-fr">Licence ou master selon l'universit&eacute;</span></div>
+        <div><b><span class="lang-en">Funding</span><span class="lang-fr">Financement</span></b><span class="lang-en">&euro;5,000, first year only</span><span class="lang-fr">5&nbsp;000&nbsp;&euro;, premi&egrave;re ann&eacute;e uniquement</span></div>
+        <div><b><span class="lang-en">Location</span><span class="lang-fr">Lieu</span></b><span class="lang-en">Netherlands</span><span class="lang-fr">Pays-Bas</span></div>
+      </div>
+      <details>
+        <summary><span class="lang-en">Eligibility &amp; requirements</span><span class="lang-fr">&Eacute;ligibilit&eacute; et exigences</span></summary>
+        <ul>
+          <li><span class="lang-en">Non-EU/EEA passport, no earlier Dutch degree or education, and a full-time place on an eligible programme</span><span class="lang-fr">Passeport hors UE/EEE, aucun dipl&ocirc;me ou &eacute;tudes ant&eacute;rieures aux Pays-Bas, et une place &agrave; temps plein dans un programme &eacute;ligible</span></li>
+          <li><span class="lang-en">You must be fully admitted first; the scholarship decision is separate from admission</span><span class="lang-fr">Vous devez d'abord &ecirc;tre admis(e) pleinement&nbsp;; la d&eacute;cision de bourse est distincte de l'admission</span></li>
+          <li><span class="lang-en">Some universities also require you to apply to their own scholarship programme at the same time, and Erasmus Mundus programmes are excluded</span><span class="lang-fr">Certaines universit&eacute;s exigent aussi de postuler &agrave; leur propre programme de bourses&nbsp;; les programmes Erasmus Mundus sont exclus</span></li>
+        </ul>
+      </details>
+      <div class="opp-links">
+        <a href="https://www.ru.nl/en/education/scholarships/nl-scholarship-for-prospective-students" target="_blank">🔗 <span class="lang-en">Example: Radboud University page</span><span class="lang-fr">Exemple&nbsp;: page de l'Universit&eacute; Radboud</span></a>
+      </div>
+      <p class="opp-verified"><span class="lang-en">Last verified: October 2026, against ru.nl. Rules differ by university, so read your own university's page.</span><span class="lang-fr">Derni&egrave;re v&eacute;rification&nbsp;: octobre 2026, sur ru.nl. Les r&egrave;gles varient selon l'universit&eacute;&nbsp;; lisez la page de la v&ocirc;tre.</span></p>
+    </div>
+
+    <div class="opp-card">
+      <div class="opp-head">
+        <h3>🇩🇪 DAAD Helmut-Schmidt Programme</h3>
+        <span class="opp-status status-varies"><span class="lang-en">Opens Annually</span><span class="lang-fr">Ouvre chaque ann&eacute;e</span></span>
+      </div>
+      <p><span class="lang-en">A DAAD scholarship for English-taught Master's courses at selected German universities in public policy, governance, international relations, public administration, civil society, peace and conflict studies, and development policy. Both recent graduates and mid-career professionals can apply, and a German language course of up to six months can come before the Master's. Dates and amounts are set in each year's call, so read the current call before planning.</span>
+        <span class="lang-fr">Une bourse du DAAD pour des masters en anglais dans certaines universit&eacute;s allemandes, en politiques publiques, gouvernance, relations internationales, administration publique, soci&eacute;t&eacute; civile, paix et conflits et politiques de d&eacute;veloppement. Les jeunes dipl&ocirc;m&eacute;s comme les professionnels exp&eacute;riment&eacute;s peuvent postuler, avec un cours d'allemand pouvant aller jusqu'&agrave; six mois avant le master. Les dates et montants sont fix&eacute;s dans l'appel annuel&nbsp;; lisez l'appel en cours avant de planifier.</span></p>
+      <div class="opp-meta">
+        <div><b><span class="lang-en">Level</span><span class="lang-fr">Niveau</span></b><span class="lang-en">Master's</span><span class="lang-fr">Master</span></div>
+        <div><b><span class="lang-en">Funding</span><span class="lang-fr">Financement</span></b><span class="lang-en">Set by the annual call</span><span class="lang-fr">Fix&eacute; par l'appel annuel</span></div>
+        <div><b><span class="lang-en">Location</span><span class="lang-fr">Lieu</span></b><span class="lang-en">Germany</span><span class="lang-fr">Allemagne</span></div>
+      </div>
+      <details>
+        <summary><span class="lang-en">Eligibility &amp; requirements</span><span class="lang-fr">&Eacute;ligibilit&eacute; et exigences</span></summary>
+        <ul>
+          <li><span class="lang-en">A first university degree and a strong academic record</span><span class="lang-fr">Un premier dipl&ocirc;me universitaire et un solide dossier acad&eacute;mique</span></li>
+          <li><span class="lang-en">Open to candidates from developing and emerging countries; the page does not list countries, so confirm that Uganda qualifies in the current call</span><span class="lang-fr">Ouverte aux candidats de pays en d&eacute;veloppement et &eacute;mergents&nbsp;; la page ne liste pas les pays, confirmez donc que l'Ouganda est &eacute;ligible dans l'appel en cours</span></li>
+          <li><span class="lang-en">Applications have reportedly run in the middle of the year for the following year's intake; confirm on the official page</span><span class="lang-fr">Les candidatures se tiennent, semble-t-il, en milieu d'ann&eacute;e pour la rentr&eacute;e suivante&nbsp;; confirmez sur la page officielle</span></li>
+        </ul>
+      </details>
+      <div class="opp-links">
+        <a href="https://www.daad.de/en/studying-in-germany/scholarships/daad-funding-programmes/helmut-schmidt-programme/" target="_blank">🔗 <span class="lang-en">Official DAAD page</span><span class="lang-fr">Page officielle du DAAD</span></a>
+      </div>
+      <p class="opp-verified"><span class="lang-en">Last verified: October 2026, against daad.de. The page gives no dates or country list.</span><span class="lang-fr">Derni&egrave;re v&eacute;rification&nbsp;: octobre 2026, sur daad.de. La page ne donne ni dates ni liste de pays.</span></p>
+    </div>
+
+    <div class="opp-card">
+      <div class="opp-head">
+        <h3>🇩🇪 DAAD In-Country / In-Region Scholarships</h3>
+        <span class="opp-status status-varies"><span class="lang-en">Check Official Page</span><span class="lang-fr">Consulter la page officielle</span></span>
+      </div>
+      <p><span class="lang-en">A DAAD programme that funds postgraduate and doctoral study in development-related subjects at universities in Africa itself, instead of in Germany. It is aimed mainly at future university teachers and other people who will take on responsibility in their field. Each call is published separately for a region, and the individual calls state which subjects and countries qualify.</span>
+        <span class="lang-fr">Un programme du DAAD qui finance des &eacute;tudes de master et de doctorat dans des domaines li&eacute;s au d&eacute;veloppement dans des universit&eacute;s africaines, et non en Allemagne. Il vise surtout les futurs enseignants universitaires et les personnes appel&eacute;es &agrave; des responsabilit&eacute;s dans leur domaine. Chaque appel est publi&eacute; s&eacute;par&eacute;ment par r&eacute;gion et pr&eacute;cise les disciplines et pays concern&eacute;s.</span></p>
+      <div class="opp-meta">
+        <div><b><span class="lang-en">Level</span><span class="lang-fr">Niveau</span></b><span class="lang-en">Master's &amp; PhD</span><span class="lang-fr">Master et doctorat</span></div>
+        <div><b><span class="lang-en">Funding</span><span class="lang-fr">Financement</span></b><span class="lang-en">Scholarship + tuition support for the host institution</span><span class="lang-fr">Bourse + soutien aux frais de l'&eacute;tablissement d'accueil</span></div>
+        <div><b><span class="lang-en">Location</span><span class="lang-fr">Lieu</span></b><span class="lang-en">Africa (in the home region)</span><span class="lang-fr">Afrique (dans la r&eacute;gion d'origine)</span></div>
+      </div>
+      <details>
+        <summary><span class="lang-en">Eligibility &amp; requirements</span><span class="lang-fr">&Eacute;ligibilit&eacute; et exigences</span></summary>
+        <ul>
+          <li><span class="lang-en">Focus on development-related subjects, so a general business degree may not match; check each call's list of courses</span><span class="lang-fr">Focus sur des disciplines li&eacute;es au d&eacute;veloppement&nbsp;; un dipl&ocirc;me de commerce g&eacute;n&eacute;ral peut ne pas correspondre, v&eacute;rifiez la liste de cours de chaque appel</span></li>
+          <li><span class="lang-en">Women and disadvantaged groups are explicitly encouraged to apply</span><span class="lang-fr">Les femmes et les groupes d&eacute;favoris&eacute;s sont express&eacute;ment encourag&eacute;s &agrave; postuler</span></li>
+          <li><span class="lang-en">Application deadlines change with each call. We could not confirm a current date, so do not rely on a date you saw elsewhere</span><span class="lang-fr">Les &eacute;ch&eacute;ances changent &agrave; chaque appel. Nous n'avons pu confirmer aucune date actuelle&nbsp;; ne vous fiez pas &agrave; une date vue ailleurs</span></li>
+        </ul>
+      </details>
+      <div class="opp-links">
+        <a href="https://www.daad.de/en/information-services-for-higher-education-institutions/further-information-on-daad-programmes/in-countryin-region-programme-in-developing-countries/" target="_blank">🔗 <span class="lang-en">Official DAAD page</span><span class="lang-fr">Page officielle du DAAD</span></a>
+      </div>
+      <p class="opp-verified"><span class="lang-en">Last verified: October 2026, against daad.de. The page shows only old (2021) dates and does not name Uganda, so check the open calls it links to.</span><span class="lang-fr">Derni&egrave;re v&eacute;rification&nbsp;: octobre 2026, sur daad.de. La page n'affiche que d'anciennes dates (2021) et ne nomme pas l'Ouganda&nbsp;; consultez les appels ouverts qu'elle indique.</span></p>
+    </div>
+
+    <div class="opp-card">
+      <div class="opp-head">
+        <h3>🇦🇹 APPEAR (Austria)</h3>
+        <span class="opp-status status-varies"><span class="lang-en">Watch for Next Call</span><span class="lang-fr">Surveiller le prochain appel</span></span>
+      </div>
+      <p><span class="lang-en">The Austrian Partnership Programme in Higher Education and Research for Development funds partnerships between Austrian and partner-country universities, with Master's and PhD scholarships attached. It is not an open application for any graduate: scholarships are tied to the programme's rules, including nomination by your home institution. Reports say the last call of the current phase ran in 2024 and the phase runs to the end of 2027, so do not expect a new call until the programme announces one.</span>
+        <span class="lang-fr">Le programme autrichien de partenariat pour l'enseignement sup&eacute;rieur et la recherche au service du d&eacute;veloppement finance des partenariats entre universit&eacute;s autrichiennes et de pays partenaires, avec des bourses de master et de doctorat. Ce n'est pas une candidature ouverte &agrave; tout dipl&ocirc;m&eacute;&nbsp;: les bourses suivent les r&egrave;gles du programme, dont la nomination par votre &eacute;tablissement d'origine. Selon nos sources, le dernier appel de la phase actuelle date de 2024 et la phase court jusqu'&agrave; fin 2027&nbsp;; n'attendez pas de nouvel appel avant une annonce officielle.</span></p>
+      <div class="opp-meta">
+        <div><b><span class="lang-en">Level</span><span class="lang-fr">Niveau</span></b><span class="lang-en">Master's &amp; PhD</span><span class="lang-fr">Master et doctorat</span></div>
+        <div><b><span class="lang-en">Funding</span><span class="lang-fr">Financement</span></b><span class="lang-en">Monthly allowance, travel and extra grants (terms of the current phase)</span><span class="lang-fr">Allocation mensuelle, voyage et aides compl&eacute;mentaires (conditions de la phase actuelle)</span></div>
+        <div><b><span class="lang-en">Location</span><span class="lang-fr">Lieu</span></b><span class="lang-en">Austria</span><span class="lang-fr">Autriche</span></div>
+      </div>
+      <details>
+        <summary><span class="lang-en">Eligibility &amp; requirements</span><span class="lang-fr">&Eacute;ligibilit&eacute; et exigences</span></summary>
+        <ul>
+          <li><span class="lang-en">Uganda is listed as an eligible partner country</span><span class="lang-fr">L'Ouganda figure parmi les pays partenaires &eacute;ligibles</span></li>
+          <li><span class="lang-en">The published rules ask for nomination by your home institution, an Austrian academic supervisor and a commitment to return home</span><span class="lang-fr">Les r&egrave;gles publi&eacute;es exigent une nomination par l'&eacute;tablissement d'origine, un directeur acad&eacute;mique autrichien et l'engagement de revenir au pays</span></li>
+          <li><span class="lang-en">Ask your university's international office whether it takes part in an APPEAR partnership</span><span class="lang-fr">Demandez au bureau des relations internationales de votre universit&eacute; s'il participe &agrave; un partenariat APPEAR</span></li>
+        </ul>
+      </details>
+      <div class="opp-links">
+        <a href="https://oead.at/en/cooperations/international-higher-education-cooperation/austrian-partnership-programme-in-higher-education-research-for-development-appear" target="_blank">🔗 <span class="lang-en">Official OeAD APPEAR page</span><span class="lang-fr">Page officielle OeAD APPEAR</span></a>
+      </div>
+      <p class="opp-verified"><span class="lang-en">Last verified: October 2026, from OeAD search listings; the page itself could not be opened. Past calls ran March to May, but no new call is confirmed.</span><span class="lang-fr">Derni&egrave;re v&eacute;rification&nbsp;: octobre 2026, via les r&eacute;sultats de recherche OeAD&nbsp;; la page elle-m&ecirc;me n'a pu &ecirc;tre ouverte. Les appels pass&eacute;s allaient de mars &agrave; mai, mais aucun nouvel appel n'est confirm&eacute;.</span></p>
+    </div>
+
+    <div class="opp-card">
+      <div class="opp-head">
+        <h3>🇮🇪 Ireland Fellows Programme</h3>
+        <span class="opp-status status-varies"><span class="lang-en">Check Eligibility First</span><span class="lang-fr">V&eacute;rifier l'&eacute;ligibilit&eacute; d'abord</span></span>
+      </div>
+      <p><span class="lang-en">A fully funded one-year programme from the Irish Government for people from partner countries to study in Ireland. Each country has its own rules for who may apply, and guidance reported for Uganda says applications may be limited to invited organisations rather than the general public. Contact the Irish Embassy responsible for Uganda before you spend time on an application.</span>
+        <span class="lang-fr">Un programme d'un an enti&egrave;rement financ&eacute; par le gouvernement irlandais pour des personnes de pays partenaires qui &eacute;tudient en Irlande. Chaque pays a ses propres r&egrave;gles de candidature&nbsp;; selon les indications rapport&eacute;es pour l'Ouganda, les candidatures peuvent &ecirc;tre limit&eacute;es &agrave; des organisations invit&eacute;es plut&ocirc;t qu'au grand public. Contactez l'ambassade d'Irlande comp&eacute;tente pour l'Ouganda avant de pr&eacute;parer un dossier.</span></p>
+      <div class="opp-meta">
+        <div><b><span class="lang-en">Level</span><span class="lang-fr">Niveau</span></b><span class="lang-en">Master's (one year)</span><span class="lang-fr">Master (un an)</span></div>
+        <div><b><span class="lang-en">Funding</span><span class="lang-fr">Financement</span></b><span class="lang-en">Fully funded by the Irish Government</span><span class="lang-fr">Enti&egrave;rement financ&eacute; par le gouvernement irlandais</span></div>
+        <div><b><span class="lang-en">Location</span><span class="lang-fr">Lieu</span></b><span class="lang-en">Ireland</span><span class="lang-fr">Irlande</span></div>
+      </div>
+      <details>
+        <summary><span class="lang-en">Eligibility &amp; requirements</span><span class="lang-fr">&Eacute;ligibilit&eacute; et exigences</span></summary>
+        <ul>
+          <li><span class="lang-en">Eligibility is set per country and per strand; read the Applicants page before anything else</span><span class="lang-fr">L'&eacute;ligibilit&eacute; d&eacute;pend du pays et de la voie&nbsp;; lisez d'abord la page des candidats</span></li>
+          <li><span class="lang-en">Reported 2026&ndash;27 guidance for Uganda: by invitation only, for staff of eligible departments and organisations; we could not confirm this on the official page</span><span class="lang-fr">Indication rapport&eacute;e pour 2026&ndash;27 en Ouganda&nbsp;: sur invitation uniquement, pour le personnel de services et d'organisations &eacute;ligibles&nbsp;; non confirm&eacute; sur la page officielle</span></li>
+        </ul>
+      </details>
+      <div class="opp-links">
+        <a href="https://www.ireland.ie/en/ireland-fellows-programme/" target="_blank">🔗 <span class="lang-en">Official programme page</span><span class="lang-fr">Page officielle du programme</span></a>
+      </div>
+      <p class="opp-verified"><span class="lang-en">Last verified: October 2026, against ireland.ie. The page confirms full funding but gives no eligibility or dates.</span><span class="lang-fr">Derni&egrave;re v&eacute;rification&nbsp;: octobre 2026, sur ireland.ie. La page confirme le financement complet mais ne donne ni crit&egrave;res ni dates.</span></p>
+    </div>
+
+    <div class="opp-card" data-deadline="2026-11-08T23:59:00Z">
+      <div class="opp-head">
+        <h3>🌎 Fortis Fellowship 2027</h3>
+        <span class="opp-status">&nbsp;</span>
+      </div>
+      <div class="opp-countdown"></div>
+      <p><span class="lang-en">A free five-month leadership and mentorship programme for ambitious people from humble beginnings, open to applicants from any country with no degree or minimum work experience required. It runs from January to June 2027 with monthly virtual sessions and mentorship, then four days in Medellin, Colombia (a cohort retreat followed by a summit). You apply online with a CV or portfolio, three short written answers and a two-minute video, and shortlisted candidates are interviewed by video in November or December.</span><span class="lang-fr">Un programme gratuit de cinq mois de leadership et de mentorat pour des personnes ambitieuses issues de milieux modestes, ouvert aux candidats de tous pays, sans dipl&ocirc;me ni exp&eacute;rience minimale exig&eacute;s. Il se d&eacute;roule de janvier &agrave; juin 2027, avec des sessions virtuelles mensuelles et du mentorat, puis quatre jours &agrave; Medell&iacute;n (Colombie)&nbsp;: retraite de cohorte puis sommet. Vous postulez en ligne avec un CV ou portfolio, trois courtes r&eacute;ponses &eacute;crites et une vid&eacute;o de deux minutes&nbsp;; les candidats retenus sont interrog&eacute;s par visioconf&eacute;rence en novembre ou d&eacute;cembre.</span></p>
+      <div class="opp-meta">
+        <div><b><span class="lang-en">Level</span><span class="lang-fr">Niveau</span></b><span class="lang-en">Leadership programme</span><span class="lang-fr">Programme de leadership</span></div>
+        <div><b><span class="lang-en">Funding</span><span class="lang-fr">Financement</span></b><span class="lang-en">Free; cohort days and summit funded (travel not confirmed)</span><span class="lang-fr">Gratuit&nbsp;; journ&eacute;es de cohorte et sommet financ&eacute;s (voyage non confirm&eacute;)</span></div>
+        <div><b><span class="lang-en">Location</span><span class="lang-fr">Lieu</span></b><span class="lang-en">Virtual + Medell&iacute;n, Colombia</span><span class="lang-fr">Virtuel + Medell&iacute;n, Colombie</span></div>
+      </div>
+      <details>
+        <summary><span class="lang-en">Eligibility &amp; requirements</span><span class="lang-fr">&Eacute;ligibilit&eacute; et exigences</span></summary>
+        <ul>
+          <li><span class="lang-en">Open to any nationality; most participants have one to five years of work experience, but any amount is accepted</span><span class="lang-fr">Ouvert &agrave; toutes les nationalit&eacute;s&nbsp;; la plupart des participants ont un &agrave; cinq ans d'exp&eacute;rience, mais toute dur&eacute;e est accept&eacute;e</span></li>
+          <li><span class="lang-en">The page does not say whether flights to Colombia are covered, so ask the organisers before you commit</span><span class="lang-fr">La page ne dit pas si les vols vers la Colombie sont pris en charge&nbsp;; posez la question aux organisateurs avant de vous engager</span></li>
+          <li><span class="lang-en">Decisions are expected by the end of January 2027</span><span class="lang-fr">Les d&eacute;cisions sont attendues d'ici fin janvier 2027</span></li>
+        </ul>
+      </details>
+      <div class="opp-links">
+        <a href="https://fortissociety.org/fellowship" target="_blank">🔗 <span class="lang-en">Official Fortis Society page</span><span class="lang-fr">Page officielle de la Fortis Society</span></a>
+      </div>
+      <p class="opp-verified"><span class="lang-en">Last verified: November 2026, against fortissociety.org. The closing time was not stated, so submit before 8 November, not at the last minute.</span><span class="lang-fr">Derni&egrave;re v&eacute;rification&nbsp;: novembre 2026, sur fortissociety.org. L'heure de cl&ocirc;ture n'est pas indiqu&eacute;e&nbsp;; envoyez avant le 8 novembre, pas &agrave; la derni&egrave;re minute.</span></p>
+    </div>
+
+    <div class="opp-card" data-deadline="2026-11-30T23:59:00Z">
+      <div class="opp-head">
+        <h3>🇳🇱 Eric Bleumink Fellowship (University of Groningen)</h3>
+        <span class="opp-status">&nbsp;</span>
+      </div>
+      <div class="opp-countdown"></div>
+      <p><span class="lang-en">A full fellowship for talented students from a list of developing countries, including Uganda, who want a one- or two-year Master's at the University of Groningen starting in September. You cannot apply for it directly: you apply for a Master's, and the university's admission office and faculty boards nominate the strongest admitted candidates. Your Master's application must be complete before 1 December, and you need at least a provisional admission offer before February.</span><span class="lang-fr">Une bourse compl&egrave;te pour des &eacute;tudiants brillants de pays en d&eacute;veloppement, dont l'Ouganda, souhaitant faire un master d'un ou deux ans &agrave; l'Universit&eacute; de Groningue &agrave; partir de septembre. On ne postule pas directement&nbsp;: vous candidatez &agrave; un master, puis le bureau des admissions et les commissions facultaires nomment les meilleurs candidats admis. Votre dossier de master doit &ecirc;tre complet avant le 1<sup>er</sup> d&eacute;cembre, avec au moins une admission provisoire avant f&eacute;vrier.</span></p>
+      <div class="opp-meta">
+        <div><b><span class="lang-en">Level</span><span class="lang-fr">Niveau</span></b><span class="lang-en">Master's (1&ndash;2 years)</span><span class="lang-fr">Master (1 &agrave; 2 ans)</span></div>
+        <div><b><span class="lang-en">Funding</span><span class="lang-fr">Financement</span></b><span class="lang-en">Tuition, travel, living costs, books, health insurance</span><span class="lang-fr">Frais de scolarit&eacute;, voyage, vie courante, livres, assurance sant&eacute;</span></div>
+        <div><b><span class="lang-en">Location</span><span class="lang-fr">Lieu</span></b><span class="lang-en">Groningen, Netherlands</span><span class="lang-fr">Groningue, Pays-Bas</span></div>
+      </div>
+      <details>
+        <summary><span class="lang-en">Eligibility &amp; requirements</span><span class="lang-fr">&Eacute;ligibilit&eacute; et exigences</span></summary>
+        <ul>
+          <li><span class="lang-en">Uganda is on the list of eligible countries</span><span class="lang-fr">L'Ouganda figure sur la liste des pays &eacute;ligibles</span></li>
+          <li><span class="lang-en">Excellent bachelor's results and a strong academic record; recommendation letters help</span><span class="lang-fr">Excellents r&eacute;sultats de licence et solide parcours&nbsp;; les lettres de recommandation aident</span></li>
+          <li><span class="lang-en">English that meets your programme's requirement, and no other way to fund your studies</span><span class="lang-fr">Anglais conforme aux exigences du programme, et aucun autre moyen de financer vos &eacute;tudes</span></li>
+          <li><span class="lang-en">Grants are limited and academic performance carries the most weight, so many strong applicants compete for each one</span><span class="lang-fr">Les bourses sont limit&eacute;es et les r&eacute;sultats acad&eacute;miques pèsent le plus&nbsp;; de nombreux bons candidats se disputent chacune</span></li>
+          <li><span class="lang-en">Expect an application fee for non-Dutch qualifications; confirm the current amount on the university site</span><span class="lang-fr">Pr&eacute;voyez des frais de dossier pour les dipl&ocirc;mes &eacute;trangers&nbsp;; confirmez le montant actuel sur le site de l'universit&eacute;</span></li>
+        </ul>
+      </details>
+      <div class="opp-links">
+        <a href="https://www.rug.nl/education/scholarships/eric-bleumink-fellowship" target="_blank">🔗 <span class="lang-en">Official University of Groningen page</span><span class="lang-fr">Page officielle de l'Universit&eacute; de Groningue</span></a>
+      </div>
+      <p class="opp-verified"><span class="lang-en">Last verified: November 2026, against rug.nl. The page says 'before 1 December' without naming the year, so confirm the exact date with the admissions office. Aim to finish well before it.</span><span class="lang-fr">Derni&egrave;re v&eacute;rification&nbsp;: novembre 2026, sur rug.nl. La page dit &laquo;&nbsp;avant le 1<sup>er</sup> d&eacute;cembre&nbsp;&raquo; sans pr&eacute;ciser l'ann&eacute;e&nbsp;; confirmez la date exacte aupr&egrave;s du bureau des admissions et visez bien avant.</span></p>
+    </div>
+
+    <div class="opp-card" data-opens="2026-12-21T22:00:00Z" data-deadline="2027-01-17T21:59:00Z">
+      <div class="opp-head">
+        <h3>🇪🇬 AUC International Graduate Fellowships (Egypt)</h3>
+        <span class="opp-status">&nbsp;</span>
+      </div>
+      <div class="opp-countdown"></div>
+      <p><span class="lang-en">Fellowships from the American University in Cairo that cover tuition for a full-time Master's load, with a housing allowance for international students studying full-time. You apply online for the fellowship after your graduate admission application is on record, and you do not need an admission decision first. For Fall 2027 there are two cycles, with the first running from 22 December 2026 to 17 January 2027. Awards must be renewed every semester and are not guaranteed to continue.</span><span class="lang-fr">Des bourses de l'Universit&eacute; am&eacute;ricaine du Caire couvrant les frais de scolarit&eacute; d'une charge de master &agrave; temps plein, avec une allocation de logement pour les &eacute;tudiants internationaux &agrave; temps plein. Vous postulez en ligne apr&egrave;s avoir d&eacute;pos&eacute; votre candidature d'admission, sans attendre la d&eacute;cision d'admission. Pour la rentr&eacute;e 2027 il y a deux cycles, le premier du 22 d&eacute;cembre 2026 au 17 janvier 2027. Les bourses se renouvellent chaque semestre, sans garantie.</span></p>
+      <div class="opp-meta">
+        <div><b><span class="lang-en">Level</span><span class="lang-fr">Niveau</span></b><span class="lang-en">Master's</span><span class="lang-fr">Master</span></div>
+        <div><b><span class="lang-en">Funding</span><span class="lang-fr">Financement</span></b><span class="lang-en">Tuition (up to 9 credits) + housing allowance if full-time</span><span class="lang-fr">Frais de scolarit&eacute; (jusqu'&agrave; 9 cr&eacute;dits) + allocation logement si temps plein</span></div>
+        <div><b><span class="lang-en">Location</span><span class="lang-fr">Lieu</span></b><span class="lang-en">Cairo, Egypt</span><span class="lang-fr">Le Caire, &Eacute;gypte</span></div>
+      </div>
+      <details>
+        <summary><span class="lang-en">Eligibility &amp; requirements</span><span class="lang-fr">&Eacute;ligibilit&eacute; et exigences</span></summary>
+        <ul>
+          <li><span class="lang-en">Your graduate admission application must be submitted at least two weeks before the fellowship deadline</span><span class="lang-fr">Votre candidature d'admission doit &ecirc;tre d&eacute;pos&eacute;e au moins deux semaines avant l'&eacute;ch&eacute;ance de la bourse</span></li>
+          <li><span class="lang-en">Priority goes to fully admitted applicants in good academic standing; some provisional admissions qualify</span><span class="lang-fr">Priorit&eacute; aux candidats pleinement admis en bonne situation acad&eacute;mique&nbsp;; certaines admissions provisoires sont accept&eacute;es</span></li>
+          <li><span class="lang-en">Allow about seven working days after receiving your student ID before you can start the fellowship application</span><span class="lang-fr">Pr&eacute;voyez environ sept jours ouvrables apr&egrave;s r&eacute;ception de votre num&eacute;ro d'&eacute;tudiant avant de d&eacute;marrer la demande</span></li>
+          <li><span class="lang-en">Some programmes (such as Master of Engineering and Master in Computing) and non-degree students are not eligible</span><span class="lang-fr">Certains programmes (Master of Engineering, Master in Computing) et les &eacute;tudiants hors dipl&ocirc;me ne sont pas &eacute;ligibles</span></li>
+          <li><span class="lang-en">Fellows may be assigned teaching-assistant duties; a second cycle for Fall 2027 runs 6 April to 6 May 2027</span><span class="lang-fr">Les boursiers peuvent avoir des t&acirc;ches d'assistanat&nbsp;; un second cycle pour la rentr&eacute;e 2027 va du 6 avril au 6 mai 2027</span></li>
+        </ul>
+      </details>
+      <div class="opp-links">
+        <a href="https://www.aucegypt.edu/admissions/fellowships" target="_blank">🔗 <span class="lang-en">Official AUC fellowships page</span><span class="lang-fr">Page officielle des bourses AUC</span></a>
+      </div>
+      <p class="opp-verified"><span class="lang-en">Last verified: November 2026, against aucegypt.edu. Closing times are not stated, so the countdown is approximate. Check the page for the exact time.</span><span class="lang-fr">Derni&egrave;re v&eacute;rification&nbsp;: novembre 2026, sur aucegypt.edu. Les heures de cl&ocirc;ture ne sont pas indiqu&eacute;es, le compte &agrave; rebours est donc approximatif. V&eacute;rifiez l'heure exacte sur la page.</span></p>
+    </div>
+
+    <div class="opp-card" data-deadline="2027-01-15T22:59:00Z">
+      <div class="opp-head">
+        <h3>🇸🇪 Axel Adler Scholarship (University of Gothenburg)</h3>
+        <span class="opp-status">&nbsp;</span>
+      </div>
+      <div class="opp-countdown"></div>
+      <p><span class="lang-en">A tuition-fee waiver at the University of Gothenburg in Sweden for fee-paying international students on campus-based Bachelor's and Master's programmes. It covers tuition only, not living or travel costs. You apply for the programme through the national admissions service by 15 January 2027, making Gothenburg your first choice, then complete a short scholarship form with a CV and letter of motivation once you receive instructions by email in February. One scholarship is given per eligible programme.</span><span class="lang-fr">Une exon&eacute;ration des frais de scolarit&eacute; &agrave; l'Universit&eacute; de Gothenburg (Su&egrave;de) pour les &eacute;tudiants internationaux payants inscrits dans des programmes de licence et de master sur campus. Elle couvre uniquement les frais de scolarit&eacute;, pas la vie courante ni le voyage. Vous candidatez au programme via le service national d'admission avant le 15 janvier 2027, en faisant de Gothenburg votre premier choix, puis remplissez un court formulaire de bourse (CV et lettre de motivation) apr&egrave;s r&eacute;ception des instructions par e-mail en f&eacute;vrier. Une bourse est attribu&eacute;e par programme &eacute;ligible.</span></p>
+      <div class="opp-meta">
+        <div><b><span class="lang-en">Level</span><span class="lang-fr">Niveau</span></b><span class="lang-en">Bachelor's &amp; Master's (campus)</span><span class="lang-fr">Licence et master (sur campus)</span></div>
+        <div><b><span class="lang-en">Funding</span><span class="lang-fr">Financement</span></b><span class="lang-en">Full tuition fee waiver only</span><span class="lang-fr">Exon&eacute;ration compl&egrave;te des frais de scolarit&eacute; uniquement</span></div>
+        <div><b><span class="lang-en">Location</span><span class="lang-fr">Lieu</span></b><span class="lang-en">Gothenburg, Sweden</span><span class="lang-fr">Gothenburg, Su&egrave;de</span></div>
+      </div>
+      <details>
+        <summary><span class="lang-en">Eligibility &amp; requirements</span><span class="lang-fr">&Eacute;ligibilit&eacute; et exigences</span></summary>
+        <ul>
+          <li><span class="lang-en">You must be required to pay tuition fees in Sweden, and online programmes do not qualify</span><span class="lang-fr">Vous devez &ecirc;tre redevable de frais de scolarit&eacute; en Su&egrave;de&nbsp;; les programmes en ligne ne sont pas concern&eacute;s</span></li>
+          <li><span class="lang-en">Pay the application fee and submit your entry-requirement documents at universityadmissions.se by 1 February 2027</span><span class="lang-fr">Payez les frais de dossier et envoyez vos justificatifs sur universityadmissions.se avant le 1<sup>er</sup> f&eacute;vrier 2027</span></li>
+          <li><span class="lang-en">Ranking rests mainly on your CV and motivation letter (up to 3,000 characters each); late applications are not considered</span><span class="lang-fr">Le classement repose surtout sur le CV et la lettre de motivation (3&nbsp;000 caract&egrave;res max. chacun)&nbsp;; les dossiers tardifs ne sont pas examin&eacute;s</span></li>
+          <li><span class="lang-en">To keep it, you must complete at least 75% of each semester's credits. Master's results come out on 12 April 2027</span><span class="lang-fr">Pour la conserver, validez au moins 75&nbsp;% des cr&eacute;dits de chaque semestre. R&eacute;sultats des masters le 12 avril 2027</span></li>
+        </ul>
+      </details>
+      <div class="opp-links">
+        <a href="https://www.gu.se/en/study-in-gothenburg/apply/scholarships-for-fee-paying-students/axel-adler-scholarship" target="_blank">🔗 <span class="lang-en">Official Gothenburg page</span><span class="lang-fr">Page officielle de Gothenburg</span></a>
+      </div>
+      <p class="opp-verified"><span class="lang-en">Last verified: November 2026, against gu.se. The closing time on 15 January is assumed to be end of day in Sweden; check universityadmissions.se.</span><span class="lang-fr">Derni&egrave;re v&eacute;rification&nbsp;: novembre 2026, sur gu.se. L'heure de cl&ocirc;ture du 15 janvier est suppos&eacute;e &ecirc;tre la fin de journ&eacute;e en Su&egrave;de&nbsp;; v&eacute;rifiez sur universityadmissions.se.</span></p>
+    </div>
+
+    <div class="opp-card" data-deadline="2027-06-07T22:59:00Z">
+      <div class="opp-head">
+        <h3>🇬🇧 Lincoln Global Leaders Scholarship (University of Lincoln)</h3>
+        <span class="opp-status">&nbsp;</span>
+      </div>
+      <div class="opp-countdown"></div>
+      <p><span class="lang-en">A 50% tuition-fee reduction for one year, for international students who already hold an offer for an undergraduate or postgraduate taught course at the University of Lincoln and show strong academic, personal and extracurricular achievement. It is competitive. You apply on a separate scholarship form for your intake after you receive your offer. Results are normally sent within ten working days of the closing date.</span><span class="lang-fr">Une r&eacute;duction de 50&nbsp;% des frais de scolarit&eacute; pour un an, destin&eacute;e aux &eacute;tudiants internationaux qui ont d&eacute;j&agrave; une offre pour un cursus de licence ou de master &agrave; l'Universit&eacute; de Lincoln et se distinguent par leurs r&eacute;sultats acad&eacute;miques, personnels et extrascolaires. Elle est comp&eacute;titive. Vous postulez via un formulaire distinct pour votre rentr&eacute;e, apr&egrave;s avoir re&ccedil;u votre offre. Les r&eacute;sultats sont g&eacute;n&eacute;ralement communiqu&eacute;s sous dix jours ouvrables apr&egrave;s la cl&ocirc;ture.</span></p>
+      <div class="opp-meta">
+        <div><b><span class="lang-en">Level</span><span class="lang-fr">Niveau</span></b><span class="lang-en">Bachelor's or taught Master's</span><span class="lang-fr">Licence ou master (cours)</span></div>
+        <div><b><span class="lang-en">Funding</span><span class="lang-fr">Financement</span></b><span class="lang-en">50% off tuition for one year</span><span class="lang-fr">50&nbsp;% des frais de scolarit&eacute; pour un an</span></div>
+        <div><b><span class="lang-en">Location</span><span class="lang-fr">Lieu</span></b><span class="lang-en">Lincoln, United Kingdom</span><span class="lang-fr">Lincoln, Royaume-Uni</span></div>
+      </div>
+      <details>
+        <summary><span class="lang-en">Eligibility &amp; requirements</span><span class="lang-fr">&Eacute;ligibilit&eacute; et exigences</span></summary>
+        <ul>
+          <li><span class="lang-en">You must already hold an offer for a course starting in 2026/27 or 2027/28; applying for admission comes first</span><span class="lang-fr">Vous devez d&eacute;j&agrave; avoir une offre pour un cursus d&eacute;butant en 2026/27 ou 2027/28&nbsp;; la demande d'admission passe d'abord</span></li>
+          <li><span class="lang-en">For taught Master's study, a 2:1 or higher at undergraduate level, or the regional equivalent. Check Lincoln's own page for Uganda to see what equals a 2:1</span><span class="lang-fr">Pour un master (cours), un 2:1 ou plus en licence, ou l'&eacute;quivalent r&eacute;gional. Consultez la page de Lincoln pour l'Ouganda afin de conna&icirc;tre l'&eacute;quivalence d'un 2:1</span></li>
+          <li><span class="lang-en">Not available to students with home fee status</span><span class="lang-fr">Non disponible pour les &eacute;tudiants au tarif national</span></li>
+          <li><span class="lang-en">Deadlines: 7 June 2027 for September 2027 entry, and 18 October 2027 for January 2028 entry</span><span class="lang-fr">&Eacute;ch&eacute;ances&nbsp;: 7 juin 2027 pour la rentr&eacute;e de septembre 2027, 18 octobre 2027 pour janvier 2028</span></li>
+          <li><span class="lang-en">If the Africa Scholarship above is also available for your course, ask the university whether the two can be combined</span><span class="lang-fr">Si la bourse Afrique ci-dessus est aussi disponible pour votre cursus, demandez &agrave; l'universit&eacute; si les deux sont cumulables</span></li>
+        </ul>
+      </details>
+      <div class="opp-links">
+        <a href="https://www.lincoln.ac.uk/studywithus/scholarshipsandbursaries/thelincolngloballeadersscholarship/" target="_blank">🔗 <span class="lang-en">Official University of Lincoln page</span><span class="lang-fr">Page officielle de l'Universit&eacute; de Lincoln</span></a>
+      </div>
+      <p class="opp-verified"><span class="lang-en">Last verified: November 2026, against lincoln.ac.uk. The page does not name Uganda or give a closing time, so check the Uganda entry page and submit early.</span><span class="lang-fr">Derni&egrave;re v&eacute;rification&nbsp;: novembre 2026, sur lincoln.ac.uk. La page ne cite pas l'Ouganda ni l'heure de cl&ocirc;ture&nbsp;; consultez la page d'entr&eacute;e pour l'Ouganda et postulez t&ocirc;t.</span></p>
+    </div>
+
+    <div class="opp-card" data-deadline="2027-01-13T15:00:00Z">
+      <div class="opp-head">
+        <h3>🌍 Queen Elizabeth Commonwealth Scholarships (QECS)</h3>
+        <span class="opp-status">&nbsp;</span>
+      </div>
+      <div class="opp-countdown"></div>
+      <p><span class="lang-en">Fully funded two-year Master's study in a low- or middle-income Commonwealth country, run by the Association of Commonwealth Universities (ACU). It is aimed at people who want to bring about change in their communities. This is a different scheme from the UK-based Commonwealth Master's Scholarship further up this page. The first round of the 2027&ndash;28 cycle closes on 13 January 2027 at 15:00 UTC, which is 6:00 pm in Uganda, and a second round is listed from 3 March to 27 April 2027.</span><span class="lang-fr">Une bourse enti&egrave;rement financ&eacute;e pour un master de deux ans dans un pays du Commonwealth &agrave; revenu faible ou interm&eacute;diaire, g&eacute;r&eacute;e par l'Association of Commonwealth Universities (ACU). Elle vise les personnes qui veulent faire changer les choses dans leur communaut&eacute;. C'est un programme distinct de la bourse Commonwealth bas&eacute;e au Royaume-Uni plus haut sur cette page. Le premier tour du cycle 2027&ndash;28 se cl&ocirc;t le 13 janvier 2027 &agrave; 15h00 UTC (18h00 en Ouganda), et un second tour est annonc&eacute; du 3 mars au 27 avril 2027.</span></p>
+      <div class="opp-meta">
+        <div><b><span class="lang-en">Level</span><span class="lang-fr">Niveau</span></b><span class="lang-en">Master's (up to 2 years)</span><span class="lang-fr">Master (jusqu'&agrave; 2 ans)</span></div>
+        <div><b><span class="lang-en">Funding</span><span class="lang-fr">Financement</span></b><span class="lang-en">Tuition, living stipend, return flights, arrival allowance; research grant on request</span><span class="lang-fr">Frais de scolarit&eacute;, allocation de vie, vols aller-retour, allocation d'arriv&eacute;e&nbsp;; aide &agrave; la recherche sur demande</span></div>
+        <div><b><span class="lang-en">Location</span><span class="lang-fr">Lieu</span></b><span class="lang-en">Africa, Asia or the Caribbean (host list below)</span><span class="lang-fr">Afrique, Asie ou Cara&iuml;bes (liste ci-dessous)</span></div>
+      </div>
+      <details>
+        <summary><span class="lang-en">Eligibility &amp; requirements</span><span class="lang-fr">&Eacute;ligibilit&eacute; et exigences</span></summary>
+        <ul>
+          <li><span class="lang-en">Citizens (or refugee-status holders) of a Commonwealth country can apply, and Uganda is one. There is no age limit</span><span class="lang-fr">Les citoyens (ou r&eacute;fugi&eacute;s) d'un pays du Commonwealth peuvent postuler, dont l'Ouganda. Il n'y a pas de limite d'&acirc;ge</span></li>
+          <li><span class="lang-en">You must apply to study in a country other than your own, so Ugandans cannot choose the Makerere University course on the list</span><span class="lang-fr">Vous devez postuler pour un autre pays que le v&ocirc;tre&nbsp;; les Ougandais ne peuvent donc pas choisir le cours de Makerere de la liste</span></li>
+          <li><span class="lang-en">A 2:1 or equivalent at undergraduate level, and you must already have graduated, with your final transcript and degree certificate ready to upload</span><span class="lang-fr">Un 2:1 ou &eacute;quivalent en licence, et vous devez d&eacute;j&agrave; &ecirc;tre dipl&ocirc;m&eacute;(e), avec relev&eacute; final et dipl&ocirc;me pr&ecirc;ts &agrave; t&eacute;l&eacute;verser</span></li>
+          <li><span class="lang-en">Full-time, in-person Master's of up to two years, taught in English, and only the courses on the host list qualify</span><span class="lang-fr">Master &agrave; temps plein, en pr&eacute;sentiel, jusqu'&agrave; deux ans, enseign&eacute; en anglais&nbsp;; seuls les cours de la liste des universit&eacute;s d'accueil sont &eacute;ligibles</span></li>
+          <li><span class="lang-en">You apply through a myACU account, and you also apply to the university separately (some universities have their own deadline, and some require both applications at the same time)</span><span class="lang-fr">Vous postulez via un compte myACU et vous candidatez aussi s&eacute;par&eacute;ment &agrave; l'universit&eacute; (certaines ont leur propre &eacute;ch&eacute;ance, d'autres exigent les deux candidatures en m&ecirc;me temps)</span></li>
+          <li><span class="lang-en">Expect written statements on your plan of study, your development impact and post-study outreach, and how you will create networks. Tailor them to each course. Copied text can lead to rejection</span><span class="lang-fr">Pr&eacute;voyez des textes sur votre plan d'&eacute;tudes, votre impact sur le d&eacute;veloppement et vos actions apr&egrave;s les &eacute;tudes, et votre mani&egrave;re de cr&eacute;er des r&eacute;seaux. Adaptez-les &agrave; chaque cours. Un texte copi&eacute; peut mener au rejet</span></li>
+          <li><span class="lang-en">One academic reference is advised; if you cannot get one, use two professional references. Upload everything before submitting, because nothing can be changed afterwards</span><span class="lang-fr">Une recommandation acad&eacute;mique est conseill&eacute;e&nbsp;; &agrave; d&eacute;faut, deux recommandations professionnelles. T&eacute;l&eacute;versez tout avant d'envoyer, car rien ne peut &ecirc;tre modifi&eacute; ensuite</span></li>
+        </ul>
+      </details>
+      <details>
+        <summary><span class="lang-en">Host universities and courses (this cycle)</span><span class="lang-fr">Universit&eacute;s d'accueil et cours (ce cycle)</span></summary>
+        <ul>
+          <li><b>Eswatini &ndash; University of Eswatini</b>: MSc Agricultural and Applied Economics; MSc Conservation Ecology; MSc Environmental Resources Management</li>
+          <li><b>Ghana &ndash; Kwame Nkrumah University of Science and Technology</b>: MPhil Field Epidemiology and Applied Statistics; MPhil Food Science and Technology; MPhil Renewable Energy Technologies</li>
+          <li><b>Jamaica &ndash; University of the West Indies (Mona)</b>: Master of Public Health (several tracks); MSc Food and Agro-Processing Technology; MSc Biomedical Research</li>
+          <li><b>Kenya &ndash; Technical University of Kenya</b>: MTech Mechanical Engineering Technology; MTech Design and Interactive Media; MSc Physics</li>
+          <li><b>Lesotho &ndash; National University of Lesotho</b>: MSc Integrated Catchment and Water Resources Management; MSc Sustainable Energy</li>
+          <li><b>Sri Lanka &ndash; University of Kelaniya</b>: Master of Health Economics; Master of Medical Statistics</li>
+          <li><b>Uganda &ndash; Makerere University</b>: MSc Renewable Energy (not open to Ugandan citizens)</li>
+        </ul>
+        <p style="font-size:13px;"><span class="lang-en">Only these courses are funded. Lists change between cycles, so check the official page before choosing.</span><span class="lang-fr">Seuls ces cours sont financ&eacute;s. Les listes changent d'un cycle &agrave; l'autre&nbsp;; v&eacute;rifiez la page officielle avant de choisir.</span></p>
+      </details>
+      <div class="opp-links">
+        <a href="https://www.acu.ac.uk/funding-opportunities/for-students/scholarships/queen-elizabeth-commonwealth-scholarships/qecs-faqs/" target="_blank">🔗 <span class="lang-en">ACU QECS guidance and FAQs</span><span class="lang-fr">ACU QECS : conseils et FAQ</span></a>
+      </div>
+      <p class="opp-verified"><span class="lang-en">Last verified: November 2026, against the ACU FAQ page and the ACU funding list. The first-round dates and the course list come from the ACU application page text; the ACU funding list shows the second round as 3 March to 27 April 2027. Confirm the exact opening and closing times on the ACU site.</span><span class="lang-fr">Derni&egrave;re v&eacute;rification&nbsp;: novembre 2026, sur la FAQ de l'ACU et sa liste de financements. Les dates du premier tour et la liste des cours viennent du texte de la page de candidature de l'ACU&nbsp;; la liste de l'ACU indique le second tour du 3 mars au 27 avril 2027. Confirmez les heures exactes sur le site de l'ACU.</span></p>
+    </div>
+
+    <h2 class="section-title"><span class="lang-en">How to Win a Scholarship: A Practical Playbook</span><span class="lang-fr">Comment obtenir une bourse&nbsp;: guide pratique</span></h2>
+    <div class="opp-card">
+      <p><span class="lang-en">These habits work for almost any scholarship, in Uganda or abroad. They are general advice, not a guarantee, and every funder's own rules come first.</span><span class="lang-fr">Ces habitudes valent pour presque toute bourse, en Ouganda ou &agrave; l'&eacute;tranger. Ce sont des conseils g&eacute;n&eacute;raux, sans garantie, et les r&egrave;gles de chaque financeur priment.</span></p>
+      <details>
+        <summary><span class="lang-en">1. Start early and keep applying</span><span class="lang-fr">1. Commencez t&ocirc;t et continuez de postuler</span></summary>
+        <ul>
+          <li><span class="lang-en">It is rarely too late to begin, but earlier gives you time to fix weak points. Most programmes repeat every year, so a missed deadline is a head start on the next one.</span><span class="lang-fr">Il est rarement trop tard pour commencer, mais plus t&ocirc;t vous laisse le temps de corriger vos points faibles. La plupart des programmes reviennent chaque ann&eacute;e&nbsp;: une &eacute;ch&eacute;ance manqu&eacute;e est une avance pour la suivante.</span></li>
+          <li><span class="lang-en">When a call closes, note the likely reopening month in your calendar and start preparing a few months beforehand.</span><span class="lang-fr">Quand un appel se cl&ocirc;t, notez dans votre agenda le mois probable de r&eacute;ouverture et pr&eacute;parez-vous quelques mois avant.</span></li>
+          <li><span class="lang-en">Treat it as steady weekly work, not a last-minute rush. A couple of fixed hours each week adds up quickly.</span><span class="lang-fr">Voyez-y un travail r&eacute;gulier chaque semaine, pas une course de derni&egrave;re minute. Quelques heures fixes par semaine s'additionnent vite.</span></li>
+          <li><span class="lang-en">Write down why you want to study abroad, who can support you and what you will lose if you do not try. Read it when your motivation drops.</span><span class="lang-fr">&Eacute;crivez pourquoi vous voulez &eacute;tudier &agrave; l'&eacute;tranger, qui peut vous soutenir et ce que vous perdrez si vous n'essayez pas. Relisez-le quand la motivation baisse.</span></li>
+        </ul>
+      </details>
+      <details>
+        <summary><span class="lang-en">2. Read the rules before you invest effort</span><span class="lang-fr">2. Lisez les r&egrave;gles avant de vous investir</span></summary>
+        <ul>
+          <li><span class="lang-en">Check nationality, level, field, age, work experience and language rules first. An application that misses a core rule is usually rejected without being read.</span><span class="lang-fr">V&eacute;rifiez d'abord nationalit&eacute;, niveau, domaine, &acirc;ge, exp&eacute;rience et langue. Un dossier qui ne remplit pas une r&egrave;gle essentielle est g&eacute;n&eacute;ralement rejet&eacute; sans &ecirc;tre lu.</span></li>
+          <li><span class="lang-en">Small details can sometimes be flexible, but never assume. If a rule is unclear, write politely to the scholarship office and ask. A professional question also makes your name familiar.</span><span class="lang-fr">Certains d&eacute;tails peuvent &ecirc;tre souples, mais ne supposez jamais. Si une r&egrave;gle est floue, &eacute;crivez poliment au bureau de la bourse. Une question professionnelle rend aussi votre nom familier.</span></li>
+          <li><span class="lang-en">Do not skip small awards. Smaller funds often attract fewer applicants, and several together can cover real costs.</span><span class="lang-fr">Ne n&eacute;gligez pas les petites bourses. Elles attirent souvent moins de candidats, et plusieurs ensemble peuvent couvrir de vrais co&ucirc;ts.</span></li>
+        </ul>
+      </details>
+      <details>
+        <summary><span class="lang-en">3. Search where fewer people look</span><span class="lang-fr">3. Cherchez l&agrave; o&ugrave; peu de gens regardent</span></summary>
+        <ul>
+          <li><span class="lang-en">Ask your university's international office, your department and any alumni network. Many offers reach students only through these offices.</span><span class="lang-fr">Interrogez le bureau des relations internationales de votre universit&eacute;, votre d&eacute;partement et les r&eacute;seaux d'anciens. Beaucoup d'offres n'arrivent aux &eacute;tudiants que par ces bureaux.</span></li>
+          <li><span class="lang-en">Check embassy, cultural centre and Campus France pages, plus professional bodies and clubs you belong to.</span><span class="lang-fr">Consultez les pages des ambassades, centres culturels et Campus France, ainsi que les associations professionnelles et clubs auxquels vous appartenez.</span></li>
+          <li><span class="lang-en">Use a search engine with your own details plus a word such as scholarship, bursary, fellowship or award, for example your field, your country, a hobby or a language. Then look on the funder's own site, not only on aggregators.</span><span class="lang-fr">Utilisez un moteur de recherche avec vos propres informations plus un mot comme bourse, fellowship ou prix, par exemple votre domaine, votre pays, un loisir ou une langue. Puis consultez le site du financeur lui-m&ecirc;me, pas seulement les agr&eacute;gateurs.</span></li>
+          <li><span class="lang-en">Search social media and professional networks for scholarship accounts and follow the official ones.</span><span class="lang-fr">Cherchez sur les r&eacute;seaux sociaux et professionnels les comptes de bourses et suivez les comptes officiels.</span></li>
+          <li><span class="lang-en">Be careful: a real scholarship never asks you to pay to apply, and a site that only asks for your details for a random draw is probably collecting data.</span><span class="lang-fr">Prudence&nbsp;: une vraie bourse ne demande jamais de payer pour postuler, et un site qui ne demande que vos informations pour un tirage au sort collecte probablement des donn&eacute;es.</span></li>
+        </ul>
+      </details>
+      <details>
+        <summary><span class="lang-en">4. Build a stronger profile with what you already have</span><span class="lang-fr">4. Renforcez votre profil avec ce que vous avez d&eacute;j&agrave;</span></summary>
+        <ul>
+          <li><span class="lang-en">Leadership does not need a title. Organising a study group, a project team, a school or church event, or looking after family responsibilities all show initiative and problem-solving.</span><span class="lang-fr">Le leadership n'exige pas de titre. Organiser un groupe d'&eacute;tude, une &eacute;quipe de projet, un &eacute;v&eacute;nement scolaire ou religieux, ou assumer des responsabilit&eacute;s familiales montre de l'initiative.</span></li>
+          <li><span class="lang-en">Community service is any unpaid help that benefits others, even through a small group or on your own.</span><span class="lang-fr">Le service communautaire est toute aide b&eacute;n&eacute;vole qui profite &agrave; autrui, m&ecirc;me via un petit groupe ou seul(e).</span></li>
+          <li><span class="lang-en">Choose activities you actually care about. Reviewers can tell when involvement was added only for the form.</span><span class="lang-fr">Choisissez des activit&eacute;s qui vous tiennent &agrave; coeur. Les jur&eacute;s sentent quand une implication n'a &eacute;t&eacute; ajout&eacute;e que pour le dossier.</span></li>
+          <li><span class="lang-en">If your grades are not top, say honestly what affected them and, above all, what you are doing to improve. Explain, do not make excuses.</span><span class="lang-fr">Si vos notes ne sont pas au sommet, dites honn&ecirc;tement ce qui les a influenc&eacute;es et surtout ce que vous faites pour progresser. Expliquez, ne cherchez pas d'excuses.</span></li>
+          <li><span class="lang-en">Keep one running file of your activities, dates, roles and awards so nothing is forgotten when a form asks.</span><span class="lang-fr">Tenez un fichier &agrave; jour de vos activit&eacute;s, dates, r&ocirc;les et distinctions pour ne rien oublier quand un formulaire le demande.</span></li>
+        </ul>
+      </details>
+      <details>
+        <summary><span class="lang-en">5. Write a clear, memorable essay</span><span class="lang-fr">5. R&eacute;digez un essai clair et m&eacute;morable</span></summary>
+        <ul>
+          <li><span class="lang-en">Brainstorm on paper first: write the topic in the middle, branch out ideas, then group them into about three main points.</span><span class="lang-fr">Faites d'abord un remue-m&eacute;ninges sur papier&nbsp;: le sujet au centre, des id&eacute;es en branches, puis regroupez-les en trois points principaux environ.</span></li>
+          <li><span class="lang-en">Open with a short story or striking idea instead of repeating the question, then state your answer by the end of the introduction.</span><span class="lang-fr">Ouvrez avec une courte histoire ou une id&eacute;e frappante au lieu de reformuler la question, puis annoncez votre r&eacute;ponse avant la fin de l'introduction.</span></li>
+          <li><span class="lang-en">Use specific, active verbs (led, organised, built, achieved) and real numbers or results where you can.</span><span class="lang-fr">Utilisez des verbes pr&eacute;cis et actifs (dirig&eacute;, organis&eacute;, construit, r&eacute;alis&eacute;) et des chiffres ou r&eacute;sultats r&eacute;els quand c'est possible.</span></li>
+          <li><span class="lang-en">Respect the word limit exactly. Use most of the space but never go over.</span><span class="lang-fr">Respectez la limite de mots. Utilisez presque tout l'espace mais ne le d&eacute;passez jamais.</span></li>
+          <li><span class="lang-en">Have at least one experienced person (a lecturer, teacher or mentor) read it for mistakes and clarity before you submit.</span><span class="lang-fr">Faites relire votre texte par au moins une personne exp&eacute;riment&eacute;e (enseignant ou mentor) pour les fautes et la clart&eacute; avant l'envoi.</span></li>
+          <li><span class="lang-en">Strong essays can be adapted for other applications, so keep every version.</span><span class="lang-fr">Un bon essai peut &ecirc;tre adapt&eacute; &agrave; d'autres candidatures&nbsp;: conservez toutes les versions.</span></li>
+          <li><span class="lang-en">If the form has an 'anything else we should know?' box, use it. It is the place to explain gaps or add your strongest point.</span><span class="lang-fr">Si le formulaire a une case &laquo;&nbsp;autre chose &agrave; ajouter&nbsp;?&nbsp;&raquo;, utilisez-la&nbsp;: c'est l'endroit pour expliquer un trou ou ajouter votre meilleur argument.</span></li>
+        </ul>
+      </details>
+      <details>
+        <summary><span class="lang-en">6. Stay organised and submit cleanly</span><span class="lang-fr">6. Restez organis&eacute;(e) et soumettez proprement</span></summary>
+        <ul>
+          <li><span class="lang-en">Keep every document (transcripts, references, CV, essays, passport scan) in one safe cloud folder, with numbered versions rather than overwriting.</span><span class="lang-fr">Gardez tous vos documents (relev&eacute;s, recommandations, CV, essais, scan du passeport) dans un dossier cloud s&ucirc;r, avec des versions num&eacute;rot&eacute;es plut&ocirc;t que d'&eacute;craser.</span></li>
+          <li><span class="lang-en">Use a separate email address just for applications and set calendar reminders well before each deadline.</span><span class="lang-fr">Utilisez une adresse e-mail d&eacute;di&eacute;e aux candidatures et programmez des rappels bien avant chaque &eacute;ch&eacute;ance.</span></li>
+          <li><span class="lang-en">Ask referees early and give them your CV and the deadline. Ask an accountability partner to check in with you.</span><span class="lang-fr">Demandez t&ocirc;t vos recommandations en donnant votre CV et la date limite. Demandez &agrave; un partenaire de suivi de vous relancer.</span></li>
+          <li><span class="lang-en">Fill every field accurately, follow the order requested, check spelling, and submit before the last day, because systems slow down near the deadline.</span><span class="lang-fr">Remplissez chaque champ avec exactitude, suivez l'ordre demand&eacute;, v&eacute;rifiez l'orthographe et envoyez avant le dernier jour, car les syst&egrave;mes ralentissent pr&egrave;s de l'&eacute;ch&eacute;ance.</span></li>
+        </ul>
+      </details>
+      <p class="opp-verified"><span class="lang-en">Adapted in our own words from general scholarship-application guidance; examples were changed to suit Ugandan applicants.</span><span class="lang-fr">Adapt&eacute; avec nos propres mots &agrave; partir de conseils g&eacute;n&eacute;raux sur les candidatures aux bourses&nbsp;; exemples modifi&eacute;s pour les candidats ougandais.</span></p>
+    </div>
+
+    <h2 class="section-title"><span class="lang-en">Browse by Region</span><span class="lang-fr">Parcourir par r&eacute;gion</span></h2>
+    <p><span class="lang-en">We're adding fully verified entries region by region. In the meantime, these are well-known starting
+      points worth researching directly on their official sites:</span>
+      <span class="lang-fr">Nous ajoutons progressivement des entr&eacute;es enti&egrave;rement v&eacute;rifi&eacute;es par r&eacute;gion. En
+      attendant, voici des points de d&eacute;part connus &agrave; explorer directement sur leurs sites officiels&nbsp;:</span></p>
+    <div class="region-tag-grid">
+      <div class="region-tag-card">
+        <h3>🇬🇧 <span class="lang-en">United Kingdom</span><span class="lang-fr">Royaume-Uni</span></h3>
+        <p>Chevening, Commonwealth Scholarships, Queen Elizabeth Commonwealth Scholarships (ACU), Rhodes, University of Lincoln (Africa and Global Leaders scholarships), <span class="lang-en">university-specific funding</span><span class="lang-fr">financements sp&eacute;cifiques aux universit&eacute;s</span></p>
+      </div>
+      <div class="region-tag-card">
+        <h3>🇪🇺 <span class="lang-en">Europe</span><span class="lang-fr">Europe</span></h3>
+        <p>DAAD (Germany: Helmut-Schmidt, In-Country), APPEAR (Austria), Ireland Fellows, Eric Bleumink (Netherlands), Axel Adler (Sweden), Erasmus Mundus, Eiffel Excellence (France), Aalto Excellence (Finland), Government of Ireland (IES), Swedish Institute (SISGP), VLIR-UOS (Belgium), NL Scholarship (Netherlands), <span class="lang-en">other government/university scholarships</span><span class="lang-fr">autres bourses gouvernementales/universitaires</span></p>
+      </div>
+      <div class="region-tag-card">
+        <h3>🇺🇸 <span class="lang-en">United States</span><span class="lang-fr">&Eacute;tats-Unis</span></h3>
+        <p>Fulbright, Mastercard Foundation programmes, <span class="lang-en">university-specific graduate funding</span><span class="lang-fr">financements universitaires sp&eacute;cifiques</span></p>
+      </div>
+      <div class="region-tag-card">
+        <h3>🌏 <span class="lang-en">Asia</span><span class="lang-fr">Asie</span></h3>
+        <p>Schwarzman Scholars (China), MEXT (Japan), Chinese Government Scholarships</p>
+      </div>
+      <div class="region-tag-card">
+        <h3>🌍 <span class="lang-en">Africa</span><span class="lang-fr">Afrique</span></h3>
+        <p><span class="lang-en">Queen Elizabeth Commonwealth Scholarships (host universities in Eswatini, Ghana, Kenya, Lesotho), Mastercard Foundation programmes, African university scholarships, regional exchange opportunities</span><span class="lang-fr">Queen Elizabeth Commonwealth Scholarships (universit&eacute;s d'accueil au Eswatini, Ghana, Kenya, Lesotho), programmes Mastercard Foundation, bourses universitaires africaines, &eacute;changes r&eacute;gionaux</span></p>
+      </div>
+    </div>
+
+    <h2 class="section-title"><span class="lang-en">Other Kinds of Opportunities</span><span class="lang-fr">Autres types d'opportunit&eacute;s</span></h2>
+    <p><span class="lang-en">Beyond degree scholarships, keep an eye out for:</span><span class="lang-fr">Au-del&agrave; des bourses de dipl&ocirc;me, gardez aussi un &oelig;il sur&nbsp;:</span></p>
+    <div class="region-tag-grid">
+      <div class="region-tag-card">
+        <h3><span class="lang-en">Fellowships</span><span class="lang-fr">Programmes de recherche</span></h3>
+        <p><span class="lang-en">Research and professional fellowships, often shorter than a degree but highly competitive</span><span class="lang-fr">Bourses de recherche et professionnelles, souvent plus courtes qu'un dipl&ocirc;me mais tr&egrave;s comp&eacute;titives</span></p>
+      </div>
+      <div class="region-tag-card">
+        <h3><span class="lang-en">Language Opportunities</span><span class="lang-fr">Opportunit&eacute;s linguistiques</span></h3>
+        <p><span class="lang-en">Language assistant programmes (like TAPIF, covered elsewhere on this site), DELF/DALF-linked opportunities, Alliance Fran&ccedil;aise programmes</span><span class="lang-fr">Programmes d'assistant de langue (comme TAPIF, couvert ailleurs sur ce site), opportunit&eacute;s li&eacute;es au DELF/DALF, programmes de l'Alliance Fran&ccedil;aise</span></p>
+      </div>
+      <div class="region-tag-card">
+        <h3><span class="lang-en">Internships</span><span class="lang-fr">Stages</span></h3>
+        <p><span class="lang-en">International organisations, NGOs, government, and private-sector internships</span><span class="lang-fr">Stages dans des organisations internationales, ONG, administrations et le secteur priv&eacute;</span></p>
+      </div>
+      <div class="region-tag-card">
+        <h3><span class="lang-en">Youth Programmes &amp; Competitions</span><span class="lang-fr">Programmes jeunesse et concours</span></h3>
+        <p><span class="lang-en">Leadership programmes, innovation and entrepreneurship challenges, essay and research competitions</span><span class="lang-fr">Programmes de leadership, d&eacute;fis d'innovation et d'entrepreneuriat, concours d'essais et de recherche</span></p>
+      </div>
+    </div>
+    <p style="font-size:13px; color:var(--ink-soft);"><i>
+      <span class="lang-en">We'll add fully verified, specific entries to these categories over time, the same careful way as the
+      scholarships above &mdash; rather than listing unverified opportunities just to fill space.</span>
+      <span class="lang-fr">Nous ajouterons progressivement des entr&eacute;es sp&eacute;cifiques et v&eacute;rifi&eacute;es &agrave; ces
+      cat&eacute;gories, avec le m&ecirc;me soin que pour les bourses ci-dessus &mdash; plut&ocirc;t que de lister des
+      opportunit&eacute;s non v&eacute;rifi&eacute;es juste pour remplir la page.</span>
+    </i></p>
+
+    <h2 class="section-title"><span class="lang-en">Application Checklist</span><span class="lang-fr">Liste de contr&ocirc;le de candidature</span></h2>
+    <p><span class="lang-en">A general checklist that applies to most scholarship applications &mdash; adapt it to whichever
+      opportunity you're preparing for:</span>
+      <span class="lang-fr">Une liste g&eacute;n&eacute;rale applicable &agrave; la plupart des candidatures de bourse &mdash;
+      adaptez-la &agrave; l'opportunit&eacute; que vous pr&eacute;parez&nbsp;:</span></p>
+    <ul class="check-list">
+      <li><span class="lang-en">Check eligibility carefully against the official criteria</span><span class="lang-fr">V&eacute;rifiez soigneusement l'&eacute;ligibilit&eacute; selon les crit&egrave;res officiels</span></li>
+      <li><span class="lang-en">Create an account on the official application platform</span><span class="lang-fr">Cr&eacute;ez un compte sur la plateforme de candidature officielle</span></li>
+      <li><span class="lang-en">Prepare your CV</span><span class="lang-fr">Pr&eacute;parez votre CV</span></li>
+      <li><span class="lang-en">Prepare your academic transcript(s) and degree certificate(s)</span><span class="lang-fr">Pr&eacute;parez vos relev&eacute;s de notes et dipl&ocirc;mes</span></li>
+      <li><span class="lang-en">Prepare a copy of your passport/ID</span><span class="lang-fr">Pr&eacute;parez une copie de votre passeport/pi&egrave;ce d'identit&eacute;</span></li>
+      <li><span class="lang-en">Contact your referees early, and confirm they've understood what's expected of them</span><span class="lang-fr">Contactez vos r&eacute;f&eacute;rents t&ocirc;t, et confirmez qu'ils ont compris ce qui est attendu d'eux</span></li>
+      <li><span class="lang-en">Draft your motivation letter/personal statement</span><span class="lang-fr">R&eacute;digez votre lettre de motivation</span></li>
+      <li><span class="lang-en">Draft your study proposal, if required</span><span class="lang-fr">R&eacute;digez votre projet d'&eacute;tudes, si requis</span></li>
+      <li><span class="lang-en">Book/complete an English test if required (IELTS/TOEFL)</span><span class="lang-fr">R&eacute;servez/passez un test d'anglais si requis (IELTS/TOEFL)</span></li>
+      <li><span class="lang-en">Submit any required university application alongside the scholarship application</span><span class="lang-fr">Soumettez toute candidature universitaire requise en parall&egrave;le de la candidature &agrave; la bourse</span></li>
+      <li><span class="lang-en">Submit the scholarship application itself, well before the deadline</span><span class="lang-fr">Soumettez la candidature &agrave; la bourse elle-m&ecirc;me, bien avant l'&eacute;ch&eacute;ance</span></li>
+      <li><span class="lang-en">Save your confirmation/reference number</span><span class="lang-fr">Conservez votre num&eacute;ro de confirmation/r&eacute;f&eacute;rence</span></li>
+      <li><span class="lang-en">Check your email (including spam) regularly afterward</span><span class="lang-fr">V&eacute;rifiez r&eacute;guli&egrave;rement vos e-mails (y compris les spams) ensuite</span></li>
+    </ul>
+
+    <div class="note-box">
+      <span class="lang-en">Present your real experience in the strongest and clearest way possible. Never fabricate experience,
+        fake documents, exaggerate hardship, invent publications, misrepresent referees, or use someone else's
+        identity &mdash; beyond being dishonest, this can get an application permanently disqualified, and can
+        follow you into future applications.</span>
+      <span class="lang-fr">Pr&eacute;sentez votre exp&eacute;rience r&eacute;elle de la mani&egrave;re la plus forte et la plus claire
+        possible. Ne fabriquez jamais d'exp&eacute;rience, de faux documents, n'exag&eacute;rez pas vos difficult&eacute;s,
+        n'inventez pas de publications, ne d&eacute;naturez pas vos r&eacute;f&eacute;rents, et n'utilisez jamais l'identit&eacute;
+        de quelqu'un d'autre &mdash; au-del&agrave; d'&ecirc;tre malhonn&ecirc;te, cela peut disqualifier d&eacute;finitivement une
+        candidature, et vous suivre dans vos candidatures futures.</span>
+    </div>
+
+    <p style="font-size:13px; color:var(--ink-soft);"><i>
+      <span class="lang-en">This page focuses on quality over quantity &mdash; a shorter list of thoroughly checked opportunities,
+      rather than a long list of unverified ones. If you know of an opportunity you'd like to see added, it's
+      worth researching it directly on the provider's own official site.</span>
+      <span class="lang-fr">Cette page privil&eacute;gie la qualit&eacute; &agrave; la quantit&eacute; &mdash; une liste plus courte
+      d'opportunit&eacute;s soigneusement v&eacute;rifi&eacute;es, plut&ocirc;t qu'une longue liste non v&eacute;rifi&eacute;e. Si vous connaissez
+      une opportunit&eacute; &agrave; ajouter, il vaut la peine de la rechercher directement sur le site officiel du
+      fournisseur.</span>
+    </i></p>
+  </div>
+
+  
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Computes each opportunity card's status and "days remaining" live,
+    // based on the visitor's own clock — no manual updates needed as time passes.
+    function updateOpportunityStatus() {
+      var isFr = document.body.classList.contains('lang-fr');
+      var now = new Date();
+      document.querySelectorAll('.opp-card[data-deadline]').forEach(function (card) {
+        var deadline = new Date(card.getAttribute('data-deadline'));
+        var opensAttr = card.getAttribute('data-opens');
+        var opens = opensAttr ? new Date(opensAttr) : null;
+        var badge = card.querySelector('.opp-status');
+        var countdown = card.querySelector('.opp-countdown');
+        if (!badge || !countdown) return;
+
+        var diffMs = deadline - now;
+        var diffDays = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+
+        if (opens && now < opens) {
+          badge.textContent = isFr ? 'Bientôt Ouvert' : 'Opening Soon';
+          badge.className = 'opp-status status-upcoming';
+          countdown.textContent = '';
+        } else if (diffMs > 0) {
+          if (diffDays <= 7) {
+            badge.textContent = isFr ? 'Ferme Bientôt' : 'Closing Soon';
+            badge.className = 'opp-status status-urgent';
+          } else if (diffDays <= 30) {
+            badge.textContent = isFr ? 'Ferme ce Mois-ci' : 'Closing This Month';
+            badge.className = 'opp-status status-soon';
+          } else {
+            badge.textContent = isFr ? 'Ouvert' : 'Open';
+            badge.className = 'opp-status status-open';
+          }
+          if (isFr) {
+            countdown.textContent = diffDays + (diffDays === 1 ? ' jour restant' : ' jours restants');
+          } else {
+            countdown.textContent = diffDays + (diffDays === 1 ? ' day remaining' : ' days remaining');
+          }
+        } else {
+          badge.textContent = isFr ? 'Fermé' : 'Closed';
+          badge.className = 'opp-status status-closed';
+          countdown.textContent = isFr
+            ? 'Candidatures closes — préparez le prochain cycle'
+            : 'Applications closed — prepare for the next cycle';
+        }
+      });
+    }
+    window.updateOpportunityStatus = updateOpportunityStatus;
+    document.addEventListener('DOMContentLoaded', updateOpportunityStatus);
+  </script>
+{% endblock %}

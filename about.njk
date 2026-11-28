@@ -1,0 +1,292 @@
+---
+permalink: about.html
+title: "About the Program | Assistant Uganda"
+description: "Comprendre le programme d'assistants de langue en France : missions, académies, droits et limites. What the program is and what you can and cannot do."
+ogTitle: "Le programme | Assistant Uganda"
+ogDescription: "Comprendre le programme d'assistants de langue en France : missions, académies, droits et limites. What the program is and what you can and cannot do."
+canon: "/about.html"
+afterLang: ""
+langExtra: ""
+pageLocked: false
+---
+{% extends "base.njk" %}
+{% block css %}
+  :root {
+    --blue: #1B3A6B; --red: #B23A2E; --gold: #D9A441;
+    --cream: #F7F4EC; --ink: #232220; --ink-soft: #5A5850;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Source Serif 4', Georgia, serif; background: var(--cream); color: var(--ink); line-height: 1.65; animation: fadeIn 0.5s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; color: var(--blue); font-weight: 600; letter-spacing: -0.3px; }
+  a { text-decoration: none; color: inherit; }
+
+  .ribbon { height: 6px; display: flex; }
+  .ribbon div { flex: 1; }
+  .ribbon .b1 { background: var(--blue); } .ribbon .b2 { background: var(--gold); } .ribbon .b3 { background: var(--red); }
+
+  nav { background: var(--blue); padding: 14px 40px; display: flex; flex-wrap: wrap; gap: 24px; font-family: 'Inter', sans-serif; }
+  nav a { color: var(--cream); font-size: 13.5px; opacity: 0.85; letter-spacing: 0.2px; transition: opacity 0.15s ease; }
+  nav a:hover { opacity: 1; text-decoration: underline; }
+
+  .content-wrap { max-width: 800px; margin: 0 auto; padding: 50px 40px 70px; }
+
+  .eyebrow { color: var(--red); font-size: 12.5px; letter-spacing: 2px; text-transform: uppercase; font-weight: 600; margin-bottom: 10px; font-family: 'Inter', sans-serif; }
+  h1.page-title { font-size: 32px; margin-bottom: 22px; }
+  h2.section-title { font-size: 21px; margin-top: 38px; margin-bottom: 12px; border-bottom: 2px solid var(--gold); padding-bottom: 6px; }
+  p { margin-bottom: 14px; font-size: 15.5px; }
+  .lead { font-size: 16.5px; color: var(--ink-soft); }
+
+  .note-box {
+    background: white; border-left: 4px solid var(--red);
+    padding: 14px 18px; margin: 18px 0; font-size: 14.5px; border-radius: 4px;
+  }
+
+  .overview-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px; margin: 16px 0 8px;
+  }
+  .overview-item {
+    background: white; border: 1px solid #e7e2d3; border-radius: 8px; padding: 16px;
+  }
+  .overview-item .label { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--red); font-weight: 600; margin-bottom: 4px; }
+  .overview-item .value { font-size: 15px; font-weight: 600; color: var(--blue); }
+
+  .academy-list {
+    columns: 3; column-gap: 24px; font-size: 14.5px; margin-top: 10px;
+  }
+  .academy-list li { margin-bottom: 6px; break-inside: avoid; list-style: none; padding-left: 14px; position: relative; }
+  .academy-list li::before { content: "•"; color: var(--gold); position: absolute; left: 0; font-size: 18px; line-height: 1; }
+
+  footer { background: var(--blue); color: var(--cream); text-align: center; padding: 24px 20px; font-size: 12.5px; opacity: 0.9; }
+
+  .permit-table { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+  .permit-col { background: white; border-radius: 8px; padding: 18px; border-top: 4px solid; }
+  .permit-col.yes { border-color: #3F7D4F; }
+  .permit-col.no { border-color: var(--red); }
+  .permit-col h3 { font-size: 16px; margin-bottom: 10px; }
+  .permit-col.yes h3 { color: #3F7D4F; }
+  .permit-col.no h3 { color: var(--red); }
+  .permit-col ul { margin-left: 18px; font-size: 14px; }
+  .permit-col li { margin-bottom: 8px; }
+
+  @media (max-width: 600px) {
+    nav { padding: 12px 20px; gap: 14px; }
+    .content-wrap { padding: 30px 20px 50px; }
+    .academy-list { columns: 2; }
+    .permit-table { grid-template-columns: 1fr; }
+  }
+
+  .lang-toggle-btn {
+    background: transparent; border: 1.5px solid var(--cream); color: var(--cream);
+    padding: 5px 14px; border-radius: 20px; font-size: 12.5px; font-weight: 600; cursor: pointer; margin-left: auto;
+    font-family: 'Inter', sans-serif; transition: background 0.15s ease;
+  }
+  .lang-toggle-btn:hover { background: rgba(255,255,255,0.15); }
+  body.lang-fr .lang-en { display: none; }
+  body:not(.lang-fr) .lang-fr { display: none; }
+
+  /* ---------- SITE LOCK / "COMING SOON" OVERLAY ---------- */
+  body.site-locked > *:not(.site-lock-overlay) {
+    filter: blur(10px);
+    pointer-events: none;
+    user-select: none;
+  }
+  .site-lock-overlay {
+    position: fixed; inset: 0; z-index: 9999;
+    background: rgba(247,244,236,0.85);
+    display: flex; align-items: center; justify-content: center;
+    padding: 30px; text-align: center;
+  }
+  .site-lock-overlay .box {
+    max-width: 440px; background: white; border: 1px solid #e7e2d3; border-radius: 12px;
+    padding: 40px 32px; box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+  }
+  .site-lock-overlay h2 { margin-bottom: 10px; font-size: 22px; }
+  .site-lock-overlay p { color: var(--ink-soft); font-size: 14.5px; margin-bottom: 0; }
+{% endblock %}
+
+{% block content %}
+  <div class="content-wrap">
+    <p class="eyebrow"><span class="lang-en">About the Program</span><span class="lang-fr">&Agrave; propos du programme</span></p>
+    <h1 class="page-title"><span class="lang-en">Welcome to the Language Assistant Guide</span><span class="lang-fr">Bienvenue dans le guide des assistants de langue</span></h1>
+
+    <p class="lead"><span class="lang-en">Hi friends!!</span><span class="lang-fr">Salut les amis&nbsp;!!</span></p>
+    <p><span class="lang-en">This guide draws on shared tips and experiences gathered from assistants who've gone through the program.</span><span class="lang-fr">Ce guide s'appuie sur des conseils et des exp&eacute;riences partag&eacute;s par des assistants ayant d&eacute;j&agrave; particip&eacute; au programme.</span></p>
+    <p><span class="lang-en">This is out of the sole wish to help other people have an easier experience.</span><span class="lang-fr">Il a &eacute;t&eacute; cr&eacute;&eacute; dans le seul but d'aider d'autres personnes &agrave; vivre une exp&eacute;rience plus simple.</span></p>
+
+    <h2 class="section-title"><span class="lang-en">Introduction</span><span class="lang-fr">Introduction</span></h2>
+    <p><span class="lang-en">The English Language Assistant Program in France (also called <b>TAPIF / ALVE</b>) is a French
+      government-sponsored exchange program that allows young people from partner countries to live and work in
+      France as English Teaching Assistants for 7 months, with the possibility of renewal.</span>
+      <span class="lang-fr">Le programme d'assistant de langue anglaise en France (aussi appel&eacute; <b>TAPIF / ALVE</b>) est un
+      programme d'&eacute;change financ&eacute; par le gouvernement fran&ccedil;ais, qui permet &agrave; des jeunes de pays
+      partenaires de vivre et de travailler en France comme assistants d'anglais pendant 7 mois, avec possibilit&eacute; de renouvellement.</span></p>
+    <p><span class="lang-en">This guide is based on official program information, personal research, and common problems, mistakes, and
+      questions from applicants.</span>
+      <span class="lang-fr">Ce guide s'appuie sur les informations officielles du programme, des recherches personnelles, ainsi que
+      les probl&egrave;mes, erreurs et questions fr&eacute;quents des candidats.</span></p>
+
+    <div class="note-box">
+      <b><span class="lang-en">Important:</span><span class="lang-fr">Important&nbsp;:</span></b>
+      <span class="lang-en">This program is a means to an end, not an end in itself &mdash; so preparation determines
+      how successful your experience will be.</span>
+      <span class="lang-fr">Ce programme est un moyen, pas une fin en soi &mdash; c'est donc votre pr&eacute;paration qui
+      d&eacute;terminera la r&eacute;ussite de votre exp&eacute;rience.</span>
+    </div>
+
+    <h2 class="section-title"><span class="lang-en">Program Overview</span><span class="lang-fr">Aper&ccedil;u du programme</span></h2>
+    <div class="overview-grid">
+      <div class="overview-item"><div class="label"><span class="lang-en">Role</span><span class="lang-fr">R&ocirc;le</span></div><div class="value"><span class="lang-en">English Teaching Assistant</span><span class="lang-fr">Assistant(e) d'anglais</span></div></div>
+      <div class="overview-item"><div class="label"><span class="lang-en">Workload</span><span class="lang-fr">Charge horaire</span></div><div class="value">12 <span class="lang-en">hours / week</span><span class="lang-fr">heures / semaine</span></div></div>
+      <div class="overview-item"><div class="label"><span class="lang-en">Duration</span><span class="lang-fr">Dur&eacute;e</span></div><div class="value">7 <span class="lang-en">months (Oct &ndash; Apr)</span><span class="lang-fr">mois (oct. &agrave; avr.)</span></div></div>
+      <div class="overview-item"><div class="label"><span class="lang-en">Salary</span><span class="lang-fr">Salaire</span></div><div class="value">&euro;800 &ndash; &euro;1,000 <span class="lang-en">/ month</span><span class="lang-fr">/ mois</span></div></div>
+      <div class="overview-item"><div class="label"><span class="lang-en">School level</span><span class="lang-fr">Niveau scolaire</span></div><div class="value"><span class="lang-en">Primary or Secondary (1&ndash;3 schools)</span><span class="lang-fr">Primaire ou secondaire (1 &agrave; 3 &eacute;tablissements)</span></div></div>
+    </div>
+    <div class="note-box">
+      <b><span class="lang-en">Note:</span><span class="lang-fr">Remarque&nbsp;:</span></b>
+      <span class="lang-en">You do NOT need a teaching certificate or English teaching certificate, as long as you are a
+      native English speaker and meet the requirements.</span>
+      <span class="lang-fr">Vous n'avez PAS besoin d'un dipl&ocirc;me d'enseignement, tant que vous &ecirc;tes locuteur natif
+      de l'anglais et que vous remplissez les conditions requises.</span>
+    </div>
+
+    <h2 class="section-title"><span class="lang-en">The Academies</span><span class="lang-fr">Les acad&eacute;mies</span></h2>
+    <p><span class="lang-en">France is divided into regional education authorities called academies. Depending on where you are placed,
+      you'll be working under one of these:</span>
+      <span class="lang-fr">La France est divis&eacute;e en autorit&eacute;s &eacute;ducatives r&eacute;gionales appel&eacute;es acad&eacute;mies. Selon votre
+      affectation, vous d&eacute;pendrez de l'une d'entre elles&nbsp;:</span></p>
+    <ul class="academy-list">
+      <li>Aix-Marseille</li><li>Amiens</li><li>Besan&ccedil;on</li><li>Bordeaux</li><li>Caen</li>
+      <li>Clermont-Ferrand</li><li>Corse</li><li>Cr&eacute;teil</li><li>Dijon</li><li>Guadaloupe</li>
+      <li>Guyane</li><li>Grenoble</li><li>La R&eacute;union</li><li>Lille</li><li>Limoges</li>
+      <li>Lyon</li><li>Montpellier</li><li>Martinique</li><li>Mayotte</li><li>Nancy-Metz</li>
+      <li>Nantes</li><li>Nice</li><li>Normandie</li><li>Orl&eacute;ans-Tours</li><li>Paris</li>
+      <li>Poitiers</li><li>Reims</li><li>Rennes</li><li>Rouen</li><li>Strasbourg</li>
+      <li>Toulouse</li><li>Versailles</li>
+    </ul>
+    <h2 class="section-title"><span class="lang-en">What You Can &amp; Cannot Do</span><span class="lang-fr">Ce que vous pouvez et ne pouvez pas faire</span></h2>
+    <p><span class="lang-en">The guidelines of what can be asked of you as a Language Assistant should, in theory, remain the same
+      across all academies. If you're ever uncertain whether something your school asks of you is permitted, check
+      this guide first or confirm with your Rectorat. The example below comes from the academie of Lyon.</span>
+      <span class="lang-fr">Les r&egrave;gles de ce qui peut vous &ecirc;tre demand&eacute; en tant qu'assistant de langue devraient, en
+      th&eacute;orie, &ecirc;tre les m&ecirc;mes dans toutes les acad&eacute;mies. Si vous avez un doute sur ce que votre &eacute;tablissement
+      vous demande, consultez d'abord ce guide ou confirmez aupr&egrave;s de votre Rectorat. L'exemple ci-dessous vient
+      de l'acad&eacute;mie de Lyon.</span></p>
+
+    <h3 class="sub-title"><span class="lang-en">Your Everyday Duties</span><span class="lang-fr">Vos devoirs au quotidien</span></h3>
+    <ul>
+      <li><span class="lang-en">Your weekly service in front of students is 12 hours, with the focus on oral skills and getting students speaking spontaneously</span><span class="lang-fr">Votre service hebdomadaire devant les &eacute;l&egrave;ves est de 12 heures, l'accent &eacute;tant mis sur l'oral et la spontan&eacute;it&eacute;</span></li>
+      <li><span class="lang-en">Stay strictly neutral on religion and politics while at school</span><span class="lang-fr">Restez strictement neutre en mati&egrave;re de religion et de politique &agrave; l'&eacute;cole</span></li>
+      <li><span class="lang-en">Be punctual and reliable, and follow the school holiday calendar</span><span class="lang-fr">Soyez ponctuel(le) et fiable, et respectez le calendrier des vacances scolaires</span></li>
+      <li><span class="lang-en">In secondary schools, check attendance and never leave students unsupervised</span><span class="lang-fr">Dans le second degr&eacute;, v&eacute;rifiez les pr&eacute;sences et ne laissez jamais les &eacute;l&egrave;ves sans surveillance</span></li>
+      <li><span class="lang-en">Any change of timetable or classroom needs your school's agreement first</span><span class="lang-fr">Tout changement d'horaire ou de salle n&eacute;cessite l'accord pr&eacute;alable de l'&eacute;tablissement</span></li>
+    </ul>
+
+    <h3 class="sub-title"><span class="lang-en">Hours, Absences &amp; School Trips</span><span class="lang-fr">Horaires, absences et sorties scolaires</span></h3>
+    <ul>
+      <li><span class="lang-en"><b>Flexible timetable:</b> your schedule can change by term, since some assistants are split across several schools or study alongside the job. In a vocational lycée, the 12 weekly hours can sometimes be averaged over the year when students are out on work placements, but only if this is written into your contract (your arr&ecirc;t&eacute; de nomination).</span><span class="lang-fr"><b>Emploi du temps flexible&nbsp;:</b> votre emploi du temps peut changer selon la p&eacute;riode, car certains assistants sont r&eacute;partis sur plusieurs &eacute;tablissements ou &eacute;tudient en parall&egrave;le. En lyc&eacute;e professionnel, les 12 heures hebdomadaires peuvent parfois &ecirc;tre liss&eacute;es sur l'ann&eacute;e quand les &eacute;l&egrave;ves sont en stage, mais seulement si c'est inscrit dans votre contrat (votre arr&ecirc;t&eacute; de nomination).</span></li>
+      <li><span class="lang-en"><b>Extra hours:</b> some academies short of assistants offer a voluntary "increased service" of 15 or 18 hours a week. Overtime or a second job, however, is not open to assistants from outside the EU (see Renewal &amp; Next Steps).</span><span class="lang-fr"><b>Heures suppl&eacute;mentaires&nbsp;:</b> certaines acad&eacute;mies en manque d'assistants proposent un "service augment&eacute;" volontaire de 15 ou 18 heures par semaine. Les heures suppl&eacute;mentaires ou un second emploi ne sont en revanche pas ouverts aux assistants hors UE (voir Renouvellement et suite).</span></li>
+      <li><span class="lang-en"><b>Two schools:</b> if you're based in a collège, part of your hours may be in nearby primary schools. These are listed in your arr&ecirc;t&eacute; de nomination, with the collège as your main school.</span><span class="lang-fr"><b>Deux &eacute;tablissements&nbsp;:</b> si vous &ecirc;tes affect&eacute;(e) dans un coll&egrave;ge, une partie de vos heures peut se faire dans des &eacute;coles primaires voisines. Elles figurent dans votre arr&ecirc;t&eacute; de nomination, le coll&egrave;ge restant votre &eacute;tablissement principal.</span></li>
+      <li><span class="lang-en"><b>Absences:</b> any absence outside school holidays should be requested through your school head (or the IEN in primary), and acceptance is at their discretion. For sickness, bring a medical certificate. An unjustified absence can reduce your pay in proportion to the service missed, and your school may ask you to make up missed hours.</span><span class="lang-fr"><b>Absences&nbsp;:</b> toute absence hors vacances scolaires doit &ecirc;tre demand&eacute;e via votre chef d'&eacute;tablissement (ou l'IEN en primaire), et l'acceptation rel&egrave;ve de leur appr&eacute;ciation. En cas de maladie, fournissez un certificat m&eacute;dical. Une absence non justifi&eacute;e peut r&eacute;duire votre salaire au prorata du service non effectu&eacute;, et l'&eacute;cole peut vous demander de rattraper les heures manqu&eacute;es.</span></li>
+      <li><span class="lang-en"><b>School trips:</b> if you volunteer, you may accompany students, since you're part of the school's staff. The school should confirm its insurance covers you. For a trip outside the Schengen area, check whether you need a visa yourself, and if the trip is for a school other than yours, your own head must give written agreement and a mission order must be issued.</span><span class="lang-fr"><b>Sorties scolaires&nbsp;:</b> si vous &ecirc;tes volontaire, vous pouvez accompagner des &eacute;l&egrave;ves, car vous faites partie du personnel de l'&eacute;tablissement. L'&eacute;cole doit s'assurer que son assurance vous couvre. Pour un voyage hors espace Schengen, v&eacute;rifiez si vous avez vous-m&ecirc;me besoin d'un visa&nbsp;; si le voyage concerne un autre &eacute;tablissement que le v&ocirc;tre, votre chef d'&eacute;tablissement doit donner son accord &eacute;crit et un ordre de mission doit &ecirc;tre &eacute;mis.</span></li>
+      <li><span class="lang-en"><b>Responsibility:</b> taking the register is the teacher's responsibility. If you do it as part of group work, you'll be given the class list and should pass the information to the teacher or school life office. If something goes wrong in a club or workshop mixing several classes, responsibility lies with the head of the school.</span><span class="lang-fr"><b>Responsabilit&eacute;&nbsp;:</b> faire l'appel rel&egrave;ve du professeur. Si vous le faites dans le cadre d'un travail en groupe, on vous remettra la liste de la classe et vous transmettrez l'information au professeur ou &agrave; la vie scolaire. En cas d'incident dans un club ou un atelier m&eacute;langeant plusieurs classes, la responsabilit&eacute; incombe au chef d'&eacute;tablissement.</span></li>
+    </ul>
+
+    <h3 class="sub-title"><span class="lang-en">Your First Weeks at School</span><span class="lang-fr">Vos premi&egrave;res semaines &agrave; l'&eacute;cole</span></h3>
+    <p><span class="lang-en">A well-run school will typically sit down with you in September or October to agree on your timetable and
+      tasks, introduce you to colleagues and students, and sign your installation document (<i>PV d'installation</i>)
+      with the head or IEN. Expect a one-to-two-week observation period, a first check-in before the autumn
+      holidays to see how you're settling, and a regular contact person through the year. Many schools also share a
+      welcome pack (school rules, staff photos, class lists, a map). If yours doesn't, it's fine to ask for one.
+      Your academy should also give you a list of useful numbers in France.</span>
+      <span class="lang-fr">Un &eacute;tablissement bien organis&eacute; vous recevra g&eacute;n&eacute;ralement en septembre ou octobre pour convenir de
+      votre emploi du temps et de vos t&acirc;ches, vous pr&eacute;senter aux coll&egrave;gues et aux &eacute;l&egrave;ves, et signer votre
+      proc&egrave;s-verbal d'installation (<i>PV d'installation</i>) avec le chef d'&eacute;tablissement ou l'IEN. Attendez-vous &agrave; une
+      p&eacute;riode d'observation d'une &agrave; deux semaines, &agrave; un premier bilan avant les vacances d'automne pour voir comment vous
+      vous installez, et &agrave; un interlocuteur r&eacute;gulier tout au long de l'ann&eacute;e. Beaucoup d'&eacute;tablissements remettent aussi
+      une pochette d'accueil (r&egrave;glement int&eacute;rieur, photos du personnel, listes de classes, plan). Si ce n'est pas le cas,
+      n'h&eacute;sitez pas &agrave; la demander. Votre acad&eacute;mie doit aussi vous donner une liste de num&eacute;ros utiles en France.</span></p>
+
+    <div class="permit-table">
+      <div class="permit-col yes">
+        <h3>&#10003; <span class="lang-en">You Can</span><span class="lang-fr">Vous pouvez</span></h3>
+        <ul>
+          <li><span class="lang-en">Make the students talk as much as possible</span><span class="lang-fr">Faire parler les &eacute;l&egrave;ves autant que possible</span></li>
+          <li><span class="lang-en">Bring cultural insight</span><span class="lang-fr">Apporter un &eacute;clairage culturel</span></li>
+          <li><span class="lang-en">Co-teach in the same classroom</span><span class="lang-fr">Co-enseigner dans la m&ecirc;me salle</span></li>
+          <li><span class="lang-en">Be in charge of small groups in a separate (but close) classroom</span><span class="lang-fr">Encadrer de petits groupes dans une salle s&eacute;par&eacute;e (mais proche)</span></li>
+          <li><span class="lang-en">Help with recordings</span><span class="lang-fr">Aider aux enregistrements</span></li>
+          <li><span class="lang-en">Participate in special events (Day of the Assistants, festivities)</span><span class="lang-fr">Participer &agrave; des &eacute;v&eacute;nements sp&eacute;ciaux (journ&eacute;e des assistants, f&ecirc;tes)</span></li>
+          <li><span class="lang-en">Help with grading oral performances</span><span class="lang-fr">Aider &agrave; noter les performances orales</span></li>
+        </ul>
+      </div>
+      <div class="permit-col no">
+        <h3>&#10007; <span class="lang-en">You Cannot</span><span class="lang-fr">Vous ne pouvez pas</span></h3>
+        <ul>
+          <li><span class="lang-en">Work with BTS or CPGE students</span><span class="lang-fr">Travailler avec des &eacute;tudiants de BTS ou CPGE</span></li>
+          <li><span class="lang-en">Give grammar lessons</span><span class="lang-fr">Donner des cours de grammaire</span></li>
+          <li><span class="lang-en">Grade papers or formal oral exams (DNB, bac)</span><span class="lang-fr">Noter des copies ou des examens oraux officiels (DNB, bac)</span></li>
+          <li><span class="lang-en">Teach the whole class alone</span><span class="lang-fr">Enseigner seul(e) &agrave; toute la classe</span></li>
+          <li><span class="lang-en">Spend an entire session with just one student</span><span class="lang-fr">Passer une s&eacute;ance enti&egrave;re avec un seul &eacute;l&egrave;ve</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <h2 class="section-title"><span class="lang-en">Classroom Activities &amp; Resources</span><span class="lang-fr">Activit&eacute;s et ressources p&eacute;dagogiques</span></h2>
+    <p><span class="lang-en">It's worth keeping a few no-prep activities in your back pocket for when a lesson finishes early or a class
+      needs refocusing:</span>
+      <span class="lang-fr">Il est utile de garder quelques activit&eacute;s sans pr&eacute;paration en r&eacute;serve, pour les fins de cours
+      en avance ou les classes agit&eacute;es&nbsp;:</span></p>
+    <ul>
+      <li><span class="lang-en">Hangman (le pendu)</span><span class="lang-fr">Le pendu</span></li>
+      <li><span class="lang-en">21 Questions</span><span class="lang-fr">21 questions</span></li>
+      <li><span class="lang-en">Two Truths and a Lie</span><span class="lang-fr">Deux v&eacute;rit&eacute;s et un mensonge</span></li>
+      <li><span class="lang-en">Pictionary or Charades</span><span class="lang-fr">Pictionary ou mimes</span></li>
+      <li><span class="lang-en">Names in a Hat</span><span class="lang-fr">Les noms dans un chapeau</span></li>
+    </ul>
+    <p><span class="lang-en">If you teach in a coll&egrave;ge, it's also worth having a simple wordsearch or crossword worksheet ready
+      as a backup for classes that finish early or get restless.</span>
+      <span class="lang-fr">Si vous enseignez en coll&egrave;ge, gardez aussi une grille de mots crois&eacute;s ou une recherche de mots
+      simple en r&eacute;serve pour les classes qui finissent en avance ou deviennent agit&eacute;es.</span></p>
+    <p><span class="lang-en">For lesson planning resources: <a href="https://freerice.com/categories/english-vocabulary" target="_blank">FreeRice</a>
+      is a free English vocabulary game that donates rice to hunger relief for correct answers &mdash; genuinely
+      popular with students. <a href="https://jeopardylabs.com/browse/?q=Basic+trivia" target="_blank">JeopardyLabs</a>
+      has thousands of ready-made review games for different levels, and sites like ISLCollective and BusyTeacher
+      offer free worksheets and activities searchable by topic and level.</span>
+      <span class="lang-fr">Pour des ressources p&eacute;dagogiques&nbsp;: <a href="https://freerice.com/categories/english-vocabulary" target="_blank">FreeRice</a>
+      est un jeu de vocabulaire anglais gratuit qui fait don de riz pour chaque bonne r&eacute;ponse &mdash; tr&egrave;s appr&eacute;ci&eacute; des
+      &eacute;l&egrave;ves. <a href="https://jeopardylabs.com/browse/?q=Basic+trivia" target="_blank">JeopardyLabs</a> propose des
+      milliers de jeux de r&eacute;vision pr&ecirc;ts &agrave; l'emploi pour diff&eacute;rents niveaux, et des sites comme ISLCollective et
+      BusyTeacher offrent des fiches et activit&eacute;s gratuites, cherchables par th&egrave;me et niveau.</span></p>
+    <div class="note-box">
+      <span class="lang-en">Since this guide is built for Ugandan assistants, consider putting together (or sharing) a short activity
+      pack introducing Uganda to your students &mdash; culture, geography, or language basics make for a
+      memorable lesson, and it's a great way to represent home while you're there.</span>
+      <span class="lang-fr">Ce guide &eacute;tant con&ccedil;u pour les assistants ougandais, pensez &agrave; pr&eacute;parer (ou partager) un
+      petit dossier d'activit&eacute;s pr&eacute;sentant l'Ouganda &agrave; vos &eacute;l&egrave;ves &mdash; culture, g&eacute;ographie ou notions de langue
+      font des le&ccedil;ons m&eacute;morables, et c'est une belle fa&ccedil;on de repr&eacute;senter votre pays pendant votre s&eacute;jour.</span>
+    </div>
+
+    <h2 class="section-title"><span class="lang-en">Classroom Observations (Primaire)</span><span class="lang-fr">Observations en classe (Primaire)</span></h2>
+    <p><span class="lang-en">If you're placed in a primary school, you may be observed at some point by the IEN (inspector) for your
+      d&eacute;partement &mdash; this is usually called a "visite d'accompagnement." Unlike a full teacher
+      evaluation, it doesn't affect your salary or come with a formal grade. You'll typically be notified around
+      two weeks in advance and asked to prepare a lesson showing what you've been working on, usually with a
+      simple lesson plan (rough timing per activity, materials used) and a sample of a student's notebook &mdash;
+      your colleagues can help you put this together. After observing, the IEN will discuss the lesson with you
+      and share feedback on classroom management, usually followed by a written summary emailed to you and your
+      class teacher for future reference.</span>
+      <span class="lang-fr">Si vous &ecirc;tes affect&eacute;(e) dans une &eacute;cole primaire, vous pourrez &ecirc;tre observ&eacute;(e) &agrave; un moment
+      donn&eacute; par l'IEN (inspecteur) de votre d&eacute;partement &mdash; on parle g&eacute;n&eacute;ralement de "visite
+      d'accompagnement." Contrairement &agrave; une &eacute;valuation compl&egrave;te, elle n'affecte pas votre salaire et ne donne
+      pas lieu &agrave; une note formelle. Vous serez g&eacute;n&eacute;ralement pr&eacute;venu(e) environ deux semaines &agrave; l'avance et on
+      vous demandera de pr&eacute;parer une le&ccedil;on montrant votre travail, g&eacute;n&eacute;ralement avec une fiche de pr&eacute;paration
+      simple (dur&eacute;e approximative de chaque activit&eacute;, mat&eacute;riel utilis&eacute;) et un exemple de cahier d'&eacute;l&egrave;ve &mdash; vos
+      coll&egrave;gues peuvent vous aider &agrave; la pr&eacute;parer. Apr&egrave;s l'observation, l'IEN &eacute;changera avec vous sur la le&ccedil;on
+      et vous donnera des conseils de gestion de classe, g&eacute;n&eacute;ralement suivis d'un compte-rendu &eacute;crit envoy&eacute; par
+      e-mail &agrave; vous et &agrave; votre enseignant titulaire, pour r&eacute;f&eacute;rence future.</span></p>
+  </div>
+
+  
+{% endblock %}
